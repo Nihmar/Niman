@@ -51,6 +51,14 @@ abstract interface class TodoSource {
   /// Removes the `done.txt` line at [lineIndex] outright.
   Future<TodoSnapshot> deleteDoneAt(int lineIndex);
 
+  /// Puts [line] back at [lineIndex] of `done.txt` when [done], else of
+  /// `todo.txt`: at its end when the file is shorter by now.
+  Future<TodoSnapshot> insertAt(
+    int lineIndex,
+    String line, {
+    required bool done,
+  });
+
   /// Applies [edits] to the lines they name, one write for each file that
   /// changes (`applyLineEdits`: found by their text, a line that is gone is
   /// skipped).

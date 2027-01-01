@@ -3,12 +3,13 @@ import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/ui/search_filter_chips.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The phone's query box: the field with its Clear and its ⋮ menu, the chips
-/// of the filters in the box under it, and the replace panel in replace mode.
-/// Replace and the bookmark are on the app bar, Filters among the chips.
+/// The top of the phone's Search page: one search bar with the way back, the
+/// words, Clear and the ⋮ menu, in the place of an app bar; the chips of the
+/// filters in it below, and the replace panel in replace mode.
 final class SearchPhoneField extends StatelessWidget {
   /// The field over [query], with [options] at its end.
   const new({
+    required this.onBack,
     required this.query,
     required this.focusNode,
     required this.filters,
@@ -19,6 +20,9 @@ final class SearchPhoneField extends StatelessWidget {
     required this.panel,
     super.key,
   });
+
+  /// Leaves the page.
+  final VoidCallback onBack;
 
   /// The query box's text.
   final TextEditingController query;
@@ -46,41 +50,47 @@ final class SearchPhoneField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
       child: Column(
         children: [
-          TextField(
+          SearchBar(
             key: const Key('search-query'),
             controller: query,
             focusNode: focusNode,
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => onSubmitted(),
-            decoration: InputDecoration(
-              hintText: AppStrings.searchHint,
-              prefixIcon: Icon(
-                filters.isNotEmpty ? Icons.filter_alt_outlined : Icons.search,
-              ),
-              // Clear comes and goes at the left of the menu, which keeps the
-              // end: nothing moves under a thumb already on it.
-              suffixIcon: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ListenableBuilder(
-                    listenable: query,
-                    builder: (context, _) => query.text.isEmpty
-                        ? const SizedBox.shrink()
-                        : IconButton(
-                            key: const Key('search-clear'),
-                            icon: const Icon(Icons.close),
-                            onPressed: onClear,
-                          ),
-                  ),
-                  options,
-                ],
-              ),
-              border: const OutlineInputBorder(),
+            hintText: AppStrings.searchHint,
+            elevation: const WidgetStatePropertyAll(0),
+            backgroundColor: WidgetStatePropertyAll(
+              colors.surfaceContainerHigh,
             ),
+            constraints: const BoxConstraints(minHeight: 56),
+            padding: const WidgetStatePropertyAll(
+              EdgeInsets.symmetric(horizontal: 4),
+            ),
+            leading: BackButton(
+              key: const Key('search-back'),
+              onPressed: onBack,
+            ),
+            // Clear comes and goes at the left of the menu, which keeps the
+            // end: nothing moves under a thumb already on it.
+            trailing: [
+              ListenableBuilder(
+                listenable: query,
+                builder: (context, _) => query.text.isEmpty
+                    ? const SizedBox.shrink()
+                    : IconButton(
+                        key: const Key('search-clear'),
+                        tooltip: MaterialLocalizations.of(context)
+                            .clearButtonTooltip,
+                        icon: const Icon(Icons.close),
+                        onPressed: onClear,
+                      ),
+              ),
+              options,
+            ],
           ),
           SearchFilterChips(filters: filters, onRemove: onRemoveFilter),
           ?panel,

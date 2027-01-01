@@ -23,7 +23,7 @@ final class JournalColumnRow extends StatelessWidget {
   });
 
   /// The row's corner radius.
-  static const double radius = 6;
+  static const double radius = 8;
 
   /// The entry's day.
   final DateTime day;

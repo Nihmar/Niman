@@ -6,6 +6,7 @@ library;
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 
 /// Whether [width] holds what takes [wanted] pixels at the text's own size:
 /// larger text needs more.
@@ -13,6 +14,10 @@ bool homeTileHolds(BuildContext context, double width, double wanted) {
   const body = 14.0;
   return width >= wanted * MediaQuery.textScalerOf(context).scale(body) / body;
 }
+
+/// The height of a tile's row that is pressed: a thumb's, or a mouse's.
+double homeRowHeight(BuildContext context) =>
+    pointerDense(Theme.of(context)) ? 32 : kMinInteractiveDimension;
 
 /// The width under which a tile is a narrow one: its buttons are icons, its
 /// rows drop what stands at their end.

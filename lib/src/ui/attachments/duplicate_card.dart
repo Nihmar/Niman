@@ -42,7 +42,7 @@ final class DuplicateCard extends StatelessWidget {
       color: scheme.surfaceContainer,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: scheme.outlineVariant),
       ),
       child: Padding(
@@ -59,7 +59,7 @@ final class DuplicateCard extends StatelessWidget {
                       width: 52,
                       height: 44,
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(6),
+                        borderRadius: BorderRadius.circular(8),
                         child: ColoredBox(
                           color: scheme.surfaceContainerHigh,
                           child: AttachmentThumb(

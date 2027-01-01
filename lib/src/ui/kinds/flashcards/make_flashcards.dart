@@ -194,7 +194,7 @@ final class _MakeDialogState extends State<_MakeDialog> {
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
                   color: theme.colorScheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: SelectableText(
                   preview,

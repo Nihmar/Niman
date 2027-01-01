@@ -26,9 +26,7 @@ import 'package:niman/src/ui/palette/palette_command.dart';
 import 'package:niman/src/ui/palette/palette_ranking.dart';
 import 'package:niman/src/ui/palette/palette_setting.dart';
 import 'package:niman/src/ui/search_passage_reads.dart';
-import 'package:niman/src/ui/search_phone/search_phone_actions.dart';
 import 'package:niman/src/ui/search_phone/search_phone_host.dart';
-import 'package:niman/src/ui/search_phone/search_phone_toolbar.dart';
 import 'package:niman/src/ui/search_query_bar.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/search_results_list.dart';
@@ -1389,7 +1387,6 @@ void main() {
   });
 
   group('as the phone page', () {
-    late SearchPhoneToolbar toolbar;
     late SearchPhoneHost host;
     late ChangeNotifier changes;
     late List<TodoEntry> entries;
@@ -1397,10 +1394,11 @@ void main() {
     final choices = <PaletteChoice>[];
     final openedTasks = <TaskEventHit>[];
     var rankings = 0;
+    var backs = 0;
+    var palettes = 0;
     var tags = 0;
 
     setUp(() {
-      toolbar = SearchPhoneToolbar();
       changes = ChangeNotifier();
       entries = [
         TodoEntry(lineIndex: 0, task: parseTodoLine('Pay the budget invoice')),
@@ -1414,9 +1412,12 @@ void main() {
       choices.clear();
       openedTasks.clear();
       rankings = 0;
+      backs = 0;
+      palettes = 0;
       tags = 0;
       host = SearchPhoneHost(
-        toolbar: toolbar,
+        onBack: () => backs++,
+        onPalette: (_) => palettes++,
         ranking: (_) {
           rankings++;
           return PaletteRanking(
@@ -1437,13 +1438,10 @@ void main() {
       );
     });
 
-    tearDown(() => toolbar.dispose());
-
     Widget phone({
       bool shown = true,
       double scale = 1,
       double keyboard = 0,
-      double barHeight = kToolbarHeight,
       List<TaskEventHit> group = const [],
     }) => MaterialApp(
       builder: (context, child) => MediaQuery(
@@ -1456,10 +1454,6 @@ void main() {
       home: TickerMode(
         enabled: shown,
         child: Scaffold(
-          appBar: AppBar(
-            toolbarHeight: barHeight,
-            actions: [SearchPhoneActions(toolbar: toolbar, onPalette: () {})],
-          ),
           body: SearchScreen(
             controller: session,
             onOpenNote: opened.add,
@@ -1749,20 +1743,17 @@ void main() {
         'is one in the box', (tester) async {
       await tester.pumpWidget(phone());
       await tester.pump();
-      final scheme = Theme.of(tester.element(chip('filters'))).colorScheme;
-      expect(
-        tester.widget<Chip>(chip('filters')).side?.color,
-        isNot(scheme.primary),
-      );
+      bool lit() => tester.widget<FilterChip>(chip('filters')).selected;
+      expect(lit(), isFalse);
 
       await type(tester, '#work budget');
-      expect(tester.widget<Chip>(chip('filters')).side?.color, scheme.primary);
+      expect(lit(), isTrue);
 
       await tester.tap(chip('filters'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('search-filter-hasLinks')));
       await tester.pumpAndSettle();
-      final field = tester.widget<TextField>(
+      final field = tester.widget<SearchBar>(
         find.byKey(const Key('search-query')),
       );
       expect(field.controller!.text, contains('has:link'));
@@ -1770,7 +1761,7 @@ void main() {
       expect(find.byKey(const Key('search-filters')), findsOne);
     });
 
-    testWidgets('the box leaves out what the bar and the chips have, and its '
+    testWidgets('the box leaves out what the chips have, and its '
         '⋮ holds the order, the mode, Tags and the help', (tester) async {
       source.hits = [_hit('hello.md', title: 'hello'), _hit('other.md')];
       await tester.pumpWidget(phone());
@@ -1779,8 +1770,6 @@ void main() {
       expect(find.byKey(const Key('search-mode')), findsNothing);
       expect(find.byKey(const Key('search-order')), findsNothing);
       expect(find.byKey(const Key('open-tags')), findsNothing);
-      expect(find.byKey(const Key('search-replace')), findsOne);
-      expect(find.byKey(const Key('search-save')), findsOne);
       expect(counted('notes', '2'), findsOne);
 
       await tester.tap(find.byKey(const Key('search-options')));
@@ -1809,35 +1798,48 @@ void main() {
       expect(find.text(AppStrings.searchHelpTitle), findsWidgets);
     });
 
-    testWidgets('Replace and the bookmark are the app bar’s, in their place '
-        'whether they work or not', (tester) async {
+    testWidgets('Replace, the bookmark and the palette are in the ⋮, off '
+        'while there is nothing for them to do', (tester) async {
       source.hits = [_hit('a.md')];
       await tester.pumpWidget(phone());
       await tester.pump();
-      final replace = find.byKey(const Key('search-replace'));
-      final save = find.byKey(const Key('search-save'));
-      final inBar = find.descendant(of: find.byType(AppBar), matching: replace);
-      expect(inBar, findsOne);
-      expect(tester.widget<IconButton>(replace).onPressed, isNull);
-      expect(tester.widget<IconButton>(save).onPressed, isNull);
-      final places = (tester.getRect(replace), tester.getRect(save));
+      Future<void> menu() async {
+        await tester.tap(find.byKey(const Key('search-options')));
+        await tester.pumpAndSettle();
+      }
+
+      bool enabled(String key) =>
+          tester.widget<PopupMenuItem<Object>>(find.byKey(Key(key))).enabled;
+      Future<void> pick(String key) async {
+        await tester.tap(find.byKey(Key(key)));
+        await tester.pumpAndSettle();
+      }
+
+      await menu();
+      expect(enabled('search-replace'), isFalse);
+      expect(enabled('search-save'), isFalse);
+      await pick('search-open-palette');
+      expect(palettes, 1);
 
       await type(tester, 'budget');
-      expect(tester.widget<IconButton>(replace).onPressed, isNotNull);
-      expect(tester.widget<IconButton>(save).onPressed, isNotNull);
-      expect((tester.getRect(replace), tester.getRect(save)), places);
-
-      await tester.tap(save);
-      await tester.pump();
-      expect(tester.widget<IconButton>(save).isSelected, isTrue);
+      await menu();
+      expect(enabled('search-replace'), isTrue);
+      await pick('search-save');
       expect(await session.savedSearches, hasLength(1));
+      await menu();
+      expect(find.text(AppStrings.searchUnsaveQuery), findsOne);
 
       // Replace mode takes the page: the chips make way for the panel.
-      await tester.tap(replace);
-      await tester.pump();
-      await tester.pump();
+      await pick('search-replace');
       expect(find.byKey(const Key('replace-panel')), findsOne);
       expect(chip('notes'), findsNothing);
+    });
+
+    testWidgets('the arrow in the search bar leaves the page', (tester) async {
+      await tester.pumpWidget(phone());
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('search-back')));
+      expect(backs, 1);
     });
 
     testWidgets('a chip rebuilds the body alone: the page is not built '
@@ -1877,7 +1879,7 @@ void main() {
         );
         await tester.ensureVisible(chip(name));
       }
-      for (final key in ['search-options', 'search-save', 'search-replace']) {
+      for (final key in ['search-options', 'search-back']) {
         final size = tester.getSize(find.byKey(Key(key)));
         expect(size.shortestSide, greaterThanOrEqualTo(48), reason: key);
       }
@@ -1887,10 +1889,10 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('and in landscape, under bars 48 high', (tester) async {
+    testWidgets('and in landscape', (tester) async {
       source.hits = [_hit('a.md')];
       narrow(tester, const Size(800, 360));
-      await tester.pumpWidget(phone(barHeight: 48));
+      await tester.pumpWidget(phone());
       await tester.pump();
       await type(tester, 'budget');
       await choose(tester, 'tasks');

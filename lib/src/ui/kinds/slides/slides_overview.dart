@@ -60,7 +60,7 @@ final class SlidesOverview extends StatelessWidget {
         itemBuilder: (context, index) => InkWell(
           key: Key('overview-slide-$index'),
           onTap: () => onPick(index),
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

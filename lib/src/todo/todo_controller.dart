@@ -179,19 +179,28 @@ final class TodoController extends ChangeNotifier {
     );
   }
 
-  /// Removes an open task's line outright.
-  Future<void> deleteTodo(TodoEntry entry) {
+  /// Removes an open task's line outright. True when it is gone.
+  Future<bool> deleteTodo(TodoEntry entry) {
     return _apply(
       'delete-todo@${entry.lineIndex}',
       (store) => store.deleteTodoAt(entry.lineIndex),
     );
   }
 
-  /// Removes a completed task's line outright.
-  Future<void> deleteDone(TodoEntry entry) {
+  /// Removes a completed task's line outright. True when it is gone.
+  Future<bool> deleteDone(TodoEntry entry) {
     return _apply(
       'delete-done@${entry.lineIndex}',
       (store) => store.deleteDoneAt(entry.lineIndex),
+    );
+  }
+
+  /// Puts a deleted [entry] back where it was (Undo of a delete): the line
+  /// as it was written, in `done.txt` when [done].
+  Future<void> restore(TodoEntry entry, {required bool done}) {
+    return _apply(
+      'restore@${entry.lineIndex}',
+      (store) => store.insertAt(entry.lineIndex, entry.task.raw, done: done),
     );
   }
 

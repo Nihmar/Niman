@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
-import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
@@ -47,25 +46,17 @@ final class SettingsEditorText extends StatelessWidget {
       children: [
         HighlightRow(
           key: SettingsKeys.noteTextScale,
-          // A desktop's slider sits in the row (#712).
-          child: pointerDense(Theme.of(context))
-              ? SettingsSliderRow(
-                  sliderKey: const Key('note-text-scale-slider'),
-                  title: AppStrings.noteTextScaleTitle,
-                  subtitle: AppStrings.noteTextScaleSubtitle,
-                  value: noteTextScale,
-                  min: minTextScale,
-                  max: maxTextScale,
-                  divisions: _textScaleSteps,
-                  format: AppStrings.textScaleValue,
-                  onChanged: onNoteTextScale,
-                )
-              : SettingsValueRow(
-                  title: AppStrings.noteTextScaleTitle,
-                  subtitle: AppStrings.noteTextScaleSubtitle,
-                  value: AppStrings.textScaleValue(noteTextScale),
-                  onTap: () => unawaited(_chooseNoteTextScale(context)),
-                ),
+          child: SettingsSliderRow(
+            sliderKey: const Key('note-text-scale-slider'),
+            title: AppStrings.noteTextScaleTitle,
+            subtitle: AppStrings.noteTextScaleSubtitle,
+            value: noteTextScale,
+            min: minTextScale,
+            max: maxTextScale,
+            divisions: _textScaleSteps,
+            format: AppStrings.textScaleValue,
+            onChanged: onNoteTextScale,
+          ),
         ),
         // Beside the note text size: both decide how the note reads in the
         // editor, and this one only the source pane (#259).
@@ -84,23 +75,6 @@ final class SettingsEditorText extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  /// Asks how large the note text should be, in both panes.
-  Future<void> _chooseNoteTextScale(BuildContext context) async {
-    final scale = await showSettingsSlider(
-      context,
-      dialogKey: const Key('note-text-scale-dialog'),
-      sliderKey: const Key('note-text-scale-slider'),
-      title: AppStrings.noteTextScaleTitle,
-      subtitle: AppStrings.noteTextScaleSubtitle,
-      current: noteTextScale,
-      min: minTextScale,
-      max: maxTextScale,
-      divisions: _textScaleSteps,
-      format: AppStrings.textScaleValue,
-    );
-    if (scale != null) onNoteTextScale(scale);
   }
 
   /// Asks which face the source editor is set in (issue #259). The read

@@ -3,7 +3,10 @@
 /// opens the **New** sheet; a long press makes the place's own thing at once.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The button.
@@ -32,7 +35,10 @@ final class NewFab extends StatelessWidget {
       onLongPress: onOwn,
       onLongPressHint: ownLabel,
       child: GestureDetector(
-        onLongPress: onOwn,
+        onLongPress: () {
+          unawaited(HapticFeedback.mediumImpact());
+          onOwn();
+        },
         // A tooltip's own long press would show beside the thing it makes.
         child: Tooltip(
           message: AppStrings.newItemTooltip,

@@ -207,7 +207,7 @@ final class _JournalStripState extends State<JournalStrip> {
                     ),
                     decoration: BoxDecoration(
                       border: Border.all(color: scheme.primary),
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(12),
                     ),
                     child: Text(
                       MaterialLocalizations.of(context).currentDateLabel,

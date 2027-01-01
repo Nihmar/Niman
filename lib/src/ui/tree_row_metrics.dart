@@ -7,15 +7,15 @@ import 'package:niman/src/ui/pointer_density.dart';
 /// file leaves the chevron's slot empty, so its icon and its name stand
 /// under those of the folders beside it.
 ///
-/// A phone's row takes a thumb: 40 px tall, with a 48 px target for the
-/// folder chevron. A mouse needs far less, and the phone's sizes on a
+/// A phone's row takes a thumb: 48 px tall, and so is the folder chevron's
+/// target. A mouse needs far less, and the phone's sizes on a
 /// desktop read as a touch app on a mouse screen — so a pointer surface
 /// gets rows about a third shorter and narrow slots, which start every name
 /// closer to the edge.
 enum TreeRowMetrics {
   /// A touch screen's rows.
   touch._(
-    height: 40,
+    height: 48,
     inset: 0,
     chevronSlot: 48,
     iconSlot: 24,

@@ -32,28 +32,28 @@ final class CalendarEventTimes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Wrapped, not stretched: the dock's island and a phone's sheet are both
-    // narrow, and the two clocks are the row.
-    return Wrap(
-      spacing: 6,
-      runSpacing: 4,
-      crossAxisAlignment: WrapCrossAlignment.center,
+    return Row(
       children: [
-        _TimeButton(
-          name: 'start',
-          // A time nobody set reads as an empty clock, and nothing else:
-          // there is no string in an `--:--`.
-          label: start == null ? '--:--' : _clockText(start!),
-          onPressed: () => _pick(context, start, onStart),
-          onClear: start == null ? null : () => onStart(null),
+        Expanded(
+          child: _TimeButton(
+            name: 'start',
+            // A time nobody set reads as an empty clock, and nothing else:
+            // there is no string in an `--:--`.
+            label: start == null ? '--:--' : _clockText(start!),
+            onPressed: () => _pick(context, start, onStart),
+            onClear: start == null ? null : () => onStart(null),
+          ),
         ),
-        _TimeButton(
-          name: 'end',
-          label: end == null
-              ? AppStrings.calendarEndOptional
-              : _clockText(end!),
-          onPressed: () => _pick(context, end ?? start, onEnd),
-          onClear: end == null ? null : () => onEnd(null),
+        const SizedBox(width: 8),
+        Expanded(
+          child: _TimeButton(
+            name: 'end',
+            label: end == null
+                ? AppStrings.calendarEndOptional
+                : _clockText(end!),
+            onPressed: () => _pick(context, end ?? start, onEnd),
+            onClear: end == null ? null : () => onEnd(null),
+          ),
         ),
       ],
     );
@@ -91,20 +91,29 @@ final class _TimeButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return OutlinedButton(
       key: Key('calendar-event-$name'),
       onPressed: onPressed,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: scheme.onSurface,
+        iconColor: scheme.onSurfaceVariant,
+        padding: const EdgeInsetsDirectional.only(start: 12),
+        minimumSize: const Size(0, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+      ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.schedule, size: 16),
-          const SizedBox(width: 6),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+          const Icon(Icons.schedule, size: 18),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+          ),
           if (onClear != null)
             IconButton(
               key: Key('calendar-event-$name-clear'),
-              icon: const Icon(Icons.close, size: 16),
-              visualDensity: VisualDensity.compact,
+              tooltip: MaterialLocalizations.of(context).clearButtonTooltip,
+              icon: const Icon(Icons.close, size: 18),
               onPressed: onClear,
             ),
         ],

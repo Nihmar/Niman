@@ -67,7 +67,7 @@ final class SelectionBarPanel extends StatelessWidget {
             elevation: 6,
             clipBehavior: Clip.antiAlias,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(16),
               side: BorderSide(color: scheme.outlineVariant),
             ),
             // Only a screen shorter than the bar has it scroll.

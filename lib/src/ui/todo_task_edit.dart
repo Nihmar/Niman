@@ -4,13 +4,14 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/todo/reminder_health.dart';
 import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/todo/todo_controller.dart';
 import 'package:niman/src/todo/todo_filter.dart';
 import 'package:niman/src/todo/todo_store.dart';
+import 'package:niman/src/ui/todo_delete.dart';
 import 'package:niman/src/ui/todo_edit_dialog.dart';
 import 'package:niman/src/ui/todo_link_host.dart';
 
@@ -33,6 +34,7 @@ Future<void> editTodoTask(
   ReminderService? reminders,
 }) async {
   final snapshot = controller.snapshot;
+  final messenger = ScaffoldMessenger.of(context);
   final line = await showTodoTaskDialog(
     context,
     initial: entry.task,
@@ -41,9 +43,7 @@ Future<void> editTodoTask(
     linkSuggester: links?.suggester,
     onDelete: () {
       _log.debug('todo delete: line ${entry.lineIndex} (done $done)');
-      unawaited(
-        done ? controller.deleteDone(entry) : controller.deleteTodo(entry),
-      );
+      unawaited(deleteTodoTask(messenger, controller, entry, done: done));
     },
     health: reminders?.health.value ?? ReminderHealth.ok,
     onOpenReminderSettings: reminders?.openHealthSettings,

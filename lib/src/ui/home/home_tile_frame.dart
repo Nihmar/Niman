@@ -40,12 +40,12 @@ final class HomeTileFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final label = theme.textTheme.labelMedium?.copyWith(
-      color: scheme.onSurfaceVariant,
-      letterSpacing: 0.4,
+    final label = theme.textTheme.labelLarge?.copyWith(
+      color: scheme.onSurface,
+      fontWeight: FontWeight.w600,
     );
     return Material(
-      color: scheme.surfaceContainerHigh,
+      color: scheme.surfaceContainer,
       borderRadius: BorderRadius.circular(radius),
       clipBehavior: Clip.antiAlias,
       child: Padding(
@@ -58,11 +58,11 @@ final class HomeTileFrame extends StatelessWidget {
               height: 28,
               child: Row(
                 children: [
-                  Icon(icon, size: 16, color: scheme.onSurfaceVariant),
+                  Icon(icon, size: 18, color: scheme.primary),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      title.toUpperCase(),
+                      title,
                       style: label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -81,13 +81,12 @@ final class HomeTileFrame extends StatelessWidget {
   }
 }
 
-/// The look of a button on a tile: the island's own ground, so it stands
-/// off the card it sits on in every theme (a tonal one can match the card).
+/// The look of a button on a tile: tonal, its icon in the accent.
 ButtonStyle homeTileButtonStyle(BuildContext context) {
   final scheme = Theme.of(context).colorScheme;
   return FilledButton.styleFrom(
-    backgroundColor: scheme.surface,
-    foregroundColor: scheme.onSurface,
+    backgroundColor: scheme.secondaryContainer,
+    foregroundColor: scheme.onSecondaryContainer,
     iconColor: scheme.primary,
   );
 }

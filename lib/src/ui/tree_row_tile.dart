@@ -120,6 +120,7 @@ final class TreeRowTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final metrics = TreeRowMetrics.of(context);
+    final words = MaterialLocalizations.of(context);
     final middle = onMiddleClick;
     final move = onMove;
     final longPress = onLongPress == null
@@ -171,6 +172,9 @@ final class TreeRowTile extends StatelessWidget {
                 icon: Icon(
                   isExpanded ? Icons.expand_more : Icons.chevron_right,
                   size: metrics.chevronSize,
+                  semanticLabel: isExpanded
+                      ? words.expandedIconTapHint
+                      : words.collapsedIconTapHint,
                 ),
                 onPressed: () => onToggle(note.path),
               )

@@ -795,14 +795,14 @@ class _ListNoteViewState extends State<ListNoteView>
       message: AppStrings.shoppingQuantityLabel,
       child: InkWell(
         key: const Key('list-add-quantity'),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         onTap: _pickAddQuantity,
         child: Container(
           height: 28,
           padding: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
             border: Border.all(color: theme.colorScheme.outline),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

@@ -12,6 +12,7 @@ import 'package:niman/src/todo/widget_todos.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
 import 'package:niman/src/ui/home/home_tile_room.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_row_timing.dart';
 
@@ -49,21 +50,23 @@ final class TasksDueTile extends StatelessWidget {
               for (final entry in tasks)
                 InkWell(
                   key: Key('home-task-${entry.lineIndex}'),
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(8),
                   onTap: host.openTodo,
                   child: SizedBox(
-                    height: 32,
+                    height: homeRowHeight(context),
                     child: Row(
                       children: [
-                        SizedBox.square(
-                          dimension: 24,
+                        SizedBox(
+                          width: pointerDense(Theme.of(context)) ? 24 : 36,
+                          height: homeRowHeight(context),
                           child: Checkbox(
+                            semanticLabel: _text(entry.task),
                             value: entry.task.completed,
                             visualDensity: VisualDensity.compact,
                             onChanged: (_) => unawaited(todo.check(entry)),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: 4),
                         Expanded(
                           child: Text(
                             _text(entry.task),

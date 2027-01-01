@@ -197,7 +197,7 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pump();
       expect(description(tester), '[[Report Q3]]', reason: 'Enter inserts');
-      expect(find.byType(AlertDialog), findsOneWidget, reason: 'and not saves');
+      expect(find.byType(BottomSheet), findsOneWidget, reason: 'and not saves');
 
       await tester.enterText(field, '[[Rep');
       await tester.pump();
@@ -205,7 +205,7 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pump();
       expect(find.byKey(const Key('todo-link-options')), findsNothing);
-      expect(find.byType(AlertDialog), findsOneWidget, reason: 'Esc was ours');
+      expect(find.byType(BottomSheet), findsOneWidget, reason: 'Esc was ours');
     });
 
     testWidgets('with no list up Enter still saves, one line', (tester) async {

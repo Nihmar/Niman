@@ -61,11 +61,10 @@ the tree back. A phone keeps Search as a page of its own, described next.
 
 ### Search on a phone
 
-The page has a back arrow, **Search**, then **Replace** (dimmed in place while
-there is nothing to replace), the **bookmark** of a saved search and the ⚡ that
-opens the command palette. The box has a **✕** to clear it and a **⋮** menu: the
-order of the notes, **Words** or **Contains**, **Tags** and the search syntax.
-Under the box one row of chips, which scrolls sideways when the screen is
+The top of the page is one search bar: the back arrow, the words, a **✕** to
+clear them and a **⋮** menu with **Replace** (dimmed while there is nothing to
+replace), the **bookmark** of a saved search, the command palette, the order of
+the notes, **Words** or **Contains**, **Tags** and the search syntax. Under it one row of chips, which scrolls sideways when the screen is
 narrow or the text large, chooses what is listed:
 
 - **Notes** is the list of results described here, books and everything else
@@ -106,7 +105,7 @@ note), *Rename…*, *Move…*, *Duplicate* and *Delete*; a middle click or
 in this note…* and those note actions.
 
 **Replace.** The **Replace…** button at the right of the search bar's
-mode row (on a phone, on the app bar) opens a panel under the field: a **Replace with** field, a
+mode row (on a phone, in the ⋮ menu) opens a panel under the field: a **Replace with** field, a
 **Case-sensitive** toggle (off by default), a **Regular expression** toggle,
 a preview of how many notes the replace reaches (*in 12 notes*) and a
 **Replace** button that counts the occurrences it will change. Each note is
@@ -414,8 +413,8 @@ heading empties the list.
 **Saved searches** are kept in the library, in `.niman/settings.json` (the
 `savedSearches` key, see [settings](settings.md)), so they travel with the
 folder and the sync and are the same on every device. The **bookmark** button
-saves the query in the box (in the row under the box on a pointer, on the app
-bar on a phone): outline when the query is not saved,
+saves the query in the box (in the row under the box on a pointer, in the ⋮
+menu on a phone): outline when the query is not saved,
 filled when it is, and a tap on a filled one takes it out. It is dimmed while
 the box is empty, and never moves. A saved search is the query text, with an
 optional name that is shown in its place (the query is shown under it). The

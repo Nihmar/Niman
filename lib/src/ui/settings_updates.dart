@@ -10,6 +10,7 @@ import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/update_actions.dart';
+import 'package:niman/src/ui/update_card.dart';
 import 'package:niman/src/update/update_check.dart';
 import 'package:niman/src/update/update_service.dart';
 
@@ -45,19 +46,17 @@ final class _SettingsUpdatesSectionState extends State<SettingsUpdatesSection> {
   bool? _autoUpdate;
   String? _version;
   bool _checkingUpdates = false;
-  String? _updateStatus;
+  UpdateCheckOutcome _outcome = UpdateCheckOutcome.none;
 
   /// The update the last check found, or the one the scheduled check left
-  /// on the session: what the Download row fetches. Null keeps it disabled.
+  /// on the session: what the card's Download fetches. Null keeps it disabled.
   UpdateAvailable? _update;
 
   @override
   void initState() {
     super.initState();
     _update = widget.controller.pendingUpdate;
-    if (_update case final update?) {
-      _updateStatus = AppStrings.updateAvailableMessage(update.version);
-    }
+    if (_update != null) _outcome = UpdateCheckOutcome.available;
     unawaited(_load());
     unawaited(_loadVersion());
   }
@@ -88,14 +87,13 @@ final class _SettingsUpdatesSectionState extends State<SettingsUpdatesSection> {
   /// Runs a manual update check (issue #81), and only checks.
   ///
   /// Works regardless of the automatic toggle. The outcome — available, up
-  /// to date, or failed — lands in the row's status line, never in a dialog;
-  /// an update found enables the Download row below, and nothing is fetched
+  /// to date, or failed — lands in the card, never in a dialog; an update
+  /// found enables its Download, and nothing is fetched
   /// until that is pressed: a check is not a download of 60-100 MB.
   Future<void> _checkUpdatesManually() async {
     if (_checkingUpdates) return;
     setState(() {
       _checkingUpdates = true;
-      _updateStatus = null;
     });
     try {
       final update = await widget.checkUpdate();
@@ -104,7 +102,7 @@ final class _SettingsUpdatesSectionState extends State<SettingsUpdatesSection> {
         const AppLogger(name: 'update').debug('manual check: up to date');
         setState(() {
           _update = null;
-          _updateStatus = AppStrings.updateUpToDate;
+          _outcome = UpdateCheckOutcome.upToDate;
         });
         return;
       }
@@ -112,14 +110,14 @@ final class _SettingsUpdatesSectionState extends State<SettingsUpdatesSection> {
           .debug('manual check: available ${update.version}');
       setState(() {
         _update = update;
-        _updateStatus = AppStrings.updateAvailableMessage(update.version);
+        _outcome = UpdateCheckOutcome.available;
       });
     } on Object catch (error) {
       // The row stays generic; the reason goes to the debug log so an
       // exported log shows what the check tripped on (issue #81).
       const AppLogger(name: 'update').warning('manual check failed: $error');
       if (!mounted) return;
-      setState(() => _updateStatus = AppStrings.updateCheckFailed);
+      setState(() => _outcome = UpdateCheckOutcome.failed);
     } finally {
       if (mounted) {
         setState(() => _checkingUpdates = false);
@@ -127,15 +125,10 @@ final class _SettingsUpdatesSectionState extends State<SettingsUpdatesSection> {
     }
   }
 
-  /// Downloads the update the check found and hands it to the platform;
-  /// pressed again while it runs, stops it (#900).
+  /// Downloads the update the check found and hands it to the platform.
   Future<void> _download() async {
     final update = _update;
     if (update == null) return;
-    if (updateDownload.running) {
-      updateDownload.cancel();
-      return;
-    }
     if (await widget.downloadUpdate(context, update)) {
       widget.controller.clearPendingUpdate();
     }
@@ -147,9 +140,18 @@ final class _SettingsUpdatesSectionState extends State<SettingsUpdatesSection> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SettingsSection(AppStrings.settingsSectionUpdates),
-        // There before the platform has answered, so that no row moves.
-        SettingsIntro('${AppStrings.versionTitle} ${_version ?? ''}'),
         if (appUpdatesItself) ...[
+          HighlightRow(
+            key: SettingsKeys.checkUpdates,
+            child: UpdateCard(
+              version: _version,
+              available: _update?.version.toString(),
+              outcome: _outcome,
+              checking: _checkingUpdates,
+              onCheck: () => unawaited(_checkUpdatesManually()),
+              onDownload: () => unawaited(_download()),
+            ),
+          ),
           HighlightRow(
             key: SettingsKeys.autoUpdate,
             child: SettingsSwitchRow(
@@ -159,62 +161,26 @@ final class _SettingsUpdatesSectionState extends State<SettingsUpdatesSection> {
               onChanged: _toggleAutoUpdate,
             ),
           ),
-          HighlightRow(
-            key: SettingsKeys.checkUpdates,
-            child: SettingsActionRow(
-              title: AppStrings.checkForUpdatesTitle,
-              description: _updateStatus,
-              busy: _checkingUpdates,
-              onTap: _checkUpdatesManually,
+        ] else ...[
+          // There before the platform has answered, so that no row moves.
+          SettingsIntro('${AppStrings.versionTitle} ${_version ?? ''}'),
+          if (updatesFromReleasePage)
+            HighlightRow(
+              key: SettingsKeys.releasePage,
+              child: SettingsActionRow(
+                title: AppStrings.updateReleasePage,
+                description: AppStrings.updateFromReleasePage,
+                onTap: openReleasePage,
+              ),
+            )
+          else
+            SettingsIntro(
+              key: const Key('settings-update-testing'),
+              isTestingBuild
+                  ? AppStrings.updateTestingBuild
+                  : AppStrings.updateFromAppStore,
             ),
-          ),
-          // Always here, enabled once a check found something: the row a
-          // thumb is on does not move when the check answers. While the
-          // download runs it says how far it got, and stops it (#900).
-          ListenableBuilder(
-            listenable: updateDownload,
-            builder: (context, _) {
-              final update = _update;
-              final running = updateDownload.running;
-              final progress = running
-                  ? AppStrings.updateDownloading(
-                      ((updateDownload.progress ?? 0) * 100).floor(),
-                    )
-                  : null;
-              return SettingsActionRow(
-                key: const Key('settings-update-download'),
-                title: running
-                    ? AppStrings.actionCancel
-                    : AppStrings.actionDownload,
-                description: progress,
-                disabledNote: update == null
-                    ? AppStrings.updateNoneFound
-                    : _checkingUpdates
-                    ? progress ??
-                          AppStrings.updateAvailableMessage(update.version)
-                    : updateDownload.cancelled
-                    ? progress
-                    : null,
-                onTap: () => unawaited(_download()),
-              );
-            },
-          ),
-        ] else if (updatesFromReleasePage)
-          HighlightRow(
-            key: SettingsKeys.releasePage,
-            child: SettingsActionRow(
-              title: AppStrings.updateReleasePage,
-              description: AppStrings.updateFromReleasePage,
-              onTap: openReleasePage,
-            ),
-          )
-        else
-          SettingsIntro(
-            key: const Key('settings-update-testing'),
-            isTestingBuild
-                ? AppStrings.updateTestingBuild
-                : AppStrings.updateFromAppStore,
-          ),
+        ],
       ],
     );
   }

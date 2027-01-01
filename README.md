@@ -16,7 +16,7 @@ rebuildable index — your files are always the source of truth. No lock-in, no 
 From the app itself, in English, on a library of sample notes: a phone
 (Android) and the Linux desktop.
 
-**Android** — device captures:
+**Android** — the app's own screens at a phone's size, and the widget from a device:
 
 <p>
   <img src="docs/images/android-files.jpg" alt="The files view: pinned notes, folders and the notes beside them" width="150">

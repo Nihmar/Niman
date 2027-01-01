@@ -22,16 +22,6 @@ Future<void> showDictionarySheet(
     builder: (context, scroll) => Column(
       key: const Key('lookup-sheet'),
       children: [
-        // The grab handle; the sheet is dragged by its body.
-        Container(
-          width: 36,
-          height: 4,
-          margin: const EdgeInsets.only(top: 10, bottom: 6),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.outlineVariant,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
         Expanded(
           child: DictionaryPanel(
             session: session,

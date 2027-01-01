@@ -163,7 +163,7 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
           alpha: 0.22,
         ),
         border: Border.all(color: theme.colorScheme.outlineVariant),
-        borderRadius: BorderRadius.circular(9),
+        borderRadius: BorderRadius.circular(8),
       ),
       // Tighter around a closed panel: one row of chrome with the fields
       // away is a handle, and it is charged for what it is.
@@ -225,7 +225,7 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
         Expanded(
           child: InkWell(
             key: const Key('frontmatter-collapse-toggle'),
-            borderRadius: BorderRadius.circular(7),
+            borderRadius: BorderRadius.circular(8),
             onTap: widget.onToggle,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 3),
@@ -287,7 +287,7 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.07),
         border: Border.all(color: color.withValues(alpha: 0.5)),
-        borderRadius: BorderRadius.circular(9),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
         AppStrings.frontmatterInvalid(error),
@@ -631,7 +631,7 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
       alignment: AlignmentDirectional.centerStart,
       child: InkWell(
         key: const Key('frontmatter-add'),
-        borderRadius: BorderRadius.circular(7),
+        borderRadius: BorderRadius.circular(8),
         onTap: () => _add(context),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
@@ -643,7 +643,7 @@ final class _FrontmatterFieldsState extends State<FrontmatterFields> {
                 height: 18,
                 decoration: BoxDecoration(
                   border: Border.all(color: theme.colorScheme.outlineVariant),
-                  borderRadius: BorderRadius.circular(5),
+                  borderRadius: BorderRadius.circular(4),
                 ),
                 child: Icon(
                   Icons.add,

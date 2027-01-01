@@ -25,6 +25,7 @@ final class JournalEventEditor extends StatelessWidget {
     this.calendarFile,
     this.onAddEvent,
     this.onEditEvent,
+    this.sheet = false,
     super.key,
   });
 
@@ -61,6 +62,9 @@ final class JournalEventEditor extends StatelessWidget {
   /// the dock.
   final VoidCallback onClose;
 
+  /// Whether the form is in a phone's sheet.
+  final bool sheet;
+
   @override
   Widget build(BuildContext context) {
     final editing = this.editing;
@@ -79,6 +83,7 @@ final class JournalEventEditor extends StatelessWidget {
       knownTokens: knownTokens,
       draft: editing == null ? null : calendarDraftOf(editing.event),
       scope: scope,
+      sheet: sheet,
       preview: _previewLine,
       onCancel: onClose,
       onSave: (draft) {

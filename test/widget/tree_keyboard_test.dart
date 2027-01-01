@@ -415,9 +415,9 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
 
-    // A 600 px pane of 40 px rows: fifteen rows, not one — from the
-    // folder's own row (0) to the fifteenth (n14).
-    expect(opened.last, 'n14.md');
+    // A 600 px pane of 48 px rows: twelve rows, not one — from the
+    // folder's own row (0) to the twelfth (n11).
+    expect(opened.last, 'n11.md');
   });
 }
 

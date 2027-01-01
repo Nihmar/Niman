@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/phone/phone_navigation.dart';
@@ -29,7 +30,11 @@ final class PhoneBar extends StatelessWidget {
     return TourTarget(
       id: TourTargets.nav,
       child: ListenableBuilder(
-        listenable: Listenable.merge([phone.nav.tabListenable, phone.more]),
+        listenable: Listenable.merge([
+          phone.nav.tabListenable,
+          phone.more,
+          AppLanguages.revision,
+        ]),
         builder: (context, _) {
           final selected = phone.selected;
           return PhoneBarView(

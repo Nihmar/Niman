@@ -2,8 +2,8 @@
 /// and task rows.
 ///
 /// A row keeps the gestures of the old list: a tap edits, a long press (or
-/// a right click) opens the menu, a swipe towards the start deletes once
-/// the user confirms, the checkbox checks or unchecks. They work the same
+/// a right click) opens the menu, a swipe towards the start deletes, with
+/// Undo in the notice, the checkbox checks or unchecks. They work the same
 /// in both files -- the row says which one it was read from -- and the
 /// parent decides what each does to the files.
 library;
@@ -12,7 +12,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
-import 'package:niman/src/todo/task_link_label.dart';
 import 'package:niman/src/todo/todo_list_item.dart';
 import 'package:niman/src/ui/menu_row.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
@@ -60,7 +59,7 @@ final class TodoPhoneList extends StatelessWidget {
   /// Deletes a task (from the row menu).
   final Future<void> Function(TodoRowItem row) onDelete;
 
-  /// Deletes a task that was swiped away and confirmed: the row has left
+  /// Deletes a task that was swiped away: the row has left
   /// the screen already, so the parent hides it until the file is written.
   final void Function(TodoRowItem row) onSwipeDelete;
 
@@ -113,9 +112,8 @@ final class TodoPhoneList extends StatelessWidget {
     );
   }
 
-  /// [child] made swipeable towards the start, which deletes [row] once the
-  /// user confirms: a stray swipe on a phone must not lose a task, since a
-  /// deleted line has no trash.
+  /// [child] made swipeable towards the start, which deletes [row]: a stray
+  /// swipe loses nothing, for the notice that follows has Undo.
   Widget _swipeToDelete(BuildContext context, TodoRowItem row, Widget child) {
     final scheme = Theme.of(context).colorScheme;
     return Dismissible(
@@ -133,38 +131,12 @@ final class TodoPhoneList extends StatelessWidget {
           ),
         ),
       ),
-      confirmDismiss: (_) => _confirmDelete(context, row),
-      onDismissed: (_) => onSwipeDelete(row),
+      onDismissed: (_) {
+        _log.debug('todo swipe: line ${row.entry.lineIndex}');
+        onSwipeDelete(row);
+      },
       child: child,
     );
-  }
-
-  /// Asks before a swipe deletes [row]; true deletes.
-  Future<bool> _confirmDelete(BuildContext context, TodoRowItem row) async {
-    final entry = row.entry;
-    _log.debug('todo swipe: line ${entry.lineIndex}, asking');
-    final display = taskPlainText(entry.task.description);
-    final name = '“${display.isEmpty ? entry.task.raw : display}”';
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(AppStrings.todoDeleteAction),
-        content: Text(AppStrings.deleteForeverConfirm(name)),
-        actions: [
-          TextButton(
-            key: const Key('todo-swipe-cancel'),
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(AppStrings.actionCancel),
-          ),
-          TextButton(
-            key: const Key('todo-swipe-confirm'),
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(AppStrings.actionDelete),
-          ),
-        ],
-      ),
-    );
-    return confirmed ?? false;
   }
 
   /// Long-press bottom sheet (the app's menu pattern): edit or delete.

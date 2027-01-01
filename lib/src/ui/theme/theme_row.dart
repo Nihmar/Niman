@@ -88,6 +88,8 @@ final class ThemeRow extends StatelessWidget {
         child: ListTile(
           onTap: onTap,
           selected: selected,
+          selectedTileColor: scheme.secondaryContainer,
+          selectedColor: scheme.onSecondaryContainer,
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           leading: Icon(
             selected ? Icons.check_circle : Icons.circle_outlined,

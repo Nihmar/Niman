@@ -31,6 +31,7 @@ final class TodoTokenChips extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (tokens.isNotEmpty)
           Padding(
@@ -44,7 +45,6 @@ final class TodoTokenChips extends StatelessWidget {
                     key: Key('todo-token-chip-$token'),
                     label: Text(token),
                     deleteIcon: const Icon(Icons.cancel_outlined),
-                    visualDensity: VisualDensity.compact,
                     onDeleted: () => onRemove(token),
                   ),
               ],
@@ -64,7 +64,6 @@ final class TodoTokenChips extends StatelessWidget {
                 ActionChip(
                   key: Key('todo-token-add-${kind.$1}'),
                   label: Text(kind.$2),
-                  visualDensity: VisualDensity.compact,
                   onPressed: () => onAdd(kind.$1),
                 ),
             ],

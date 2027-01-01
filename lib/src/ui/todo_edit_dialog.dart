@@ -33,6 +33,7 @@ import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/recurring_line.dart';
 import 'package:niman/src/todo/reminder_health.dart';
+import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/os_pickers.dart';
 import 'package:niman/src/ui/repeat_custom.dart';
 import 'package:niman/src/ui/repeat_row.dart';
@@ -71,29 +72,38 @@ Future<String?> showTodoTaskDialog(
   String? title,
   String? confirmLabel,
 }) {
-  return showDialog<String>(
-    context: context,
-    builder: (context) => TodoTaskEditor(
-      onClose: (line) => Navigator.pop(context, line),
-      initial: initial,
-      text: text,
-      due: due,
-      today: today,
-      knownTokens: knownTokens,
-      linkSuggester: linkSuggester,
-      onDelete: initial == null ? null : onDelete,
-      health: health,
-      onOpenReminderSettings: onOpenReminderSettings,
-      title: title,
-      confirmLabel: confirmLabel,
-    ),
+  final phone = !isWideShell(context);
+  Widget editor(BuildContext context) => TodoTaskEditor(
+    onClose: (line) => Navigator.pop(context, line),
+    initial: initial,
+    text: text,
+    due: due,
+    today: today,
+    knownTokens: knownTokens,
+    linkSuggester: linkSuggester,
+    onDelete: initial == null ? null : onDelete,
+    health: health,
+    onOpenReminderSettings: onOpenReminderSettings,
+    title: title,
+    confirmLabel: confirmLabel,
+    shape: phone ? TodoEditorShape.sheet : TodoEditorShape.dialog,
   );
+  // A phone's comes up from under the thumb, over the keyboard, as an
+  // event's does.
+  return phone
+      ? showModalBottomSheet<String>(
+          context: context,
+          isScrollControlled: true,
+          useSafeArea: true,
+          builder: editor,
+        )
+      : showDialog<String>(context: context, builder: editor);
 }
 
 /// Description field with token completion, priority dropdown, due and
 /// reminder pickers, Cancel/Save (Save stays disabled while the
 /// description is blank), and Delete in the title bar when editing: as a
-/// dialog, or — [panel] — as the panel beside a tablet's task list
+/// dialog, as a phone's sheet, or as the panel beside a tablet's task list
 /// (#1266).
 final class TodoTaskEditor extends StatefulWidget {
   /// The editor over [initial] (null: a task being added), whose Save and
@@ -111,15 +121,15 @@ final class TodoTaskEditor extends StatefulWidget {
     required this.onOpenReminderSettings,
     required this.title,
     required this.confirmLabel,
-    this.panel = false,
+    this.shape = TodoEditorShape.dialog,
     super.key,
   });
 
   /// Closes the editor with the new line, or with null on a cancel.
   final ValueChanged<String?> onClose;
 
-  /// Whether the editor is a panel beside the list rather than a dialog.
-  final bool panel;
+  /// What the editor is drawn as.
+  final TodoEditorShape shape;
 
   /// The task edited; null while one is being added.
   final TodoTask? initial;
@@ -439,7 +449,14 @@ final class _TodoTaskEditorState extends State<TodoTaskEditor> {
     final adding = widget.initial == null;
     final tokens = _fieldTokens();
     final wide = MediaQuery.sizeOf(context).width >= wideBreakpoint;
-    if (widget.panel) return _panel(context, adding, tokens);
+    switch (widget.shape) {
+      case TodoEditorShape.panel:
+        return _panel(context, adding, tokens);
+      case TodoEditorShape.sheet:
+        return _sheet(context, adding, tokens);
+      case TodoEditorShape.dialog:
+        break;
+    }
     return AlertDialog(
       title: _title(adding),
       // A phone keeps the dialog's own width; a desktop has the room for a
@@ -453,12 +470,50 @@ final class _TodoTaskEditorState extends State<TodoTaskEditor> {
           onPressed: () => widget.onClose(null),
           child: Text(AppStrings.todoCancel),
         ),
-        FilledButton(
-          key: const Key('todo-dialog-save'),
-          onPressed: _field.text.trim().isEmpty ? null : _save,
-          child: Text(widget.confirmLabel ?? AppStrings.todoSave),
-        ),
+        _saveButton(),
       ],
+    );
+  }
+
+  Widget _saveButton() => FilledButton(
+    key: const Key('todo-dialog-save'),
+    onPressed: _field.text.trim().isEmpty ? null : _save,
+    child: Text(widget.confirmLabel ?? AppStrings.todoSave),
+  );
+
+  /// The editor as a phone's sheet: the title and Save stay in sight over
+  /// the fields, which scroll above the keyboard. Dragging it away, or Back,
+  /// is its Cancel.
+  Widget _sheet(BuildContext context, bool adding, List<String> tokens) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        16,
+        0,
+        16,
+        MediaQuery.viewInsetsOf(context).bottom +
+            MediaQuery.paddingOf(context).bottom +
+            12,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: DefaultTextStyle.merge(
+                  style: Theme.of(context).textTheme.titleLarge,
+                  child: _title(adding),
+                ),
+              ),
+              const SizedBox(width: 8),
+              _saveButton(),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Flexible(child: _content(context, tokens)),
+        ],
+      ),
     );
   }
 
@@ -486,11 +541,7 @@ final class _TodoTaskEditorState extends State<TodoTaskEditor> {
                 onPressed: () => widget.onClose(null),
                 child: Text(AppStrings.todoCancel),
               ),
-              FilledButton(
-                key: const Key('todo-dialog-save'),
-                onPressed: _field.text.trim().isEmpty ? null : _save,
-                child: Text(widget.confirmLabel ?? AppStrings.todoSave),
-              ),
+              _saveButton(),
             ],
           ),
         ],
@@ -539,6 +590,8 @@ final class _TodoTaskEditorState extends State<TodoTaskEditor> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // The field's label stands on its border, over its top edge.
+          const SizedBox(height: 6),
           // Completion is per-token, not whole-value: the word under the
           // caret is replaced, so a fresh task can type a description and
           // then pick `+project`/`@context`/`#tag` without losing it.
@@ -592,6 +645,7 @@ final class _TodoTaskEditorState extends State<TodoTaskEditor> {
           ),
           TodoDateRow(
             icon: Icons.event_outlined,
+            label: AppStrings.todoSortDue,
             pickKey: const Key('todo-dialog-due'),
             clearKey: const Key('todo-dialog-due-clear'),
             value: _due == null ? null : formatTodoDate(_due!),
@@ -614,6 +668,7 @@ final class _TodoTaskEditorState extends State<TodoTaskEditor> {
             ),
           TodoDateRow(
             icon: Icons.alarm_outlined,
+            label: AppStrings.todoReminderBody,
             pickKey: const Key('todo-dialog-reminder'),
             clearKey: const Key('todo-dialog-reminder-clear'),
             value: _reminder == null ? null : formatTodoStamp(_reminder!),
@@ -683,6 +738,18 @@ final class _TodoTaskEditorState extends State<TodoTaskEditor> {
 
   /// Truncates [date] to day precision.
   DateTime _day(DateTime date) => DateTime(date.year, date.month, date.day);
+}
+
+/// What the task editor is drawn as.
+enum TodoEditorShape {
+  /// A dialog, in a window.
+  dialog,
+
+  /// A sheet from the bottom edge, on a phone.
+  sheet,
+
+  /// A panel beside a tablet's task list (#1266).
+  panel,
 }
 
 /// The date picked in place.

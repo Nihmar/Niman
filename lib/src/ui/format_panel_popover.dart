@@ -155,7 +155,7 @@ final class _FormatPanelPopoverState extends State<FormatPanelPopover>
               key: const Key('format-popover'),
               elevation: 6,
               color: theme.colorScheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
                 child: ListenableBuilder(

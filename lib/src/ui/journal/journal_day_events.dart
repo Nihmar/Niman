@@ -88,7 +88,6 @@ final class JournalDayEvents extends StatelessWidget {
           theme.colorScheme.tertiary,
     );
     return Padding(
-      key: Key('journal-goal-${goal.key}'),
       padding: const EdgeInsets.only(bottom: 2),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -395,7 +395,7 @@ void main() {
       expect(number('tasks', '9'), findsOne);
       expect(number('reading', '3 h 10 min'), findsOne);
       expect(number('journal', '1'), findsOne);
-      expect(find.text('ACTIVITY · THIS WEEK'), findsOne);
+      expect(find.text('Activity · This week'), findsOne);
       // The goals under them, in the two rows it has (#1578).
       expect(find.byKey(const Key('goal-books')), findsOne);
       expect(find.byKey(const Key('goal-reading')), findsOne);

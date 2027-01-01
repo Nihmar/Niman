@@ -149,7 +149,7 @@ final class WhiteboardCardView extends StatelessWidget {
       surfaceTintColor: Colors.transparent,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         side: missing
             ? BorderSide.none
             : BorderSide(color: border, width: selected ? 2 : 1),

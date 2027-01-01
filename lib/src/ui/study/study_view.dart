@@ -269,7 +269,6 @@ final class _StudyRow extends StatelessWidget {
               key: const Key('study-row-study'),
               tooltip: AppStrings.flashcardsStudyCards(counts.toStudy),
               iconSize: 18,
-              visualDensity: VisualDensity.compact,
               icon: const Icon(Icons.play_arrow_outlined),
               onPressed: counts.toStudy > 0 ? onStudy : null,
             ),
@@ -299,7 +298,7 @@ final class _Pill extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
         decoration: BoxDecoration(
           color: count > 0 ? colour.withValues(alpha: 0.15) : null,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
           '$count',

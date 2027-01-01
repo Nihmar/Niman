@@ -129,7 +129,7 @@ final class ReaderBookmarkRow extends StatelessWidget {
       child: Material(
         color: current ? scheme.secondaryContainer : Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(8),
           side: cursor
               ? BorderSide(color: scheme.primary, width: 1.5)
               : BorderSide.none,

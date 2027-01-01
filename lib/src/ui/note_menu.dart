@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/menu_row.dart';
+import 'package:niman/src/ui/note_menu_sheet.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -102,6 +103,21 @@ enum NoteMenuAction {
   delete,
 }
 
+/// One entry of the note's menu, as both its shapes draw it.
+typedef NoteMenuEntry = ({
+  NoteMenuAction action,
+  IconData icon,
+  String label,
+  bool enabled,
+  bool destructive,
+});
+
+/// What an entry is found by.
+extension NoteMenuEntryKey on NoteMenuEntry {
+  /// The entry's key: `note-menu-rename`.
+  Key get key => Key('note-menu-${action.name}');
+}
+
 /// What the note's ⋮ says about its kind (#309), when the note is one
 /// half of the shopping-list pair.
 enum NoteKindSwitch {
@@ -135,11 +151,16 @@ final class NoteMenuButton extends StatelessWidget {
     this.tasks = false,
     this.readsAloud = false,
     this.kindToggle,
+    this.sheet = false,
     super.key,
   }) : versions = versions ?? textNote;
 
   /// The kind's toggle as an entry at the head of the menu, or null.
   final ({IconData icon, String label})? kindToggle;
+
+  /// Whether the menu is a phone's: a sheet from the bottom edge, under the
+  /// thumb, in place of a menu that grows from the button.
+  final bool sheet;
 
   /// Whether the platform reads aloud, so the menu offers it (#1476).
   final bool readsAloud;
@@ -203,13 +224,16 @@ final class NoteMenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (deck) {
-      return PopupMenuButton<NoteMenuAction>(
+    final groups = deck ? _deckGroups() : _noteGroups();
+    if (sheet) {
+      return IconButton(
         key: const Key('note-menu'),
         tooltip: AppStrings.noteMenuTooltip,
         icon: const Icon(Icons.more_vert),
-        onSelected: onSelected,
-        itemBuilder: _deckItems,
+        onPressed: () async {
+          final action = await showNoteMenuSheet(context, groups);
+          if (action != null) onSelected(action);
+        },
       );
     }
     return PopupMenuButton<NoteMenuAction>(
@@ -217,65 +241,62 @@ final class NoteMenuButton extends StatelessWidget {
       tooltip: AppStrings.noteMenuTooltip,
       icon: const Icon(Icons.more_vert),
       onSelected: onSelected,
-      itemBuilder: _noteItems,
+      itemBuilder: (context) => [
+        for (final (index, group) in groups.indexed) ...[
+          if (index > 0) menuDivider(context),
+          for (final entry in group)
+            menuItem(
+              context,
+              key: entry.key,
+              value: entry.action,
+              enabled: entry.enabled,
+              child: MenuRow(
+                icon: entry.icon,
+                label: entry.label,
+                color: entry.destructive
+                    ? Theme.of(context).colorScheme.error
+                    : null,
+              ),
+            ),
+        ],
+      ],
     );
   }
 
   /// The note's menu, a group for each thing a reader opens it for: how its
   /// kind is shown, what is around the note, reading and writing it, making
-  /// something else of it, its file — and *Delete* alone at the end. A group
-  /// with nothing to offer takes its divider with it.
-  List<PopupMenuEntry<NoteMenuAction>> _noteItems(BuildContext context) {
-    final groups = <List<PopupMenuEntry<NoteMenuAction>>>[
-      _kindItems(context),
-      if (textNote) _aroundItems(context),
-      _writingItems(context),
-      _makingItems(context),
-      _fileItems(context),
-      [
-        _item(
-          context,
-          NoteMenuAction.delete,
-          Icons.delete_outline,
-          AppStrings.actionDelete,
-          destructive: true,
-        ),
-      ],
-    ].where((group) => group.isNotEmpty);
-    return [
-      for (final (index, group) in groups.indexed) ...[
-        if (index > 0) menuDivider(context),
-        ...group,
-      ],
-    ];
-  }
+  /// something else of it, its file — and *Delete* alone at the end.
+  List<List<NoteMenuEntry>> _noteGroups() => [
+    _kindItems(),
+    if (textNote) _aroundItems(),
+    _writingItems(),
+    _makingItems(),
+    _fileItems(),
+    [_delete],
+  ].where((group) => group.isNotEmpty).toList();
 
   /// How the note's kind is shown: its toggle, and a deck of slides' own.
-  List<PopupMenuEntry<NoteMenuAction>> _kindItems(BuildContext context) => [
+  List<NoteMenuEntry> _kindItems() => [
     if (kindToggle case final toggle?)
-      _item(context, NoteMenuAction.kindToggle, toggle.icon, toggle.label),
+      _item(NoteMenuAction.kindToggle, toggle.icon, toggle.label),
     if (slides) ...[
       _item(
-        context,
         NoteMenuAction.present,
         Icons.present_to_all_outlined,
         AppStrings.slidesPresent,
       ),
       if (presenterView)
         _item(
-          context,
           NoteMenuAction.presenterView,
           Icons.speaker_notes_outlined,
           AppStrings.slidesPresenterView,
         ),
       _item(
-        context,
         NoteMenuAction.markdownPreview,
         Icons.visibility_outlined,
         AppStrings.slidesMarkdownPreview,
       ),
       _item(
-        context,
         NoteMenuAction.exportSlides,
         Icons.picture_as_pdf_outlined,
         AppStrings.slidesExportPdf,
@@ -284,34 +305,21 @@ final class NoteMenuButton extends StatelessWidget {
   ];
 
   /// What is around the note: its headings, its tags, its links, its tasks.
-  List<PopupMenuEntry<NoteMenuAction>> _aroundItems(BuildContext context) => [
+  List<NoteMenuEntry> _aroundItems() => [
+    _item(NoteMenuAction.outline, Icons.toc, AppStrings.outlineTooltip),
+    _item(NoteMenuAction.tags, Icons.sell_outlined, AppStrings.tagsTitle),
     _item(
-      context,
-      NoteMenuAction.outline,
-      Icons.toc,
-      AppStrings.outlineTooltip,
-    ),
-    _item(
-      context,
-      NoteMenuAction.tags,
-      Icons.sell_outlined,
-      AppStrings.tagsTitle,
-    ),
-    _item(
-      context,
       NoteMenuAction.links,
       Icons.link_outlined,
       AppStrings.linksToNoteTitle,
     ),
     if (tasks) ...[
       _item(
-        context,
         NoteMenuAction.tasks,
         Icons.check_box_outlined,
         AppStrings.tasksForNoteTitle,
       ),
       _item(
-        context,
         NoteMenuAction.newTask,
         Icons.add_task_outlined,
         AppStrings.tasksForNoteNew,
@@ -320,23 +328,20 @@ final class NoteMenuButton extends StatelessWidget {
   ];
 
   /// Reading the note and writing in it, and the way to every command.
-  List<PopupMenuEntry<NoteMenuAction>> _writingItems(BuildContext context) => [
+  List<NoteMenuEntry> _writingItems() => [
     if (textNote && readsAloud)
       _item(
-        context,
         NoteMenuAction.readAloud,
         Icons.record_voice_over_outlined,
         AppStrings.readAloud,
       ),
     if (textNote && !slides) ...[
       _item(
-        context,
         NoteMenuAction.typewriter,
         Icons.vertical_align_center,
         typewriter ? AppStrings.typewriterOff : AppStrings.typewriterOn,
       ),
       _item(
-        context,
         NoteMenuAction.cheatsheet,
         Icons.menu_book_outlined,
         AppStrings.cheatsheetTitle,
@@ -344,7 +349,6 @@ final class NoteMenuButton extends StatelessWidget {
     ],
     if (palette)
       _item(
-        context,
         NoteMenuAction.palette,
         Icons.bolt_outlined,
         AppStrings.commandPaletteTitle,
@@ -352,18 +356,16 @@ final class NoteMenuButton extends StatelessWidget {
   ];
 
   /// What the note's text can be made into.
-  List<PopupMenuEntry<NoteMenuAction>> _makingItems(BuildContext context) => [
+  List<NoteMenuEntry> _makingItems() => [
     if (textNote) ...[
       if (!slides && tidy)
         _item(
-          context,
           NoteMenuAction.format,
           Icons.cleaning_services_outlined,
           AppStrings.formatNoteTitle,
         ),
       if (kindSwitch case final kind?)
         _item(
-          context,
           NoteMenuAction.kindSwitch,
           kind == NoteKindSwitch.toShoppingList
               ? Icons.shopping_cart_outlined
@@ -374,13 +376,11 @@ final class NoteMenuButton extends StatelessWidget {
         ),
       if (makeFlashcards)
         _item(
-          context,
           NoteMenuAction.makeFlashcards,
           Icons.style_outlined,
           '${AppStrings.makeFlashcardsTitle}…',
         ),
       _item(
-        context,
         NoteMenuAction.convert,
         Icons.transform_outlined,
         AppStrings.convertCommand,
@@ -388,7 +388,6 @@ final class NoteMenuButton extends StatelessWidget {
     ],
     if (recognize)
       _item(
-        context,
         NoteMenuAction.recognizeText,
         Icons.document_scanner_outlined,
         AppStrings.ocrRecognizeAction,
@@ -396,29 +395,17 @@ final class NoteMenuButton extends StatelessWidget {
   ];
 
   /// The note's file: its past versions, its name and its place.
-  List<PopupMenuEntry<NoteMenuAction>> _fileItems(BuildContext context) => [
+  List<NoteMenuEntry> _fileItems() => [
     if (versions) ...[
+      _item(NoteMenuAction.history, Icons.history, AppStrings.noteHistoryTitle),
       _item(
-        context,
-        NoteMenuAction.history,
-        Icons.history,
-        AppStrings.noteHistoryTitle,
-      ),
-      _item(
-        context,
         NoteMenuAction.keepVersion,
         Icons.bookmark_border,
         AppStrings.historyKeepAction,
       ),
     ],
+    _item(NoteMenuAction.rename, Icons.edit_outlined, AppStrings.actionRename),
     _item(
-      context,
-      NoteMenuAction.rename,
-      Icons.edit_outlined,
-      AppStrings.actionRename,
-    ),
-    _item(
-      context,
       NoteMenuAction.move,
       Icons.drive_folder_upload_outlined,
       AppStrings.actionMove,
@@ -426,98 +413,80 @@ final class NoteMenuButton extends StatelessWidget {
   ];
 
   /// The deck's menu (mockup D5): its own entries, then the note's.
-  List<PopupMenuEntry<NoteMenuAction>> _deckItems(BuildContext context) => [
-    _item(
-      context,
-      NoteMenuAction.studyDeck,
-      Icons.style_outlined,
-      AppStrings.flashcardsStudyDeck,
-      enabled: studyEnabled,
-    ),
-    _item(
-      context,
-      NoteMenuAction.editMarkdown,
-      Icons.edit_outlined,
-      AppStrings.flashcardsEditMarkdown,
-    ),
-    _item(
-      context,
-      NoteMenuAction.deckColumns,
-      Icons.view_column_outlined,
-      '${AppStrings.flashcardsColumnsTitle}…',
-    ),
-    _item(
-      context,
-      NoteMenuAction.deckReset,
-      Icons.restart_alt,
-      '${AppStrings.flashcardsResetAction}…',
-    ),
-    if (palette)
+  List<List<NoteMenuEntry>> _deckGroups() => [
+    [
       _item(
-        context,
-        NoteMenuAction.palette,
-        Icons.bolt_outlined,
-        AppStrings.commandPaletteTitle,
+        NoteMenuAction.studyDeck,
+        Icons.style_outlined,
+        AppStrings.flashcardsStudyDeck,
+        enabled: studyEnabled,
       ),
-    menuDivider(context),
-    _item(
-      context,
-      NoteMenuAction.rename,
-      Icons.edit_outlined,
-      AppStrings.actionRename,
-    ),
-    _item(
-      context,
-      NoteMenuAction.move,
-      Icons.drive_folder_upload_outlined,
-      AppStrings.actionMove,
-    ),
-    _item(
-      context,
-      NoteMenuAction.history,
-      Icons.history,
-      AppStrings.noteHistoryTitle,
-    ),
-    _item(
-      context,
-      NoteMenuAction.keepVersion,
-      Icons.bookmark_border,
-      AppStrings.historyKeepAction,
-    ),
-    _item(
-      context,
-      NoteMenuAction.convert,
-      Icons.transform_outlined,
-      AppStrings.convertCommand,
-    ),
-    menuDivider(context),
-    _item(
-      context,
-      NoteMenuAction.delete,
-      Icons.delete_outline,
-      AppStrings.actionDelete,
-      destructive: true,
-    ),
+      _item(
+        NoteMenuAction.editMarkdown,
+        Icons.edit_outlined,
+        AppStrings.flashcardsEditMarkdown,
+      ),
+      _item(
+        NoteMenuAction.deckColumns,
+        Icons.view_column_outlined,
+        '${AppStrings.flashcardsColumnsTitle}…',
+      ),
+      _item(
+        NoteMenuAction.deckReset,
+        Icons.restart_alt,
+        '${AppStrings.flashcardsResetAction}…',
+      ),
+      if (palette)
+        _item(
+          NoteMenuAction.palette,
+          Icons.bolt_outlined,
+          AppStrings.commandPaletteTitle,
+        ),
+    ],
+    [
+      _item(
+        NoteMenuAction.rename,
+        Icons.edit_outlined,
+        AppStrings.actionRename,
+      ),
+      _item(
+        NoteMenuAction.move,
+        Icons.drive_folder_upload_outlined,
+        AppStrings.actionMove,
+      ),
+      _item(NoteMenuAction.history, Icons.history, AppStrings.noteHistoryTitle),
+      _item(
+        NoteMenuAction.keepVersion,
+        Icons.bookmark_border,
+        AppStrings.historyKeepAction,
+      ),
+      _item(
+        NoteMenuAction.convert,
+        Icons.transform_outlined,
+        AppStrings.convertCommand,
+      ),
+    ],
+    [_delete],
   ];
 
-  PopupMenuItem<NoteMenuAction> _item(
-    BuildContext context,
+  static NoteMenuEntry get _delete => _item(
+    NoteMenuAction.delete,
+    Icons.delete_outline,
+    AppStrings.actionDelete,
+    destructive: true,
+  );
+
+  static NoteMenuEntry _item(
     NoteMenuAction action,
     IconData icon,
     String label, {
     bool enabled = true,
     bool destructive = false,
-  }) {
-    return menuItem(
-      context,
-      key: Key('note-menu-${action.name}'),
-      value: action,
-      enabled: enabled,
-      child: MenuRow(
-        icon: icon,
-        label: label,
-        color: destructive ? Theme.of(context).colorScheme.error : null,
-      ),
-    );
-  }
+  }) => (
+    action: action,
+    icon: icon,
+    label: label,
+    enabled: enabled,
+    destructive: destructive,
+  );
 }

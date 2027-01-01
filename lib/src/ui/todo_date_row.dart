@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/form_value_row.dart';
 
 /// A row that shows [value] (or [empty] when there is none) as the button
 /// that picks it, and, while one is set, the button that clears it.
@@ -10,6 +11,7 @@ final class TodoDateRow extends StatelessWidget {
   /// The row; [onPick] picks a value, [onClear] clears it.
   const new({
     required this.icon,
+    required this.label,
     required this.pickKey,
     required this.clearKey,
     required this.value,
@@ -21,6 +23,9 @@ final class TodoDateRow extends StatelessWidget {
 
   /// The row's leading icon.
   final IconData icon;
+
+  /// What the row sets, said beside its value.
+  final String label;
 
   /// The pick button's key.
   final Key pickKey;
@@ -42,26 +47,22 @@ final class TodoDateRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(icon, size: 20),
-        const SizedBox(width: 8),
-        Expanded(
-          child: TextButton(
-            key: pickKey,
-            onPressed: onPick,
-            style: TextButton.styleFrom(alignment: Alignment.centerLeft),
-            child: Text(value ?? empty),
-          ),
-        ),
-        if (value != null)
-          IconButton(
-            key: clearKey,
-            tooltip: empty,
-            icon: const Icon(Icons.clear),
-            onPressed: onClear,
-          ),
-      ],
+    final value = this.value;
+    return FormValueRow(
+      icon: icon,
+      // With nothing set, the words say which date it is that is missing.
+      label: value == null ? null : label,
+      value: value ?? empty,
+      buttonKey: pickKey,
+      onPressed: onPick,
+      trailing: value == null
+          ? null
+          : IconButton(
+              key: clearKey,
+              tooltip: empty,
+              icon: const Icon(Icons.clear),
+              onPressed: onClear,
+            ),
     );
   }
 }

@@ -86,7 +86,7 @@ final class _ActivityTileState extends State<ActivityTile> {
   @override
   Widget build(BuildContext context) => InkWell(
     key: const Key('home-activity'),
-    borderRadius: BorderRadius.circular(6),
+    borderRadius: BorderRadius.circular(8),
     onTap: widget.host.openStatistics,
     child: HomeTileLoader<ActivityHistory>(
       revision: widget.revision + _changes,

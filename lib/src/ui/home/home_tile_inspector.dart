@@ -47,7 +47,7 @@ final class HomeTileInspector extends StatelessWidget {
     return Material(
       key: const Key('home-tile-inspector'),
       color: theme.colorScheme.surfaceContainerLow,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(12),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 4, 4, 12),
         child: Column(

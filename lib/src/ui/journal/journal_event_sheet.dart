@@ -21,26 +21,13 @@ Future<JournalEventAction?> showJournalEventSheet(
   return showModalBottomSheet<JournalEventAction>(
     context: context,
     builder: (sheet) {
-      final theme = Theme.of(sheet);
       return SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 10, 20, 8),
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Center(
-                child: Container(
-                  key: const Key('journal-event-sheet-grab'),
-                  width: 36,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.outline,
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 14),
               _EventHead(entry: entry),
               const Divider(height: 24),
               ...journalEventActionRows(sheet, entry: entry, offered: offered),

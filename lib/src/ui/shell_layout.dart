@@ -18,6 +18,7 @@ import 'package:niman/src/ui/marquee_text.dart';
 import 'package:niman/src/ui/palette/palette_swipe.dart';
 import 'package:niman/src/ui/phone/phone_bar_view.dart';
 import 'package:niman/src/ui/phone/phone_navigation.dart';
+import 'package:niman/src/ui/predictive_back_stack.dart';
 import 'package:niman/src/ui/rail/rail_actions.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
 import 'package:niman/src/ui/rail/shell_rail.dart';
@@ -369,50 +370,45 @@ final class NarrowShellLayout extends StatelessWidget {
             // pages above both.
             child: Scaffold(
               bottomNavigationBar: props.bottom,
-              body: Stack(
-                fit: StackFit.expand,
-                children: [
-                  // The tab shell never unmounts: hidden it skips layout,
-                  // paint and tickers, and the fullscreen note above is
-                  // opaque. The hiding waits out the open fade (issue #4):
-                  // the note fades in over the tabs instead of over the
-                  // window background.
-                  Offstage(
-                    key: const ValueKey('tab-shell-offstage'),
-                    offstage: fullNote && props.noteHidingTabs,
-                    child: TickerMode(
-                      enabled: !fullNote,
-                      child: KeyedSubtree(
-                        key: const ValueKey('tab-shell'),
-                        child: props.buildTabShell(),
-                      ),
-                    ),
+              body: PredictiveBackStack(
+                follows: fullNote,
+                // The tab shell never unmounts: hidden it skips layout,
+                // paint and tickers, and the fullscreen note above is
+                // opaque. The hiding waits out the open fade (issue #4):
+                // the note fades in over the tabs instead of over the
+                // window background.
+                hidesUnder: fullNote && props.noteHidingTabs,
+                under: TickerMode(
+                  enabled: !fullNote,
+                  child: KeyedSubtree(
+                    key: const ValueKey('tab-shell'),
+                    child: props.buildTabShell(),
                   ),
-                  AnimatedSwitcher(
-                    duration: props.noteFade,
-                    switchInCurve: Curves.easeOutCubic,
-                    transitionBuilder: (child, animation) =>
-                        FadeTransition(opacity: animation, child: child),
-                    child: fullNote && selectedPath != null
-                        ? KeyedSubtree(
-                            key: const ValueKey('full-note'),
-                            child: Scaffold(
-                              appBar: AppBar(
-                                toolbarHeight: PhoneBarView.appBarHeightOf(
-                                  context,
-                                ),
-                                leading: BackButton(
-                                  onPressed: props.onCloseFullScreenNote,
-                                ),
-                                title: _noteTitle(context, selectedPath),
-                                actions: props.noteBarActions,
+                ),
+                over: AnimatedSwitcher(
+                  duration: props.noteFade,
+                  switchInCurve: Curves.easeOutCubic,
+                  transitionBuilder: (child, animation) =>
+                      FadeTransition(opacity: animation, child: child),
+                  child: fullNote && selectedPath != null
+                      ? KeyedSubtree(
+                          key: const ValueKey('full-note'),
+                          child: Scaffold(
+                            appBar: AppBar(
+                              toolbarHeight: PhoneBarView.appBarHeightOf(
+                                context,
                               ),
-                              body: props.buildFullNote(selectedPath),
+                              leading: BackButton(
+                                onPressed: props.onCloseFullScreenNote,
+                              ),
+                              title: _noteTitle(context, selectedPath),
+                              actions: props.noteBarActions,
                             ),
-                          )
-                        : null,
-                  ),
-                ],
+                            body: props.buildFullNote(selectedPath),
+                          ),
+                        )
+                      : null,
+                ),
               ),
             ),
           ),

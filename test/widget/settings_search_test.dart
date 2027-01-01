@@ -151,8 +151,9 @@ void main() {
   final notSearched = {
     // A maintainer's instrument, not a setting.
     const Key('text-input-probe'),
-    // The second half of "Check for updates", off until that has found one.
+    // The buttons of the card "Check for updates" is found as.
     const Key('settings-update-download'),
+    const Key('settings-update-check'),
     // Brings back the note at the top of the page it is on, once closed.
     const Key('features-show-introduction'),
   };

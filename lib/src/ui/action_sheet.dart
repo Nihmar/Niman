@@ -25,6 +25,9 @@ import 'package:niman/src/ui/pointer_menu.dart';
 /// Without a [scrim] the page behind the phone's sheet keeps its colours: for
 /// a sheet that changes how that page looks.
 ///
+/// [footer] stays under the rows, in sight while they scroll: what ends a
+/// menu, its Delete.
+///
 /// [menuMaxWidth] caps the pop-up's width: a panel of its own — the sync
 /// status, the todo filter — takes more room than a list of verbs.
 Future<T?> showActionSheet<T>(
@@ -37,11 +40,14 @@ Future<T?> showActionSheet<T>(
   Rect? anchor,
   double menuMaxWidth = 400,
   bool anchored = false,
+  List<Widget> Function(BuildContext context)? footer,
 }) {
   if (anchored || pointerDense(Theme.of(context))) {
     return _showActionSheetMenu<T>(
       context,
-      items: items,
+      items: footer == null
+          ? items
+          : (context) => [...items(context), ...footer(context)],
       title: title,
       menuKey: sheetKey,
       anchor: anchor,
@@ -60,15 +66,24 @@ Future<T?> showActionSheet<T>(
         constraints: BoxConstraints(
           maxHeight: MediaQuery.sizeOf(context).height * maxHeightFraction,
         ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (title != null) ActionSheetTitle(title),
-              ...items(context),
-            ],
-          ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (title != null) ActionSheetTitle(title),
+                    ...items(context),
+                  ],
+                ),
+              ),
+            ),
+            ...?footer?.call(context),
+          ],
         ),
       ),
     ),

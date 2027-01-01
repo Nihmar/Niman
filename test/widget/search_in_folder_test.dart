@@ -111,8 +111,13 @@ void main() {
     }
 
     TextEditingController box(WidgetTester tester) => tester
-        .widget<TextField>(find.byKey(const Key('search-query')))
-        .controller!;
+        .widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const Key('search-query')),
+            matching: find.byType(EditableText),
+          ),
+        )
+        .controller;
 
     for (final (name, size) in [
       ('wide', const Size(1200, 900)),

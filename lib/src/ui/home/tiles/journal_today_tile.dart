@@ -71,7 +71,7 @@ final class JournalTodayTile extends StatelessWidget {
         }
         return InkWell(
           key: const Key('home-journal-open'),
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(8),
           onTap: () => host.openNote(path),
           child: HomeTileStack(
             fill: true,

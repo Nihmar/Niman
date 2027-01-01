@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/shelf/filters/shelf_search_field.dart';
 
 /// The row at the top of the narrow Shelf (#1523): the title and its buttons,
@@ -45,30 +46,42 @@ final class ShelfCompactRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final height = _height(context);
+    // A phone's row stands where the other places have their app bar, and has
+    // its measures: the arrow, the title and the last button line up.
+    final phone = !isWideShell(context);
     return SizedBox(
       height: height,
       child: searching
-          ? Align(
-              child: ShelfSearchField(
-                text: text,
-                onChanged: onText,
-                onClose: onClose,
-                autofocus: true,
+          ? Padding(
+              padding: EdgeInsets.symmetric(horizontal: phone ? 16 : 0),
+              child: Align(
+                child: ShelfSearchField(
+                  text: text,
+                  onChanged: onText,
+                  onClose: onClose,
+                  autofocus: true,
+                ),
               ),
             )
           : Row(
               children: [
-                if (onBack != null)
+                SizedBox(width: !phone ? 0 : (onBack == null ? 16 : 4)),
+                if (onBack != null) ...[
                   BackButton(
                     key: const Key('hidden-tab-back'),
+                    color: theme.colorScheme.onSurface,
                     onPressed: onBack,
                   ),
+                  if (phone) const SizedBox(width: 20),
+                ],
                 Expanded(
                   child: Text(
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.headlineSmall,
+                    style: phone
+                        ? theme.textTheme.titleLarge
+                        : theme.textTheme.headlineSmall,
                   ),
                 ),
                 ...actions,

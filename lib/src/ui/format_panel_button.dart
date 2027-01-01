@@ -71,7 +71,7 @@ final class FormatPanelButton extends StatelessWidget {
               decoration: open
                   ? BoxDecoration(
                       color: theme.colorScheme.primaryContainer,
-                      borderRadius: BorderRadius.circular(dense ? 6 : 18),
+                      borderRadius: BorderRadius.circular(dense ? 8 : 16),
                     )
                   : null,
               // Material has no pilcrow icon: the glyph, at the icons' size.

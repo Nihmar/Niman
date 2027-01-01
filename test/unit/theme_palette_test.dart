@@ -127,6 +127,56 @@ void main() {
       }
     }
 
+    test('a selection, the + and a deletion stand off the cards', () {
+      for (final palette in AppPalette.values) {
+        for (final brightness in Brightness.values) {
+          final reason = '${palette.id} $brightness';
+          final data = buildAppTheme(BuiltinAppTheme(palette), brightness);
+          final scheme = data.colorScheme;
+          final cards = {scheme.surfaceContainer, scheme.surfaceContainerHigh};
+          expect(cards, isNot(contains(scheme.secondaryContainer)));
+          expect(cards, isNot(contains(scheme.errorContainer)));
+          expect(
+            data.floatingActionButtonTheme.backgroundColor,
+            scheme.primary,
+          );
+          for (final (on, ground) in [
+            (scheme.onSecondaryContainer, scheme.secondaryContainer),
+            (scheme.onErrorContainer, scheme.errorContainer),
+            (scheme.inversePrimary, scheme.inverseSurface),
+          ]) {
+            expect(
+              _contrast(on, ground),
+              greaterThanOrEqualTo(palette == AppPalette.solarized ? 3 : 4.5),
+              reason: reason,
+            );
+          }
+        }
+      }
+    });
+
+    test("Niman's own words read on every ground they stand on", () {
+      for (final brightness in Brightness.values) {
+        final tokens = themeColors(
+          const BuiltinAppTheme(AppPalette.niman),
+          brightness,
+        ).tokens;
+        for (final (word, ground) in [
+          (tokens.muted, tokens.background),
+          (tokens.muted, tokens.surface),
+          (tokens.muted, tokens.surfaceHigh),
+          (tokens.accent, tokens.background),
+          (tokens.onAccent, tokens.accent),
+        ]) {
+          expect(
+            _contrast(word, ground),
+            greaterThanOrEqualTo(4.5),
+            reason: '$brightness $word on $ground',
+          );
+        }
+      }
+    });
+
     test('each paints a task list: priority apart, a finished task back', () {
       for (final palette in AppPalette.values) {
         for (final brightness in Brightness.values) {

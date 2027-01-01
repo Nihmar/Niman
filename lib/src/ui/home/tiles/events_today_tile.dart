@@ -66,7 +66,7 @@ final class EventsTodayTile extends StatelessWidget {
         return InkWell(
           key: const Key('home-events-open'),
           onTap: host.openJournal,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(8),
           child: LayoutBuilder(
             builder: (context, box) {
               final scaler = MediaQuery.textScalerOf(context);

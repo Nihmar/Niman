@@ -123,7 +123,7 @@ final class FolderGridTile extends StatelessWidget {
       onTap: onTap,
       onLongPress: TreeRowDrag.holdToDrag ? null : longPress,
       onSecondaryTapDown: onSecondaryTapDown,
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(8),
       child: Container(
         decoration: BoxDecoration(
           color: selected || (mark?.marked ?? false)
@@ -132,7 +132,7 @@ final class FolderGridTile extends StatelessWidget {
           border: focused
               ? Border.all(color: theme.colorScheme.primary, width: 2)
               : null,
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(8),
         ),
         padding: const EdgeInsets.fromLTRB(6, 12, 6, 7),
         child: Stack(

@@ -117,7 +117,7 @@ final class DictionaryPopup extends ChangeNotifier {
             child: Material(
               key: const Key('lookup-popup'),
               elevation: 8,
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(12),
               clipBehavior: Clip.antiAlias,
               color: Theme.of(context).colorScheme.surfaceContainerHigh,
               child: DictionaryPanel(

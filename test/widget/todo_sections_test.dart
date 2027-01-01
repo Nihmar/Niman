@@ -125,16 +125,16 @@ void main() {
       expect(count(tester, 'due.today'), '1');
       expect(count(tester, 'due.later'), '1');
       expect(header('due.next7'), findsNothing, reason: 'empty: hidden');
-      expect(find.text('Next 7 days'), findsNothing);
       // The Overdue heading is the error colour.
       final scheme = Theme.of(tester.element(header('due.overdue')))
           .colorScheme;
       expect(
-        tester.widget<Text>(find.text('Overdue')).style?.color,
+        // The range's chip says the same word, over the list.
+        tester.widgetList<Text>(find.text('Overdue')).last.style?.color,
         scheme.error,
       );
       expect(
-        tester.widget<Text>(find.text('Today')).style?.color,
+        tester.widgetList<Text>(find.text('Today')).last.style?.color,
         isNot(scheme.error),
       );
     });
@@ -296,8 +296,6 @@ void main() {
 
       await tester.drag(find.text('two'), const Offset(-600, 0));
       await settle(tester);
-      await tester.tap(find.byKey(const Key('todo-swipe-confirm')));
-      await settle(tester);
       expect(source.doneLines, ['x 2026-09-01 one']);
       expect(source.todoLines, ['open task'], reason: 'todo.txt untouched');
     });
@@ -315,15 +313,16 @@ void main() {
   });
 
   group('the filter strip', () {
-    testWidgets('is there only while a filter is active', (tester) async {
+    testWidgets('is there only while a token narrows the list: the due '
+        'ranges are chips of their own', (tester) async {
       await pumpTab(tester, todo: ['a +p', 'b +q due:2026-09-01', 'c']);
       final strip = find.byKey(const Key('todo-filter-strip'));
       expect(strip, findsNothing);
-      view.setDueRange(TodoDueRange.overdue);
+      await tester.tap(find.byKey(const Key('todo-range-overdue')));
       await tester.pump();
-      expect(strip, findsOneWidget);
-      expect(find.byKey(const Key('todo-strip-due')), findsOneWidget);
-      expect(find.text('1 of 3'), findsOneWidget);
+      expect(view.filter.dueRange, TodoDueRange.overdue);
+      expect(find.text('a'), findsNothing);
+      expect(strip, findsNothing);
       view.toggleToken('+q');
       await tester.pump();
       expect(find.byKey(const Key('todo-strip-token-+q')), findsOneWidget);
@@ -358,15 +357,14 @@ void main() {
       expect(find.text('c'), findsOneWidget);
     });
 
-    testWidgets('a filter that hides everything says so, the strip stays', (
+    testWidgets('a filter that hides everything says so, the ranges stay', (
       tester,
     ) async {
       await pumpTab(tester, todo: ['a', 'b']);
       view.setDueRange(TodoDueRange.overdue);
       await tester.pump();
       expect(find.text('No tasks match'), findsOneWidget);
-      expect(find.text('0 of 2'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('todo-clear-filters')));
+      await tester.tap(find.byKey(const Key('todo-range-all')));
       await tester.pump();
       expect(find.text('No tasks match'), findsNothing);
       expect(find.text('a'), findsOneWidget);

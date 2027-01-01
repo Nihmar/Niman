@@ -5,21 +5,28 @@ import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/ui/menu_choice_item.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/search_help_dialog.dart';
+import 'package:niman/src/ui/search_memory.dart';
 import 'package:niman/src/ui/search_order_button.dart' show searchOrderLabel;
 import 'package:niman/src/ui/strings.dart';
 
 /// What the menu at the end of the phone's query box can do besides what the
 /// chips do.
-enum _Option { words, contains, tags, help }
+enum _Option { replace, save, palette, words, contains, tags, help }
 
-/// The ⋮ in the phone's query box: the order of the notes, whole words or
-/// contains, the Tags screen and the grammar of the box — what the row under
-/// the box holds where a pointer aims, and a phone has no room for.
+/// The ⋮ in the phone's search bar: Replace, the bookmark of the query, the
+/// command palette, the order of the notes, whole words or contains, the Tags
+/// screen and the grammar of the box — what a row of buttons holds where a
+/// pointer aims, and a phone has no room for.
 final class SearchPhoneOptions extends StatelessWidget {
-  /// The menu, with [order] and [contains] checked; [onOrder] is null while
+  /// The menu over [query], with [order] and [contains] checked; [onReplace]
+  /// is null while there is nothing to replace, [onOrder] while
   /// the results cannot be in another order, and [onOpenTags] null where there
   /// is no Tags screen.
   const new({
+    required this.query,
+    required this.memory,
+    required this.onReplace,
+    required this.onPalette,
     required this.order,
     required this.onOrder,
     required this.contains,
@@ -27,6 +34,18 @@ final class SearchPhoneOptions extends StatelessWidget {
     required this.onOpenTags,
     super.key,
   });
+
+  /// The query box's text, which the bookmark saves.
+  final TextEditingController query;
+
+  /// Where the saved searches are kept.
+  final SearchMemory memory;
+
+  /// Replaces the query's words across the matching notes, or null.
+  final VoidCallback? onReplace;
+
+  /// Opens the command palette.
+  final VoidCallback onPalette;
 
   /// The order of the notes.
   final SearchOrder order;
@@ -51,6 +70,31 @@ final class SearchPhoneOptions extends StatelessWidget {
       icon: const Icon(Icons.more_vert),
       onSelected: (choice) => _selected(context, choice),
       itemBuilder: (context) => [
+        menuItem<Object>(
+          context,
+          key: const Key('search-replace'),
+          value: _Option.replace,
+          enabled: onReplace != null,
+          child: Text(AppStrings.replaceTooltip),
+        ),
+        menuItem<Object>(
+          context,
+          key: const Key('search-save'),
+          value: _Option.save,
+          enabled: query.text.trim().isNotEmpty,
+          child: Text(
+            memory.isSavedQuery(query.text.trim())
+                ? AppStrings.searchUnsaveQuery
+                : AppStrings.searchSaveQuery,
+          ),
+        ),
+        menuItem<Object>(
+          context,
+          key: const Key('search-open-palette'),
+          value: _Option.palette,
+          child: Text(AppStrings.commandPaletteTitle),
+        ),
+        menuDivider(context),
         menuItem<Object>(
           context,
           enabled: false,
@@ -99,6 +143,12 @@ final class SearchPhoneOptions extends StatelessWidget {
     switch (choice) {
       case SearchOrder():
         onOrder?.call(choice);
+      case _Option.replace:
+        onReplace?.call();
+      case _Option.save:
+        memory.toggleSaved(query.text.trim());
+      case _Option.palette:
+        onPalette();
       case _Option.words:
         onContainsChanged(false);
       case _Option.contains:
