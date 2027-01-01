@@ -474,7 +474,7 @@ final class _Tag extends StatelessWidget {
       decoration: BoxDecoration(
         color: accent ? scheme.primary.withValues(alpha: 0.18) : null,
         border: accent ? null : Border.all(color: scheme.outlineVariant),
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),

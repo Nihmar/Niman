@@ -89,7 +89,7 @@ final class KanbanPhoneCard extends StatelessWidget {
       child: Material(
         color: palette.card,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           side: BorderSide(color: palette.border),
         ),
         clipBehavior: Clip.antiAlias,

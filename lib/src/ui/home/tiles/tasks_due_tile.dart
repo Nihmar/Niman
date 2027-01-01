@@ -50,7 +50,7 @@ final class TasksDueTile extends StatelessWidget {
               for (final entry in tasks)
                 InkWell(
                   key: Key('home-task-${entry.lineIndex}'),
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(8),
                   onTap: host.openTodo,
                   child: SizedBox(
                     height: homeRowHeight(context),

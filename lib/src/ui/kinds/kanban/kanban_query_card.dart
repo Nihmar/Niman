@@ -35,12 +35,12 @@ final class KanbanQueryCard extends StatelessWidget {
     return Material(
       color: palette.card,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: palette.border),
       ),
       child: InkWell(
         key: Key('kanban-query-card-${note.path}'),
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         onTap: onOpen,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 4, 0, 4),

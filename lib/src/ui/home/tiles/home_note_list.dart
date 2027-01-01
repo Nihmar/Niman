@@ -84,7 +84,7 @@ final class HomeNoteList extends StatelessWidget {
         for (final row in rows)
           InkWell(
             key: Key('home-note-${row.path}'),
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: BorderRadius.circular(8),
             onTap: () => onOpen(row.path),
             child: SizedBox(
               height: homeRowHeight(context),

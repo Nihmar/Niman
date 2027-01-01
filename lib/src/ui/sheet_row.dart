@@ -42,7 +42,7 @@ final class SheetRow extends StatelessWidget {
     final theme = Theme.of(context);
     return InkWell(
       key: actionKey,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(12),
       onTap: onTap,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),

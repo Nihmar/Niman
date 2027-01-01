@@ -114,7 +114,7 @@ class _AudioRecordingBarState extends State<AudioRecordingBar>
           colorScheme.error.withValues(alpha: widget.paused ? 0.08 : 0.16),
           colorScheme.surface,
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(28),
       ),
       child: Row(
         children: [

@@ -52,7 +52,7 @@ final class _SheetPictureState extends State<SheetPicture> {
       return ConstrainedBox(
         constraints: BoxConstraints(maxHeight: widget.height),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           child: Image(
             image: pictureWithin(
               pictureFile(file),

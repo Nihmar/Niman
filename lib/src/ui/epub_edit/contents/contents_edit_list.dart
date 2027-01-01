@@ -212,7 +212,7 @@ final class _ContentsEditListState extends State<ContentsEditList> {
       Material(
         elevation: 6,
         color: Theme.of(context).colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(8),
         child: row,
       );
 }

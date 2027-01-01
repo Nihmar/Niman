@@ -160,7 +160,7 @@ final class KanbanColumnViewState extends State<KanbanColumnView> {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: palette.column,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(12),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

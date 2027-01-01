@@ -21,7 +21,7 @@ final class CatalogInLibraryControl extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: scheme.primaryContainer.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(999),
       ),
       child: Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,

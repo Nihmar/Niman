@@ -51,7 +51,7 @@ final class LocalBookMarkTile extends StatelessWidget {
       child: Material(
         color: fill,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(6),
+          borderRadius: BorderRadius.circular(8),
           side: highlight == null && !mark.isBookmark
               ? BorderSide(color: annotationUnderlineFor(dark: dark))
               : BorderSide.none,

@@ -45,7 +45,7 @@ final class ReaderPanelBody extends StatelessWidget {
   /// The height at its bottom something else may cover.
   final double foot;
 
-  static const Radius _corner = Radius.circular(10);
+  static const Radius _corner = Radius.circular(12);
 
   @override
   Widget build(BuildContext context) {

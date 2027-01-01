@@ -161,7 +161,7 @@ final class _WhiteboardInlineEditorState extends State<WhiteboardInlineEditor> {
           elevation: 3,
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
             side: BorderSide(color: scheme.primary, width: 2),
           ),
           child: TextFieldTapRegion(
@@ -212,7 +212,7 @@ final class _WhiteboardInlineEditorState extends State<WhiteboardInlineEditor> {
             builder: (context, _) => _links.isOpen
                 ? Material(
                     elevation: 6,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(12),
                     clipBehavior: Clip.antiAlias,
                     child: SingleChildScrollView(
                       child: TodoLinkOptions(suggestions: _links),

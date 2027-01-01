@@ -59,11 +59,11 @@ final class RailLibraryItem extends StatelessWidget {
         children: [
           Material(
             color: scheme.primary,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             child: Builder(
               builder: (context) => InkWell(
                 key: const Key('rail-library'),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(12),
                 onTap: () => onPressed(context),
                 child: SizedBox.square(
                   dimension: metrics.labelled ? 48 : 44,

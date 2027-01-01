@@ -275,7 +275,7 @@ class _ListItemRowState extends State<ListItemRow>
         color: under
             ? theme.colorScheme.primary.withValues(alpha: 0.14)
             : Colors.transparent,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: row,
     );
@@ -428,7 +428,7 @@ class _ListItemRowState extends State<ListItemRow>
       message: AppStrings.shoppingQuantityLabel,
       child: InkWell(
         key: const Key('list-quantity-pill'),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         onTap: _beginQuantityEdit,
         child: Container(
           height: 28,
@@ -439,7 +439,7 @@ class _ListItemRowState extends State<ListItemRow>
                   ? theme.colorScheme.outline
                   : theme.colorScheme.outlineVariant,
             ),
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
           ),
           alignment: Alignment.center,
           child: Text(

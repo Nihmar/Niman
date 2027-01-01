@@ -66,7 +66,7 @@ final class StudyTile extends StatelessWidget {
                 for (final deck in decks)
                   InkWell(
                     key: Key('home-study-${deck.path}'),
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(8),
                     onTap: () => host.openNote(deck.path),
                     child: SizedBox(
                       height: homeRowHeight(context),

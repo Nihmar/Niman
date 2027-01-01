@@ -101,7 +101,7 @@ final class NoteSheet {
             alpha: 0.22,
           ),
           border: Border.all(color: theme.colorScheme.outlineVariant),
-          borderRadius: BorderRadius.circular(9),
+          borderRadius: BorderRadius.circular(8),
         ),
         padding: EdgeInsets.fromLTRB(12, 4, 12, open ? 8 : 4),
         child: Column(
@@ -137,7 +137,7 @@ final class NoteSheet {
     final template = _withSheet?.templatePath;
     return InkWell(
       key: const Key('note-sheet-toggle'),
-      borderRadius: BorderRadius.circular(7),
+      borderRadius: BorderRadius.circular(8),
       onTap: () => sheets!.open.value = !open,
       child: Padding(
         padding: EdgeInsets.symmetric(vertical: thumbDense(theme) ? 9 : 5),

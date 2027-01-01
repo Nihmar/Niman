@@ -56,7 +56,7 @@ final class FormatPanelTabs extends StatelessWidget {
       decoration: on
           ? BoxDecoration(
               color: scheme.onSurface,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             )
           : null,
       child: FittedBox(
@@ -84,7 +84,7 @@ final class FormatPanelTabs extends StatelessWidget {
         key: Key('format-panel-tab-${tab.name}'),
         // A tap never takes the focus from the editor.
         canRequestFocus: false,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         onTap: () => onSelected(tab),
         child: Center(child: pill),
       ),

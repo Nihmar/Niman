@@ -279,7 +279,7 @@ final class KanbanCardTileState extends State<KanbanCardTile>
     return DecoratedBox(
       decoration: BoxDecoration(
         color: palette.card,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: ring ? palette.focus : palette.border,
           width: ring ? 2 : 1,
@@ -309,7 +309,7 @@ final class KanbanCardTileState extends State<KanbanCardTile>
   Widget _build(BuildContext context) {
     final lifted = Material(
       elevation: 8,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(12),
       color: Colors.transparent,
       child: _surface(context, _face(context, lifted: true), ring: true),
     );

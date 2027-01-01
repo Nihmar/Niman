@@ -33,7 +33,7 @@ final class SlideThumbnail extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(8),
       child: Column(
         children: [
           SizedBox(

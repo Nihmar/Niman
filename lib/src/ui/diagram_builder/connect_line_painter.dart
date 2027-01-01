@@ -38,7 +38,7 @@ final class ConnectLinePainter extends CustomPainter {
     final box = target;
     if (box != null) {
       canvas.drawRRect(
-        RRect.fromRectAndRadius(box.inflate(4), const Radius.circular(6)),
+        RRect.fromRectAndRadius(box.inflate(4), const Radius.circular(8)),
         paint,
       );
     }

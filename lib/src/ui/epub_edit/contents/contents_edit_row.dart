@@ -98,7 +98,7 @@ final class ContentsEditRow extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: selected ? colors.secondaryContainer.withAlpha(140) : null,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(
           color:
               focused &&

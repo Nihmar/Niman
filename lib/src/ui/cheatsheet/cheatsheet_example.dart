@@ -116,7 +116,7 @@ final class CheatsheetExample extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: markdown.codeBackground,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: SelectableText(entry.source, style: markdown.code),
     );
@@ -133,7 +133,7 @@ final class CheatsheetExample extends StatelessWidget {
       key: Key('cheat-${entry.id}-shown'),
       decoration: BoxDecoration(
         border: Border.all(color: scheme.outlineVariant),
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -55,7 +55,7 @@ final class JournalDayEntry extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 0, 10, 0),
       decoration: BoxDecoration(
         color: scheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [

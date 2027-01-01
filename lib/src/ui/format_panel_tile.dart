@@ -112,7 +112,7 @@ final class FormatPanelTile extends StatelessWidget {
             ? scheme.surface
             : Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(dense ? 9 : 12),
+          borderRadius: BorderRadius.circular(dense ? 8 : 12),
           side: active
               ? formatOnSide(scheme)
               : BorderSide(

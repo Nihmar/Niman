@@ -55,7 +55,7 @@ final class AudioDescription extends StatelessWidget {
           if (line.at case final at?)
             InkWell(
               key: Key('audio-line-$index'),
-              borderRadius: BorderRadius.circular(6),
+              borderRadius: BorderRadius.circular(8),
               onTap: () => seek(at),
               child: Container(
                 width: double.infinity,
@@ -64,7 +64,7 @@ final class AudioDescription extends StatelessWidget {
                   color: index == playing
                       ? theme.colorScheme.primary.withValues(alpha: 0.14)
                       : null,
-                  borderRadius: BorderRadius.circular(6),
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text.rich(
                   TextSpan(

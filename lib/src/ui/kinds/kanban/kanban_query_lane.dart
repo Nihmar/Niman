@@ -78,7 +78,7 @@ final class KanbanQueryLane extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: palette.column,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
             border: hovering.isEmpty
                 ? null
                 : Border.all(color: palette.focus, width: 2),

@@ -27,7 +27,7 @@ final class Island extends StatelessWidget {
   static const double gap = 4;
 
   /// The corners' radius.
-  static const double radius = 10;
+  static const double radius = 12;
 
   /// Whether the island floats on the base, rounded; off, it is a plain
   /// square ground under [child].

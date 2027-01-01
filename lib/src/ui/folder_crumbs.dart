@@ -194,11 +194,11 @@ final class FolderCrumbs extends StatelessWidget {
             color: lit
                 ? Theme.of(context).colorScheme.primary.withValues(alpha: 0.16)
                 : null,
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(4),
           ),
           child: InkWell(
             onTap: () => onOpen(crumb.path),
-            borderRadius: BorderRadius.circular(5),
+            borderRadius: BorderRadius.circular(4),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
               child: Text(

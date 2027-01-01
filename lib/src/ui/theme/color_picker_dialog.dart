@@ -92,7 +92,7 @@ final class _ColorPickerDialogState extends State<_ColorPickerDialog> {
                   height: 44,
                   decoration: BoxDecoration(
                     color: _color,
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: theme.colorScheme.outlineVariant),
                   ),
                 ),

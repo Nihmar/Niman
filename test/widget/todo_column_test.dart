@@ -183,14 +183,14 @@ void main() {
     expect(tester.getRect(countIn('all').last), countPlace);
   });
 
-  testWidgets('a pointer gets 34 px rows, with a 6 px radius', (tester) async {
+  testWidgets('a pointer gets 34 px rows, with an 8 px radius', (tester) async {
     await pumpColumn(tester, todo: tasks);
     expect(tester.getSize(row('all')).height, 34);
     expect(tester.getSize(row('+home')).height, 34);
     final ink = tester.widget<Material>(
       find.descendant(of: row('all'), matching: find.byType(Material)).first,
     );
-    expect(ink.borderRadius, BorderRadius.circular(6));
+    expect(ink.borderRadius, BorderRadius.circular(8));
   });
 
   testWidgets('a thumb gets 48 px rows', (tester) async {
