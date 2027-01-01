@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/painting.dart';
+import 'package:niman/src/markdown/render/live_table_row.dart';
 
 /// The styles a table's rows are set in: the header's and a cell's, over the
 /// ambient text style they are drawn under.
@@ -37,4 +38,8 @@ final class LiveTableRowWork {
 
   /// Per cell, how wide its text draws.
   final List<LiveTableMeasured> widths;
+
+  /// The row last laid out from these measurements: handed out again while a
+  /// new one would be the same, so the line that draws it stands.
+  LiveTableRow? laid;
 }

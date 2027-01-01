@@ -208,19 +208,39 @@ abstract final class LineTokens {
         ..add(piece.end);
     }
     final points = cuts.toList()..sort();
+    // The pieces by where they start, and the ones over the stretch in hand,
+    // both in the order they were given: a long paragraph is one line of
+    // thousands of pieces, of which a stretch is under a few.
+    final starts = List<int>.generate(pieces.length, (at) => at)
+      ..sort((a, b) {
+        final byStart = pieces[a].start.compareTo(pieces[b].start);
+        return byStart != 0 ? byStart : a.compareTo(b);
+      });
+    var next = 0;
+    final over = <int>[];
     final tokens = <Token>[];
     for (var at = 0; at + 1 < points.length; at++) {
       final from = points[at];
       final to = points[at + 1];
+      over.removeWhere((at) => pieces[at].end < to);
+      while (next < starts.length && pieces[starts[next]].start <= from) {
+        final piece = starts[next++];
+        if (pieces[piece].end < to) continue;
+        var into = over.length;
+        while (into > 0 && over[into - 1] > piece) {
+          into--;
+        }
+        over.insert(into, piece);
+      }
       InlinePiece? best;
-      for (final piece in pieces) {
-        if (piece.start > from || piece.end < to) continue;
+      for (final index in over) {
+        final piece = pieces[index];
         if (piece.depth < structural && from < marksEnd) continue;
         if (best == null || piece.depth >= best.depth) best = piece;
       }
       if (best == null) continue;
       final outer = best.depth < structural
-          ? _outerOf(pieces, best, from, to)
+          ? _outerOf(over.map((at) => pieces[at]), best)
           : const <TokenKind>[];
       final last = tokens.isEmpty ? null : tokens.last;
       if (last != null &&
@@ -245,24 +265,17 @@ abstract final class LineTokens {
     return tokens;
   }
 
-  /// The inline constructs around [inner] over `[from, to)`, outermost
-  /// first: the text of the pieces shallower than it that cover the stretch,
-  /// each kind once. A construct's markers are its own syntax and style
-  /// nothing inside it, so a marker piece is none of them.
+  /// The inline constructs around [inner] over a stretch, outermost first: the
+  /// text of the pieces [over] the stretch shallower than it, each kind once.
+  /// A construct's markers are its own syntax and style nothing inside it, so a
+  /// marker piece is none of them.
   static List<TokenKind> _outerOf(
-    List<InlinePiece> pieces,
+    Iterable<InlinePiece> over,
     InlinePiece inner,
-    int from,
-    int to,
   ) {
     final around = <InlinePiece>[
-      for (final piece in pieces)
-        if (!identical(piece, inner) &&
-            !piece.marker &&
-            piece.depth < inner.depth &&
-            piece.start <= from &&
-            piece.end >= to)
-          piece,
+      for (final piece in over)
+        if (!piece.marker && piece.depth < inner.depth) piece,
     ];
     if (around.isEmpty) return const <TokenKind>[];
     around.sort((a, b) => a.depth.compareTo(b.depth));

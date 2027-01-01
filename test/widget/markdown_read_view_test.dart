@@ -21,6 +21,7 @@ import 'package:niman/src/markdown/render/code_piece_view.dart';
 import 'package:niman/src/markdown/render/footnote_list.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
+import 'package:niman/src/markdown/render/read_pieces.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_styler.dart';
 import 'package:niman/src/preview/math_box_painter.dart';
@@ -415,6 +416,159 @@ void main() {
     testWidgets('a short block is still one block', (tester) async {
       await _pump(tester, fence(50));
       expect(find.byType(CodePieceView), findsNothing);
+    });
+  });
+
+  group('a table too long to lay out whole', () {
+    String table(int rows, String Function(int row) cells) => [
+      '| A head | B | C |',
+      '|:--|:-:|--:|',
+      for (var at = 0; at < rows; at++) cells(at),
+    ].join('\n');
+
+    Future<void> pump(
+      WidgetTester tester,
+      String note,
+      ScrollController scroll, {
+      bool whole = false,
+      double width = 900,
+    }) async {
+      tester.view.physicalSize = Size(width, 700);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: MarkdownReadView(
+              key: ValueKey(whole),
+              buffer: SourceBuffer.fromText(note),
+              parser: ReadParser(),
+              mathCache: _syncCache(),
+              controller: scroll,
+              // A text that can be marked keeps its blocks whole.
+              onTapMark: whole ? (_, _, _) {} : null,
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    /// What is on screen at each step down the note: every text, and where, and
+    /// the page's pixels, the grid's lines with them.
+    Future<List<(Map<String, Rect>, Uint8List)>> scrolled(
+      WidgetTester tester,
+      ScrollController scroll,
+    ) async {
+      final out = <(Map<String, Rect>, Uint8List)>[];
+      for (final to in [0.0, 300.0, 900.0, 1500.0]) {
+        scroll.jumpTo(to);
+        await tester.pump();
+        final pixels = await tester.runAsync(() async {
+          final image = await captureImage(
+            find.byType(MarkdownReadView).evaluate().single,
+          );
+          final data = await image.toByteData();
+          image.dispose();
+          return data!.buffer.asUint8List();
+        });
+        final texts = {
+          for (final text
+              in tester.allRenderObjects.whereType<RenderParagraph>())
+            if (text.localToGlobal(Offset.zero) & text.size case final at
+                when at.bottom > 0 && at.top < 700)
+              '${text.text.toPlainText()} ${at.left.round()}': at,
+        };
+        out.add((texts, pixels!));
+      }
+      return out;
+    }
+
+    final notes = <String, String>{
+      'that fits':
+          'before\n\n${table(120, (at) => '| $at | **b**$at | c |')}'
+          '\n\nafter',
+      'wider than the pane': table(
+        120,
+        (at) =>
+            '| row $at ${'long words here ' * (at % 7)} | b$at '
+            '| `code` ${'and more ' * (at % 5)}|',
+      ),
+      'of rows of other lengths': table(
+        120,
+        (at) => at.isEven ? '| $at | b$at |' : '| $at | b$at | c | d$at |',
+      ),
+      'in an item': [
+        '- item',
+        '',
+        for (final line in table(
+          120,
+          (at) => '| $at | b$at | c$at |',
+        ).split('\n'))
+          '  $line',
+      ].join('\n'),
+    };
+    for (final MapEntry(key: name, value: note) in notes.entries) {
+      testWidgets('$name is drawn in pieces as it is whole', (tester) async {
+        final scroll = ScrollController();
+        addTearDown(scroll.dispose);
+        await pump(tester, note, scroll);
+        final table = tester.widgetList<Table>(find.byType(Table)).first;
+        expect(table.children.length, lessThan(ReadPieces.tableLines));
+        final pieces = await scrolled(tester, scroll);
+        await pump(tester, note, scroll, whole: true);
+        expect(find.byType(Table), findsOneWidget);
+        final whole = await scrolled(tester, scroll);
+        for (var step = 0; step < whole.length; step++) {
+          final (texts, pixels) = whole[step];
+          expect(pieces[step].$1.keys, texts.keys, reason: 'step $step');
+          for (final MapEntry(key: text, value: at) in texts.entries) {
+            expect(
+              pieces[step].$1[text],
+              rectMoreOrLessEquals(at, epsilon: 0.01),
+              reason: '"$text", step $step',
+            );
+          }
+          // But for a shade where a line of the grid is drawn as two.
+          final other = pieces[step].$2;
+          for (var at = 0; at < pixels.length; at++) {
+            if (pixels[at] == other[at]) continue;
+            expect(other[at], closeTo(pixels[at], 16), reason: 'step $step');
+          }
+        }
+      });
+    }
+
+    testWidgets('it ends where it is over, and the note goes on', (
+      tester,
+    ) async {
+      final scroll = ScrollController();
+      addTearDown(scroll.dispose);
+      await pump(tester, notes['that fits']!, scroll);
+      for (var pass = 0; pass < 10; pass++) {
+        scroll.jumpTo(scroll.position.maxScrollExtent);
+        await tester.pump();
+      }
+      expect(find.text('119', findRichText: true), findsOneWidget);
+      expect(find.text('after', findRichText: true), findsOneWidget);
+    });
+
+    testWidgets('a short one, and one with a formula, is one block', (
+      tester,
+    ) async {
+      final scroll = ScrollController();
+      addTearDown(scroll.dispose);
+      await pump(tester, table(40, (at) => '| $at | b | c |'), scroll);
+      expect(find.byType(Table), findsOneWidget);
+      await pump(
+        tester,
+        table(
+          120,
+          (at) => at == 100 ? r'| $x^2$ | b | c |' : '| $at | b | c |',
+        ),
+        scroll,
+      );
+      expect(find.byType(Table), findsOneWidget);
     });
   });
 

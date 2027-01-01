@@ -582,3 +582,33 @@ Random edits hold both: what is kept is compared with the same page drawn anew.
 Not done: a line that moved is still built, though not laid out, since what it
 draws from says its index; and a block of the read view that moved is read and
 laid out again. Scrolling was in its time already and is as it was.
+
+### Tables and very long paragraphs (2026-12-31)
+
+What the pass above left slow. Median times on the same host, in debug, `main`
+and the change in turns, two rounds of each.
+
+| Step | Before | After |
+|---|---:|---:|
+| A key in a cell, live, a table of 20 rows | 7.3–7.4 ms | 5.8 ms |
+| The same, of 500 rows | 9.0–9.4 ms | 5.5–6.1 ms |
+| The caret to the next row, live, 20 rows | 2.1–2.5 ms | 1.6–1.7 ms |
+| A key in a paragraph of 3,000 words, live | 32.5–32.6 ms | 21.3–21.6 ms |
+| The same, source | 29.4–29.9 ms | 18.4 ms |
+| The read view opened on a table of 100 rows | 35–40 ms | 22 ms |
+| The same, of 500 rows | 138–140 ms | 41 ms |
+
+- **A table's row stands while it is laid out the same**
+  (`markdown/render/live_table_layout.dart`, `source_table_row.dart`): over the
+  same columns, the row laid out before is the one handed out, and a line whose
+  row is the same is not built. A key in the cell its column is as wide as moves
+  every row, and is about what it was.
+- **A line's tokens are made in one walk of its pieces**
+  (`markdown/line_tokens.dart`), where each stretch looked at all of them. What
+  is left of such a key is the text engine's.
+- **The read view draws a table of more than 50 lines in pieces of 25**
+  (`markdown/render/read_pieces.dart`), as it does long code, its columns still
+  measured over every row. A test holds them to the whole table's places and
+  pixels. A text that can be selected or marked, a book's or an OCR's, keeps its
+  tables whole, since a mark counts a block's characters from its start; so does
+  a table with a formula or a picture in it, whose width no text says.

@@ -4,6 +4,7 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/links/link_preview.dart';
+import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/read_block.dart';
 import 'package:niman/src/markdown/render/block_view.dart';
 import 'package:niman/src/markdown/render/inline_spans.dart';
@@ -23,7 +24,8 @@ final class ReadBlockViews {
 
   final MarkdownReadView Function() _view;
 
-  /// By the block's reading, which is another when the block is.
+  /// By the block's reading, which is another when the block is, or by the
+  /// piece of it drawn.
   final Expando<BlockView> _drawn = Expando<BlockView>();
 
   late final LinkPreviewHooks _preview = (
@@ -44,9 +46,11 @@ final class ReadBlockViews {
   void _longPress(PreviewLink link) =>
       _view().linkPreview?.onLongPress?.call(link);
 
-  /// The widget of the block read as [read].
+  /// The widget of the block read as [read], or of the [piece] of it that
+  /// covers those lines.
   BlockView of(
     ReadBlock read, {
+    required Block? piece,
     required MarkdownTheme theme,
     required double availableWidth,
     required int outerItems,
@@ -57,6 +61,12 @@ final class ReadBlockViews {
     final preview = view.linkPreview;
     final now = BlockView(
       read: read,
+      tableLines: piece == null
+          ? null
+          : (
+              start: piece.startLine - read.block.startLine,
+              end: piece.endLine - read.block.startLine,
+            ),
       theme: theme,
       mathCache: view.mathCache,
       availableWidth: availableWidth,
@@ -74,9 +84,9 @@ final class ReadBlockViews {
       indented: indented,
       blankLines: blankLines,
     );
-    final last = _drawn[read];
+    final last = _drawn[piece ?? read];
     if (last != null && drawAlike(last, now)) return last;
-    return _drawn[read] = now;
+    return _drawn[piece ?? read] = now;
   }
 
   /// Whether [a] and [b] draw the same, field by field.
@@ -94,6 +104,7 @@ final class ReadBlockViews {
       a.embedImages == b.embedImages &&
       a.onToggleTask == b.onToggleTask &&
       a.printed == b.printed &&
+      a.tableLines == b.tableLines &&
       a.outerItems == b.outerItems &&
       a.indented == b.indented &&
       a.blankLines == b.blankLines;

@@ -1,6 +1,10 @@
 /// One line of a table as `live` lays it out, and the pieces it is drawn in.
 library;
 
+import 'package:flutter/foundation.dart';
+import 'package:niman/src/editor/highlighting.dart';
+import 'package:niman/src/markdown/table/markdown_table.dart';
+
 /// A stretch of a row's source drawn as nothing `width` wide: the pipes and
 /// the spaces between two cells' text.
 typedef LiveTableGap = ({int start, int end, double width});
@@ -22,6 +26,8 @@ final class LiveTableRow {
     this._wrapped, {
     required this.edges,
     required this.gaps,
+    required this.fits,
+    required this.aligns,
     required this.header,
     required this.delimiter,
     required this.last,
@@ -34,8 +40,41 @@ final class LiveTableRow {
   /// The stretches of the line drawn as nothing, and how wide.
   final List<LiveTableGap> gaps;
 
-  final List<LiveTableLine> Function() _wrapped;
-  List<LiveTableLine>? _wrappedValue;
+  /// Whether the table fits the pane as it wants to be.
+  final bool fits;
+
+  /// The columns' alignments, from the delimiter row.
+  final List<TableAlign> aligns;
+
+  /// The visual lines, and the tokens they were broken by.
+  final (List<LiveTableLine>, List<Token>) Function() _wrapped;
+  (List<LiveTableLine>, List<Token>)? _wrappedValue;
+
+  /// Whether laying out the same text again — over [edges], in a table that
+  /// [fits] or not, aligned as [aligns] say, the [last] row or not — comes to
+  /// this row.
+  ///
+  /// A row whose visual lines no frame has asked for does not: it would ask
+  /// for them of the line it stood on, which may have moved. Nor does one
+  /// broken by other [tokens]: what is around a table can make a link of a
+  /// cell's text.
+  bool standsFor({
+    required List<double> edges,
+    required bool fits,
+    required List<TableAlign> aligns,
+    required bool last,
+    required List<Token> Function() tokens,
+  }) =>
+      last == this.last &&
+      fits == this.fits &&
+      listEquals(edges, this.edges) &&
+      listEquals(aligns, this.aligns) &&
+      (fits ||
+          delimiter ||
+          switch (_wrappedValue) {
+            (_, final broken) => listEquals(tokens(), broken),
+            null => false,
+          });
 
   /// The line's visual lines when the table was too wide for the pane and
   /// its columns were fitted to it: one entry a visual line, top to bottom.
@@ -44,7 +83,7 @@ final class LiveTableRow {
   ///
   /// Worked out the first time a frame draws the row: a row scrolled out of
   /// view, whose pieces no frame needs, is not measured at all (#494).
-  List<LiveTableLine> get wrapped => _wrappedValue ??= _wrapped();
+  List<LiveTableLine> get wrapped => (_wrappedValue ??= _wrapped()).$1;
 
   /// Whether the line is the table's header, set as the read view sets it.
   final bool header;

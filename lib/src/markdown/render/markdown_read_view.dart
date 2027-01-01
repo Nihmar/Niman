@@ -42,10 +42,10 @@ import 'package:niman/src/markdown/render/note_margins.dart';
 import 'package:niman/src/markdown/render/range_highlight.dart';
 import 'package:niman/src/markdown/render/read_block_marks.dart';
 import 'package:niman/src/markdown/render/read_block_views.dart';
-import 'package:niman/src/markdown/render/read_code_pieces.dart';
 import 'package:niman/src/markdown/render/read_entries.dart';
 import 'package:niman/src/markdown/render/read_jumps.dart';
 import 'package:niman/src/markdown/render/read_pages.dart';
+import 'package:niman/src/markdown/render/read_pieces.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
 import 'package:niman/src/markdown/render/read_selection_blocks.dart';
 import 'package:niman/src/markdown/render/read_slivers.dart';
@@ -616,7 +616,14 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
       _text++;
       _selection.drop();
     }
-    _entries.show(buffer, scan, keepTop: keepTop, topScope: top);
+    _entries.show(
+      buffer,
+      scan,
+      // A selection and a mark count a block's characters from its start.
+      cutTables: widget.selectionActions == null && widget.onTapMark == null,
+      keepTop: keepTop,
+      topScope: top,
+    );
   }
 
   /// Draws nothing until the next scan lands.
@@ -626,8 +633,8 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
   }
 
   /// The lines a code block is drawn in pieces of, past twice as many
-  /// ([ReadCodePieces.pieceLines]).
-  static const int pieceLines = ReadCodePieces.pieceLines;
+  /// ([ReadPieces.codeLines]).
+  static const int pieceLines = ReadPieces.codeLines;
 
   /// Logs the frame that first put content on screen: how many blocks the scan
   /// found, how many that frame built, and how long the whole open took.
@@ -852,7 +859,7 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     entries.built++;
     _traceFirstContent();
     final piece = entries.pieces[index];
-    if (piece != null) {
+    if (piece != null && block.kind != BlockKind.table) {
       return _selectable(
         block.startLine,
         CodePieceView(
@@ -861,12 +868,13 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
           first: piece.first,
           last: piece.last,
           theme: entries.theme,
-          whole: (start: piece.start, end: piece.end),
+          whole: (start: piece.whole.startLine, end: piece.whole.endLine),
         ),
       );
     }
     final view = _views.of(
-      widget.parser.of(block, entries.shown!),
+      widget.parser.of(piece?.whole ?? block, entries.shown!),
+      piece: piece == null ? null : block,
       theme: entries.theme,
       availableWidth: availableWidth,
       outerItems: outerItems,

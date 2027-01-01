@@ -7,8 +7,8 @@ import 'package:niman/src/markdown/block_parser.dart' show Footnote;
 import 'package:niman/src/markdown/drawn_text.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/code_piece_view.dart';
-import 'package:niman/src/markdown/render/read_code_pieces.dart';
 import 'package:niman/src/markdown/render/read_entries.dart';
+import 'package:niman/src/markdown/render/read_pieces.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
 /// The blocks and footnotes of [ReadEntries], as they are when it is made:
@@ -22,7 +22,7 @@ final class ReadSelectionBlocks {
 
   final ReadParser _parser;
   final List<Block> _blocks;
-  final Map<int, CodePiece> _pieces;
+  final Map<int, BlockPiece> _pieces;
   final SourceBuffer? _buffer;
 
   late final List<Footnote> _footnotes = switch (_buffer) {

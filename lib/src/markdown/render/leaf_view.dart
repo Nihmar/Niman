@@ -46,6 +46,7 @@ final class LeafView extends StatelessWidget {
     this.footnoteNumbers = const <String, int>{},
     this.availableWidth,
     this.printed = false,
+    this.tableLines,
     this.indented = false,
     this.blankLines,
     super.key,
@@ -73,6 +74,9 @@ final class LeafView extends StatelessWidget {
   /// Whether the leaf is drawn on a page (an export) rather than on a
   /// screen: a diagram carries no full-screen button there.
   final bool printed;
+
+  /// The lines of a table to draw, from its first (`BlockView.tableLines`).
+  final ({int start, int end})? tableLines;
 
   /// Whether a paragraph's first line starts in from the others, by the
   /// theme's setting.
@@ -339,5 +343,6 @@ final class LeafView extends StatelessWidget {
     spansOf: _spans,
     footnoteNumbers: footnoteNumbers,
     availableWidth: availableWidth,
+    lines: tableLines,
   );
 }

@@ -544,9 +544,10 @@ void main() {
         return LiveTables.rowsLaid;
       }
 
+      // Asked for its visual lines too, as a frame that draws it does.
       void askAll({Object? reveal}) {
         for (var line = 0; line < 32; line++) {
-          row(tables, line, reveal: reveal);
+          row(tables, line, reveal: reveal)!.wrapped;
         }
       }
 
@@ -561,10 +562,10 @@ void main() {
       revealed = 7;
       expect(
         laid(() => askAll(reveal: 'run 7')),
-        2,
-        reason: 'the row it left and the row it entered, at $budget',
+        1,
+        reason: 'the row it entered, at $budget: the one it left is as it was',
       );
-      expect(laid(askAll), 1, reason: 'the row it left, at $budget');
+      expect(laid(askAll), 0, reason: 'the row it left, at $budget');
       // What stands is what a table laid out from nothing draws.
       revealed = 9;
       askAll(reveal: 'run 9');
@@ -642,6 +643,25 @@ void main() {
         buffer.replaceRange(at, at, insert);
         expectFresh('an edit of $word');
       }
+      // The columns aligned another way: no cell of theirs is touched.
+      final delimiter = buffer.offsetOfLine(1);
+      buffer.replaceRange(delimiter + 1, delimiter + 2, '-');
+      expectFresh('a column aligned to the left');
+      buffer.replaceRange(delimiter + 1, delimiter + 2, ':');
+      // The last row and the one above it change places.
+      final last = buffer.lineAt(4);
+      final above = buffer.lineAt(3);
+      buffer.replaceRange(
+        buffer.offsetOfLine(3),
+        buffer.offsetOfLine(4) + last.length,
+        '$last\n$above',
+      );
+      expectFresh('the last row moved up');
+      buffer.replaceRange(
+        buffer.offsetOfLine(3),
+        buffer.offsetOfLine(4) + above.length,
+        '$above\n$last',
+      );
       // The caret's run shows its marks on its own row, and leaves.
       revealed = 2;
       expectFresh('a reveal', reveal: 'run 2');

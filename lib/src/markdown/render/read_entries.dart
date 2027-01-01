@@ -15,13 +15,13 @@ import 'package:niman/src/markdown/block_parser.dart' show DocumentScope;
 import 'package:niman/src/markdown/column_layout.dart';
 import 'package:niman/src/markdown/render/block_height_map.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
-import 'package:niman/src/markdown/render/read_code_pieces.dart';
 import 'package:niman/src/markdown/render/read_column_hosts.dart';
+import 'package:niman/src/markdown/render/read_pieces.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
 /// The read view's entries and their heights.
 final class ReadEntries {
-  /// The blocks drawn, an entry each: the note's, with its long code blocks
+  /// The blocks drawn, an entry each: the note's, with its long code and tables
   /// in pieces ([pieces]).
   List<Block> get blocks => _blocks;
   List<Block> _blocks = const <Block>[];
@@ -41,7 +41,7 @@ final class ReadEntries {
 
   /// Which entries of the block list are pieces of a longer code block, and
   /// where in it.
-  final ReadCodePieces pieces = ReadCodePieces();
+  final ReadPieces pieces = ReadPieces();
 
   /// The note's side-by-side `columns` blocks (#729).
   final ReadColumnHosts hosts = ReadColumnHosts();
@@ -142,6 +142,7 @@ final class ReadEntries {
   void show(
     SourceBuffer buffer,
     DocumentScan scan, {
+    bool cutTables = false,
     bool keepTop = false,
     DocumentScope? topScope,
   }) {
@@ -149,7 +150,7 @@ final class ReadEntries {
     final changes = scan.changes;
     if (!_follow(changes, scan.blocks)) {
       final top = keepTop ? (blocks: _blocks, heights: _heights) : null;
-      _blocks = pieces.pieced(scan.blocks);
+      _blocks = pieces.pieced(scan.blocks, buffer, tables: cutTables);
       // A new map assumes no block side by side, until a layout says.
       hosts.flags = null;
       _hostsStale = true;
@@ -241,8 +242,8 @@ final class ReadEntries {
   /// on a note of 2 M of them, and forgot every measurement.
   ///
   /// False, with nothing changed, when they do not follow it, were not
-  /// worth keeping, or a long code block is involved: the pane lays those
-  /// out in pieces that are entries of their own, and the changes count
+  /// worth keeping, or a long code block or table is involved: the pane lays
+  /// those out in pieces that are entries of their own, and the changes count
   /// blocks.
   bool _follow(ScanChanges? changes, List<Block> blocks) {
     final heights = _heights;
@@ -263,7 +264,7 @@ final class ReadEntries {
         at < stretch.start + stretch.inserted;
         at++
       ) {
-        if (ReadCodePieces.isLongCode(blocks[at])) return false;
+        if (ReadPieces.isLong(blocks[at])) return false;
       }
     }
     if (length != blocks.length) return false;

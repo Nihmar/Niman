@@ -54,6 +54,7 @@ final class BlockView extends StatelessWidget {
     this.embedImages,
     this.onToggleTask,
     this.printed = false,
+    this.tableLines,
     this.outerItems = 0,
     this.indented = false,
     this.blankLines,
@@ -107,6 +108,10 @@ final class BlockView extends StatelessWidget {
   /// indents it by: the items around a `columns` block (#729), whose
   /// columns are drawn at their indent.
   final int outerItems;
+
+  /// The lines of the block to draw, from its first, when it is a table too
+  /// long to lay out whole and this is a piece of it; null draws all of it.
+  final ({int start, int end})? tableLines;
 
   /// Whether the block, when it is a paragraph, starts with the setting's
   /// indent: it goes on from the one before it.
@@ -194,6 +199,7 @@ final class _Drawer {
       footnoteNumbers: read.footnoteNumbers,
       availableWidth: width,
       printed: view.printed,
+      tableLines: nesting == 0 ? view.tableLines : null,
       indented: view.indented && nesting == 0,
       blankLines: nesting == 0 ? view.blankLines : null,
     ),

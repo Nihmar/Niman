@@ -4,6 +4,7 @@ library;
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
+import 'package:niman/src/markdown/render/source_table_row.dart';
 
 /// Hands a line's last widget back while a new one would draw the same.
 ///
@@ -23,14 +24,12 @@ final class SourceLinesKept {
 
   /// Whether [a] and [b] draw the same, field by field.
   ///
-  /// A table's row never does: its columns are as wide as the other rows make
-  /// them, which no field says. The callbacks are not compared: each reads the
-  /// editor when it is called, and what of the line it holds, its index and its
-  /// block, is compared here.
+  /// A table's row does while the row laid out is the same one: its columns are
+  /// as wide as the other rows make them. The callbacks are not compared: each
+  /// reads the editor when it is called, and what of the line it holds, its
+  /// index and its block, is compared here.
   @visibleForTesting
   static bool drawAlike(SourceLine a, SourceLine b) =>
-      a.tableRow == null &&
-      b.tableRow == null &&
       a.index == b.index &&
       a.styled.text == b.styled.text &&
       listEquals(a.styled.tokens, b.styled.tokens) &&
@@ -71,5 +70,14 @@ final class SourceLinesKept {
       a.caretOn == b.caretOn &&
       a.fence == b.fence &&
       a.outerIndent == b.outerIndent &&
-      a.outerQuotes == b.outerQuotes;
+      a.outerQuotes == b.outerQuotes &&
+      _sameRow(a.tableRow, b);
+
+  /// Whether [row], as drawn, is what [line] draws with the caret where it is.
+  /// A line that is a table's no longer answers with no row, and is another.
+  static bool _sameRow(SourceTableRow? row, SourceLine line) {
+    final now = line.tableRow;
+    if (row == null || now == null) return row == now;
+    return identical(row.drawn, now(line.spot.value));
+  }
 }
