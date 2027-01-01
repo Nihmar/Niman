@@ -6,6 +6,19 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.6.5] - 2027-01-02
+
+Less to wait for when Niman starts, and a new task one tap away.
+
+**Projects are still under heavy development:** how they work may change in
+future updates.
+
+### Changed
+- **Todo** (#1690): on a phone, **+** in Todo adds a task at once. Held, it opens the **New** sheet. In Home, Notes and the Journal it works as before.
+- **Start** (#1689): Niman no longer checks its whole settings database before the first screen: it reads the settings alone, and checks the rest ten seconds later.
+- **History** (#1689): opening a library no longer goes through every old version of every note, only those of the notes changed since. The first time after this update still goes through them all.
+- **Debug log** (#1689): on Android, the log says why the system closed Niman the last three times. If your phone closes it in the background, that is the place to look.
+
 ## [0.6.4] - 2027-01-01
 
 A phone's Niman closer to Android, a smaller download, and quicker typing.
