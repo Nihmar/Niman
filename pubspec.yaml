@@ -101,8 +101,9 @@ dependencies:
   # only: its `WindowManager` is hidden at the import and `getCurrent()`
   # is never called, since window_manager owns the window. Exact pin:
   # pre-1.0 with a moving API. Its vendored C++ compiles into every
-  # platform build, the Android APK included (accepted in the T-PP-16
-  # verdict; see the Risks section of plan/m-platform-parity.md).
+  # platform build (accepted in the T-PP-16 verdict; see the Risks section of
+  # plan/m-platform-parity.md); Android's packaging leaves it out
+  # (android/app/build.gradle.kts).
   nativeapi: 0.2.4
 
   # The native code macOS and iOS share (docs/records/apple-platforms.md):

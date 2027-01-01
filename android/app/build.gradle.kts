@@ -73,6 +73,9 @@ android {
             // its own target platforms, so the ABI is dropped at packaging,
             // which every build path (scripts, CI, flutter run) goes through.
             excludes += "**/armeabi-v7a/**"
+            // The desktop tray's C library (nativeapi): its plugin builds it
+            // for every platform, and nothing on Android opens it.
+            excludes += "**/libcnativeapi.so"
         }
     }
 
