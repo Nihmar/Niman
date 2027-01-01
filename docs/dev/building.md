@@ -265,6 +265,13 @@ artifact is `build/app/outputs/flutter-apk/app-beta-profile.apk`. Both
 scripts refuse any other flavor word before the build starts, rather than
 building the official APK for a typo.
 
+Every build measures its own start, with no define and no cable: a few
+seconds in, one `[start]` line of the debug log (`lib/src/core/start_log.dart`)
+gives the time from `main` to the first frame, the slow frames and the moments
+the app's thread was held, and on Android how long before `main` the process
+and the activity began. The process may be much the older: a reminder or a
+widget starts one with no screen.
+
 ## The desktop testing build
 
 On Windows and Linux both builds are one `niman` executable under one

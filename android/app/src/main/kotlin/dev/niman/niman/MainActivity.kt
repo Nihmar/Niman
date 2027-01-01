@@ -9,6 +9,8 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.PowerManager
+import android.os.Process
+import android.os.SystemClock
 import android.provider.Settings
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
@@ -38,6 +40,9 @@ class MainActivity : FlutterActivity() {
     private val wordBreaks = WordBreakBridge()
     private val audio = AudioBridge()
     private val processText = ProcessTextBridge(this)
+
+    /** When this activity was created, on the clock the log is written by. */
+    private val createdAt = System.currentTimeMillis()
 
     /** The launching intent, handled once (#721). */
     private val launch = LaunchIntent()
@@ -136,6 +141,15 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "moveToBack" -> result.success(moveTaskToBack(true))
+                    // When the process and the activity started, for the
+                    // line a start leaves in the log.
+                    "startedAt" -> result.success(
+                        listOf(
+                            System.currentTimeMillis() -
+                                (SystemClock.elapsedRealtime() - Process.getStartElapsedRealtime()),
+                            createdAt,
+                        ),
+                    )
                     // The `shortService` foreground type is Android 14's.
                     "supportsShortService" ->
                         result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)

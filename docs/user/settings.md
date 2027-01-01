@@ -441,7 +441,8 @@ it was built from, the system and its cores, the device (Android: maker,
 model and Android version), and every screen's size, density and refresh
 rate. A log handed over for a bug or a slow screen is then comparable with
 the next one, and a frame time can be read against the screen's own
-budget — 16.7 ms at 60 Hz, 8.3 ms at 120.
+budget — 16.7 ms at 60 Hz, 8.3 ms at 120. The log also says, at every start,
+how long the app took to show its first screen.
 
 ### Elsewhere
 
