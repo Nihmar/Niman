@@ -35,8 +35,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.descendant(of: row, matching: find.text('100%')), findsOne);
 
-    await tester.tap(row);
-    await tester.pumpAndSettle();
     final slider = tester.widget<Slider>(
       find.byKey(const Key('note-column-width-slider')),
     );
@@ -50,8 +48,6 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('70%'), findsOne);
-    await tester.tap(find.byKey(const Key('settings-slider-save')));
-    await tester.pumpAndSettle();
 
     expect(await controller.noteColumnWidth, minNoteColumnWidth);
     expect(find.descendant(of: row, matching: find.text('70%')), findsOne);

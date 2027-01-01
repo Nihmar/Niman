@@ -1,11 +1,12 @@
 # Themes
 
 Niman's colors have their own page: **Settings → Themes**. Brightness is
-the first row — day, night, or whatever the device says — and under it sit
+at the top, its three choices side by side — day, night, or whatever the
+device says — and under it sit
 the themes, each with its colors in front of you, resolved at the
 brightness on screen so a row reads the way choosing it would.
 
-The one in use carries a filled mark on the left; tapping another wears it
+The one in use carries a filled mark on the left and is tinted; tapping another wears it
 at once, everywhere, and the choice is remembered on this device.
 
 ## The themes the app ships

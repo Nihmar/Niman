@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 
-/// A setting on a scale with its slider in the row (#712): a desktop's
-/// shape, where the phone's row opens a dialog with the slider in it. The
-/// value reads at the slider's end; a drag is kept when it is let go, a
-/// key's step at once.
+/// A setting on a scale with its slider in the row (#712), on every device:
+/// what it changes is seen around it. The value reads at the slider's end; a
+/// drag is kept when it is let go, a key's step at once.
 final class SettingsSliderRow extends StatefulWidget {
   /// Creates the row for [title], reading [value] between [min] and [max].
   const new({

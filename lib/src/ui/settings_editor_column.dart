@@ -1,8 +1,5 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_config.dart';
-import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
@@ -65,45 +62,20 @@ final class SettingsEditorColumn extends StatelessWidget {
         ),
         HighlightRow(
           key: SettingsKeys.noteColumnWidth,
-          child: pointerDense(Theme.of(context))
-              ? SettingsSliderRow(
-                  sliderKey: const Key('note-column-width-slider'),
-                  title: AppStrings.noteColumnWidthTitle,
-                  subtitle: AppStrings.noteColumnWidthSubtitle,
-                  value: noteColumnWidth,
-                  min: minNoteColumnWidth,
-                  max: maxNoteColumnWidth,
-                  divisions: _columnWidthSteps,
-                  format: AppStrings.noteColumnWidthValue,
-                  disabledNote: widthDisabled,
-                  onChanged: onNoteColumnWidth,
-                )
-              : SettingsValueRow(
-                  title: AppStrings.noteColumnWidthTitle,
-                  subtitle: AppStrings.noteColumnWidthSubtitle,
-                  value: AppStrings.noteColumnWidthValue(noteColumnWidth),
-                  disabledNote: widthDisabled,
-                  onTap: () => unawaited(_chooseNoteColumnWidth(context)),
-                ),
+          child: SettingsSliderRow(
+            sliderKey: const Key('note-column-width-slider'),
+            title: AppStrings.noteColumnWidthTitle,
+            subtitle: AppStrings.noteColumnWidthSubtitle,
+            value: noteColumnWidth,
+            min: minNoteColumnWidth,
+            max: maxNoteColumnWidth,
+            divisions: _columnWidthSteps,
+            format: AppStrings.noteColumnWidthValue,
+            disabledNote: widthDisabled,
+            onChanged: onNoteColumnWidth,
+          ),
         ),
       ],
     );
-  }
-
-  /// Asks how wide the note column is.
-  Future<void> _chooseNoteColumnWidth(BuildContext context) async {
-    final width = await showSettingsSlider(
-      context,
-      dialogKey: const Key('note-column-width-dialog'),
-      sliderKey: const Key('note-column-width-slider'),
-      title: AppStrings.noteColumnWidthTitle,
-      subtitle: AppStrings.noteColumnWidthSubtitle,
-      current: noteColumnWidth,
-      min: minNoteColumnWidth,
-      max: maxNoteColumnWidth,
-      divisions: _columnWidthSteps,
-      format: AppStrings.noteColumnWidthValue,
-    );
-    if (width != null) onNoteColumnWidth(width);
   }
 }

@@ -11,7 +11,6 @@ import 'package:niman/src/ui/comic_labels.dart';
 import 'package:niman/src/ui/comic_look_sheet.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/holidays/holiday_settings.dart';
-import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
@@ -94,24 +93,6 @@ final class _SettingsAppearanceScreenState
     if (mounted) setState(() => _weekStart = start);
   }
 
-  /// Asks how large the interface text should be.
-  Future<void> _chooseUiTextScale() async {
-    final scale = await showSettingsSlider(
-      context,
-      dialogKey: const Key('ui-text-scale-dialog'),
-      sliderKey: const Key('ui-text-scale-slider'),
-      title: AppStrings.uiTextScaleTitle,
-      subtitle: AppStrings.uiTextScaleSubtitle,
-      current: _uiTextScale,
-      min: minTextScale,
-      max: maxTextScale,
-      divisions: _textScaleSteps,
-      format: AppStrings.textScaleValue,
-    );
-    if (scale == null) return;
-    await _setUiTextScale(scale);
-  }
-
   Future<void> _setUiTextScale(double scale) async {
     await widget.controller.librarySettings.setUiTextScale(scale);
     if (mounted) setState(() => _uiTextScale = scale);
@@ -167,25 +148,17 @@ final class _SettingsAppearanceScreenState
             rows: [
               HighlightRow(
                 key: SettingsKeys.uiTextScale,
-                // A desktop's slider sits in the row (#712).
-                child: pointerDense(Theme.of(context))
-                    ? SettingsSliderRow(
-                        sliderKey: const Key('ui-text-scale-slider'),
-                        title: AppStrings.uiTextScaleTitle,
-                        subtitle: AppStrings.uiTextScaleSubtitle,
-                        value: _uiTextScale,
-                        min: minTextScale,
-                        max: maxTextScale,
-                        divisions: _textScaleSteps,
-                        format: AppStrings.textScaleValue,
-                        onChanged: (scale) => unawaited(_setUiTextScale(scale)),
-                      )
-                    : SettingsValueRow(
-                        title: AppStrings.uiTextScaleTitle,
-                        subtitle: AppStrings.uiTextScaleSubtitle,
-                        value: AppStrings.textScaleValue(_uiTextScale),
-                        onTap: () => unawaited(_chooseUiTextScale()),
-                      ),
+                child: SettingsSliderRow(
+                  sliderKey: const Key('ui-text-scale-slider'),
+                  title: AppStrings.uiTextScaleTitle,
+                  subtitle: AppStrings.uiTextScaleSubtitle,
+                  value: _uiTextScale,
+                  min: minTextScale,
+                  max: maxTextScale,
+                  divisions: _textScaleSteps,
+                  format: AppStrings.textScaleValue,
+                  onChanged: (scale) => unawaited(_setUiTextScale(scale)),
+                ),
               ),
               // The desktops only (#1549): a phone and a tablet select by
               // touch, and show the boxes when they do.

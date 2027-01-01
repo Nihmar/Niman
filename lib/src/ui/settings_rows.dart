@@ -21,6 +21,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/app_switch.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/settings_dialogs.dart';
 import 'package:niman/src/ui/settings_row_text.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -205,6 +206,10 @@ final class SettingsRowFrame extends StatelessWidget {
     Widget greyed(Widget child) =>
         enabled ? child : Opacity(opacity: 0.45, child: child);
     final theme = Theme.of(context);
+    // A list's sizes under a thumb; a pointer's rows are closer and smaller.
+    final titleStyle = pointerDense(theme)
+        ? theme.textTheme.titleSmall
+        : theme.textTheme.bodyLarge;
     final text = Padding(
       padding: _textPadding,
       child: SettingsRowText(
@@ -212,10 +217,8 @@ final class SettingsRowFrame extends StatelessWidget {
           Text(
             title,
             style: destructive
-                ? theme.textTheme.titleSmall?.copyWith(
-                    color: theme.colorScheme.error,
-                  )
-                : theme.textTheme.titleSmall,
+                ? titleStyle?.copyWith(color: theme.colorScheme.error)
+                : titleStyle,
           ),
         ),
         note: _note(theme),
@@ -269,6 +272,9 @@ final class SettingsRowFrame extends StatelessWidget {
     final description = disabledNote ?? this.description;
     final warning = this.warning;
     if (description == null && warning == null) return null;
+    final descriptionStyle = pointerDense(theme)
+        ? theme.textTheme.bodySmall
+        : theme.textTheme.bodyMedium;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -276,7 +282,7 @@ final class SettingsRowFrame extends StatelessWidget {
         if (description != null)
           Text(
             description,
-            style: theme.textTheme.bodySmall?.copyWith(
+            style: descriptionStyle?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
           ),
@@ -291,9 +297,7 @@ final class SettingsRowFrame extends StatelessWidget {
                   color: theme.colorScheme.error,
                 ),
                 const SizedBox(width: 6),
-                Expanded(
-                  child: Text(warning, style: theme.textTheme.bodySmall),
-                ),
+                Expanded(child: Text(warning, style: descriptionStyle)),
               ],
             ),
           ),
