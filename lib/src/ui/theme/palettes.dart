@@ -92,6 +92,13 @@ ThemeData buildAppTheme(AppTheme theme, Brightness brightness) {
       data.textTheme.labelLarge,
     ),
     segmentedButtonTheme: selectionSegmentedTheme(colors.tokens),
+    // The one main action of a page wears the accent itself.
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: colors.scheme.primary,
+      foregroundColor: colors.scheme.onPrimary,
+    ),
+    // Every sheet says it can be dragged away.
+    bottomSheetTheme: const BottomSheetThemeData(showDragHandle: true),
   );
   // A snackbar over a desktop window is a toast, not a bar across the
   // whole bottom edge (#712): floating and capped where a pointer aims,
