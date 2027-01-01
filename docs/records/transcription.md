@@ -60,7 +60,7 @@ progress, and the text goes into the clip's description.
 | File | Role |
 |------|------|
 | `transcription/wav_convert.dart`, `wav_resampler.dart` | WAV (PCM 8/16/24/32, float 32/64, extensible, any channels) to 16 kHz mono PCM16 in an isolate, streamed in blocks. Windowed-sinc filter, cutoff at 90 % of the lower Nyquist, 256 precomputed phases. |
-| `transcription/clip_preparation.dart` | The clip copied into a temp work folder: converted when WAV; on Android other formats are copied for the package's FFmpeg; on macOS and iOS they are decoded to WAV by AVFoundation (`transcription/system_audio_decoder.dart`, `packages/niman_apple`) and then converted; elsewhere refused. |
+| `transcription/clip_preparation.dart` | The clip copied into a temp work folder: converted when WAV; another format is decoded to WAV by the system (`transcription/system_audio_decoder.dart`: MediaCodec in `AudioDecoder.kt` on Android, AVFoundation in `packages/niman_apple` on macOS and iOS) and then converted; on Linux and Windows refused. |
 | `transcription/speech_transcriber.dart` | `SpeechTranscriber` seam, answering a `TranscriptResult` (the text, and the segments when the engine gave them); `WhisperTranscriber` (keeps the model loaded, asks for segments, suppresses non-speech tokens, turns the package's `null` into an error); `cleanTranscript` drops `[...]` markers and joins segments. |
 | `ui/kinds/audio_transcript_note.dart` | Save the transcript as a note (#1477): `AudioTranscriptNoteFlow` writes `<audio note> - Transcript.md` beside the audio note (clip embed, then the description's lines), asks before replacing one that exists (`TranscriptNotes`, the seam; `LibraryTranscriptNotes` over the library's operations), and adds a link to it to the clip's description once. A copy, not synced. |
 | `transcription/timed_transcript.dart` | The times of the segments (#1477): `timedTranscript` writes one line a segment, a blank line apart (the description is a block quote of a Markdown note: lines one under the other would be one paragraph to the read view, an export or another editor; `AudioDescription` skips the blank ones, and notes kept without them still read), `[m:ss] text` (`[h:mm:ss]` from the first hour), each cleaned as `cleanTranscript` does; `parseTranscriptLine` reads a line back and `transcriptLineAt` finds the one a clip is playing. The queue writes the timed lines when there are segments, else the one paragraph. |
@@ -177,6 +177,26 @@ Flutter Gradle plugin). Release APK with whisper_ggml: **96.1 MB**
 (+9.4 MB over the 86.7 MB universal APK without it). Switching recording
 to 16 kHz mono is tracked separately in
 [#87](https://github.com/Nihmar/Niman/issues/87).
+
+**Since (2027-01-01): no FFmpeg on Android either.** It was 14.9 MB of the
+APK, run only for clips that are not WAV, and the 2.1.0 build the app pinned
+held FFmpeg 7.1.1, open to CVE-2026-8461. `whisper_ggml` 2.14 hands a 16 kHz
+PCM16 WAV straight to whisper, which is what the app always prepares, so:
+
+- `AudioDecoder.kt` decodes other formats with `MediaExtractor` and
+  `MediaCodec`, behind the `niman/audio` channel the Apple platforms already
+  answered. Every extension the audio note takes (`audioExtensions`) is a
+  format Android documents as supported. A file the system cannot read fails
+  with its reason in the clip's strip, where FFmpeg might have read it.
+- `packages/ffmpeg_kit_flutter_new_min` is three files with the names
+  `whisper_ggml` imports and no FFmpeg (see its README).
+- The decoded WAV keeps the source's rate and channels, so a clip needs room
+  in the temp folder while it is prepared: about 10 MB a minute at 44.1 kHz
+  stereo.
+
+The beta APK went from 95.1 to 78.5 MB with it and with the desktop tray's
+library left out (1.7 MB). The tables above and the findings below are the
+ones of the first version.
 
 ### Findings that shape the implementation
 

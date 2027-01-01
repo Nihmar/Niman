@@ -1,6 +1,7 @@
-/// Audio formats other than WAV decoded by the system, where Niman ships
-/// no FFmpeg: AVFoundation on macOS and iOS, through `packages/niman_apple`
-/// (docs/records/apple-platforms.md).
+/// Audio formats other than WAV decoded by the system: MediaCodec on
+/// Android (`AudioDecoder.kt`), AVFoundation on macOS and iOS, through
+/// `packages/niman_apple` (docs/records/transcription.md). Niman ships no
+/// FFmpeg.
 ///
 /// The decoder writes a PCM16 WAV at the source's own rate and channels;
 /// the Dart resampler takes it to whisper's 16 kHz mono like any recorded
@@ -17,14 +18,16 @@ typedef AudioDecoder = Future<void> Function({
   required String target,
 });
 
-/// The host's decoder, or null where it has none: Android converts in
-/// `whisper_ggml`'s FFmpeg, Linux and Windows take WAV only.
+/// The host's decoder, or null where it has none: Linux and Windows take
+/// WAV only.
 AudioDecoder? systemAudioDecoder() =>
-    Platform.isIOS || Platform.isMacOS ? _decodeWithAvFoundation : null;
+    Platform.isAndroid || Platform.isIOS || Platform.isMacOS
+    ? _decodeWithSystem
+    : null;
 
 const MethodChannel _audio = MethodChannel('niman/audio');
 
-Future<void> _decodeWithAvFoundation({
+Future<void> _decodeWithSystem({
   required String source,
   required String target,
 }) => _audio.invokeMethod<void>('decodeToWav', {

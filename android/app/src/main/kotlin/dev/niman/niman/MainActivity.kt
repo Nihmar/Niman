@@ -36,6 +36,7 @@ class MainActivity : FlutterActivity() {
     private val readAloud = ReadAloudBridge(this)
     private val work = WorkBridge(this)
     private val wordBreaks = WordBreakBridge()
+    private val audio = AudioBridge()
     private val processText = ProcessTextBridge(this)
 
     /** The launching intent, handled once (#721). */
@@ -76,6 +77,7 @@ class MainActivity : FlutterActivity() {
         readAloud.attach(flutterEngine.dartExecutor.binaryMessenger)
         work.attach(flutterEngine.dartExecutor.binaryMessenger)
         wordBreaks.attach(flutterEngine.dartExecutor.binaryMessenger)
+        audio.attach(flutterEngine.dartExecutor.binaryMessenger)
         processText.attach(flutterEngine.dartExecutor.binaryMessenger)
         // Cold start: this runs while Dart is still booting, so the
         // launching intent's action waits until Dart asks for it.
@@ -196,6 +198,7 @@ class MainActivity : FlutterActivity() {
         readAloud.detach()
         work.detach()
         wordBreaks.detach()
+        audio.detach()
         processText.detach()
         super.cleanUpFlutterEngine(flutterEngine)
     }

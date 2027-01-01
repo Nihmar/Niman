@@ -159,7 +159,7 @@ void main() {
     queue = TranscriptionQueue(
       models: models,
       transcriber: transcriber,
-      packageConverts: false,
+      decoder: () => null,
     );
     addTearDown(() async {
       queue.dispose();
