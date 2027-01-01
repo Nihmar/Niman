@@ -74,8 +74,12 @@ abstract final class LibrarySeal {
   });
 
   /// Draws the key of the library at [root] and leaves it there under
-  /// [password]. The files are encrypted by [sealFiles].
+  /// [password]. The files are encrypted by [sealFiles]. Throws where there is
+  /// one already: what it encrypted could never be read again.
   static Future<Uint8List> create(String root, String password) async {
+    if (await isSealed(root)) {
+      throw FileSystemException('Encrypted already', root);
+    }
     final key = sealedRandom(32);
     await setPassword(root, key, password);
     return key;
@@ -222,9 +226,10 @@ abstract final class LibrarySeal {
       final next = rawFile('$path$sealingSuffix');
       _pour(file, next, key, seal: true);
       _same(file, next, key);
-      next
-        ..setLastModifiedSync(file.lastModifiedSync())
-        ..renameSync(done.path);
+      next.setLastModifiedSync(file.lastModifiedSync());
+      // Written by the app while this was: that one is newer, and stays.
+      if (done.existsSync()) done = rawFile('${_free(path)}$sealedSuffix');
+      next.renameSync(done.path);
       file.deleteSync();
     });
   }
@@ -233,7 +238,13 @@ abstract final class LibrarySeal {
     final (root, key, progress) = job;
     return _through(_files(root, sealed: true), progress, (path) {
       final file = rawFile(path);
-      final done = SealedFiles.nameOf(path);
+      var done = SealedFiles.nameOf(path);
+      if (rawFile(done).existsSync()) {
+        // Opened before this was stopped; or put there since by another
+        // program, and then both are kept.
+        if (_isSame(rawFile(done), file, key)) return file.deleteSync();
+        done = _free(done);
+      }
       final next = rawFile('$done$sealingSuffix');
       _pour(file, next, key, seal: false);
       next

@@ -282,6 +282,25 @@ void main() {
     );
   });
 
+  test(
+    'opened again, nothing is written over, and no key is drawn twice',
+    () async {
+      SealedFiles.roots = const [];
+      final note = at('a.md');
+      await File(note).writeAsString('one');
+      final drawn = await LibrarySeal.create(root, 'a password');
+      await expectLater(
+        LibrarySeal.create(root, 'another'),
+        throwsA(isA<FileSystemException>()),
+      );
+      await LibrarySeal.sealFiles(root, drawn);
+      await rawFile(note).writeAsString('by another program');
+      expect(await LibrarySeal.openFiles(root, drawn), isEmpty);
+      expect(await rawFile(note).readAsString(), 'by another program');
+      expect(await rawFile(p.join(root, 'a 2.md')).readAsString(), 'one');
+    },
+  );
+
   test('what changes in the folder is told by its own name', () async {
     final events = <String>[];
     final watch = Directory(root)
