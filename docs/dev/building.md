@@ -270,7 +270,10 @@ seconds in, one `[start]` line of the debug log (`lib/src/core/start_log.dart`)
 gives the time from `main` to the first frame, the slow frames and the moments
 the app's thread was held, and on Android how long before `main` the process
 and the activity began. The process may be much the older: a reminder or a
-widget starts one with no screen.
+widget starts one with no screen. On Android the lines after it say why the
+system ended the last three processes, how they stood and what they weighed
+(`lib/src/core/exit_log.dart`): what to read when a phone closes Niman in the
+background.
 
 ## The desktop testing build
 

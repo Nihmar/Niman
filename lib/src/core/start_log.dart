@@ -4,6 +4,7 @@ import 'dart:ui';
 
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:niman/src/core/exit_log.dart';
 import 'package:niman/src/core/logging.dart';
 
 const AppLogger _log = AppLogger(name: 'start');
@@ -48,6 +49,7 @@ void logStart(DateTime main) {
         activity: before?.activity,
       ),
     );
+    await logLastExits();
   });
 }
 

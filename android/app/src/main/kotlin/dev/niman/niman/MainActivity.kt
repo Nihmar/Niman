@@ -150,6 +150,7 @@ class MainActivity : FlutterActivity() {
                             createdAt,
                         ),
                     )
+                    "lastExits" -> result.success(lastExits())
                     // The `shortService` foreground type is Android 14's.
                     "supportsShortService" ->
                         result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -262,6 +263,21 @@ class MainActivity : FlutterActivity() {
             Uri.fromParts("package", packageName, null),
         )
         return open(intent)
+    }
+
+    /** Why Android ended Niman's last processes, newest first. */
+    private fun lastExits(): List<Map<String, Any?>> {
+        val manager = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        return manager.getHistoricalProcessExitReasons(packageName, 0, 3).map {
+            mapOf(
+                "at" to it.timestamp,
+                "reason" to it.reason,
+                "status" to it.status,
+                "importance" to it.importance,
+                "rssKb" to it.rss,
+                "description" to it.description,
+            )
+        }
     }
 
     /** Starts [intent]; false when no activity handles it. */
