@@ -386,6 +386,31 @@ final class AppStrings {
   static String get epubFontSans => _s.epubFontSans;
   static String get epubFontMono => _s.epubFontMono;
   static String get epubTextSizeTitle => _s.epubTextSizeTitle;
+  static String get epubScopeThis => _s.epubScopeThis;
+  static String get epubScopeAll => _s.epubScopeAll;
+  static String get epubScopeThisHint => _s.epubScopeThisHint;
+  static String get epubScopeAllHint => _s.epubScopeAllHint;
+  static String get epubUseSharedLook => _s.epubUseSharedLook;
+  static String get epubThemeForAll => _s.epubThemeForAll;
+  static String get epubTwoPagesTitle => _s.epubTwoPagesTitle;
+  static String get epubHyphenateTitle => _s.epubHyphenateTitle;
+  static String get epubHyphenateMissing => _s.epubHyphenateMissing;
+  static String get epubIndentTitle => _s.epubIndentTitle;
+  static String get epubWeightTitle => _s.epubWeightTitle;
+  static String get epubWeightOnlyLiterata => _s.epubWeightOnlyLiterata;
+  static String get epubTabText => _s.epubTabText;
+  static String get epubTabParagraphs => _s.epubTabParagraphs;
+  static String get epubTabPage => _s.epubTabPage;
+  static String get epubLetterSpacingTitle => _s.epubLetterSpacingTitle;
+  static String get epubWordSpacingTitle => _s.epubWordSpacingTitle;
+  static String get epubLineSpacingTitle => _s.epubLineSpacingTitle;
+  static String get epubParagraphSpacingTitle => _s.epubParagraphSpacingTitle;
+  static String get epubMarginTitle => _s.epubMarginTitle;
+  static String get epubColumnAsNotes => _s.epubColumnAsNotes;
+  static String get epubJustifyTitle => _s.epubJustifyTitle;
+  static String get epubSpacingNone => _s.epubSpacingNone;
+  static String get epubResetTab => _s.epubResetTab;
+  static String get epubColumnFull => _s.epubColumnFull;
 
   // Books: reading progress (#1275).
   static String epubProgressBook(int percent, int chapter, int chapters) =>
@@ -650,6 +675,11 @@ final class AppStrings {
         : rate.toString();
     return '${text.replaceAll('.', _s.decimalSeparator)}×';
   }
+
+  /// A plain number of the books' look, e.g. "1.5", in the language's
+  /// decimal separator.
+  static String epubNumber(double value) =>
+      readAloudRate(value).replaceAll('×', '');
 
   /// A text size as a row's value, e.g. "120%".
   static String textScaleValue(double scale) => '${(scale * 100).round()}%';

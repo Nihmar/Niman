@@ -23,6 +23,21 @@ List<Selectable>? selectablesIn(Selectable selectable) => switch (selectable) {
   _ => null,
 };
 
+/// The texts of [block], the container of a block's texts, in order: of each,
+/// the pieces a selection is told by, which a picture or a formula in the
+/// text parts.
+Iterable<List<Selectable>> textsIn(Selectable block) sync* {
+  final inner = selectablesIn(block);
+  if (inner == null) return;
+  if (inner.any((child) => selectablesIn(child) == null)) {
+    yield inner;
+  } else {
+    for (final child in inner) {
+      yield* textsIn(child);
+    }
+  }
+}
+
 /// The text selected in [block], the container of a block's texts.
 String drawnSelectionOf(Selectable block) {
   final out = StringBuffer();

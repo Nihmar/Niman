@@ -139,9 +139,14 @@ class ReadAloudHost extends ChangeNotifier {
 
   void _follow() {
     final spoken = _reading?.sentence;
-    if (active && !_away && spoken != null && spoken.line != _followed) {
+    final view = this.view();
+    // A paragraph goes to the top once; a page is turned in its middle.
+    if (active &&
+        !_away &&
+        spoken != null &&
+        (spoken.line != _followed || (view?.turns ?? false))) {
       _followed = spoken.line;
-      view()?.showAnchor((line: spoken.line, fraction: 0));
+      view?.reveal(spoken.line, at: spoken.sentence.chars?.start ?? 0);
     }
     notifyListeners();
   }

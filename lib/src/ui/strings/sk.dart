@@ -558,6 +558,56 @@ final class SlovakStrings extends Strings {
   String get epubFontMono => 'Neproporcionálne';
   @override
   String get epubTextSizeTitle => 'Veľkosť textu';
+  @override
+  String get epubScopeThis => 'Táto kniha';
+  @override
+  String get epubScopeAll => 'Všetky knihy';
+  @override
+  String get epubScopeThisHint => 'Zmeny tu platia len pre túto knihu';
+  @override
+  String get epubScopeAllHint => 'Pre knihy bez vlastných volieb';
+  @override
+  String get epubUseSharedLook => 'Použiť hodnoty všetkých kníh';
+  @override
+  String get epubThemeForAll => 'Táto karta platí pre všetky knihy';
+  @override
+  String get epubTwoPagesTitle => 'Dve strany na širokej obrazovke';
+  @override
+  String get epubHyphenateTitle => 'Delenie slov';
+  @override
+  String get epubHyphenateMissing => 'Nie je pre jazyk tejto knihy';
+  @override
+  String get epubIndentTitle => 'Odsadenie prvého riadka';
+  @override
+  String get epubWeightTitle => 'Hrúbka textu';
+  @override
+  String get epubWeightOnlyLiterata => 'Len s písmom Literata';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Odseky';
+  @override
+  String get epubTabPage => 'Strana';
+  @override
+  String get epubLetterSpacingTitle => 'Medzery medzi písmenami';
+  @override
+  String get epubWordSpacingTitle => 'Medzery medzi slovami';
+  @override
+  String get epubLineSpacingTitle => 'Riadkovanie';
+  @override
+  String get epubParagraphSpacingTitle => 'Medzery medzi odsekmi';
+  @override
+  String get epubMarginTitle => 'Okraje';
+  @override
+  String get epubColumnAsNotes => 'Ako poznámky';
+  @override
+  String get epubJustifyTitle => 'Zarovnanie do bloku';
+  @override
+  String get epubSpacingNone => 'Žiadne';
+  @override
+  String get epubResetTab => 'Obnoviť túto kartu';
+  @override
+  String get epubColumnFull => 'Text už vypĺňa obrazovku';
 
   // Books: reading progress (#1275).
   @override

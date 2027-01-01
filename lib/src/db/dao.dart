@@ -666,13 +666,3 @@ final class NoteDao {
 /// after every descendant.
 ({String from, String to}) subtreePathRange(String path) =>
     (from: '$path/', to: '${path}0');
-
-/// Escapes SQL `LIKE` wildcards in [s] so it can be used safely with an
-/// `ESCAPE '\'` clause. Public: the contains search (T-M3-08) builds its
-/// pattern with it.
-String sqlLikeEscape(String s) {
-  return s
-      .replaceAll(r'\', r'\\')
-      .replaceAll('%', r'\%')
-      .replaceAll('_', r'\_');
-}

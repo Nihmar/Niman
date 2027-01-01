@@ -42,12 +42,6 @@ enum TodoSort {
   creation,
 }
 
-/// One token filter chip: the sigil disambiguates (`+p` vs `@p`).
-///
-/// Values come from the parser (`+`/`@`/`#` + `\S+`), so they never hold
-/// whitespace and the first char is always the kind.
-typedef TodoTokenRef = String;
-
 /// The tab's list filter: due range, AND-ed token chips, sort key.
 @immutable
 final class TodoFilter {

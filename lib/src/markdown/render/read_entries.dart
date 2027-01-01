@@ -15,13 +15,13 @@ import 'package:niman/src/markdown/block_parser.dart' show DocumentScope;
 import 'package:niman/src/markdown/column_layout.dart';
 import 'package:niman/src/markdown/render/block_height_map.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
-import 'package:niman/src/markdown/render/read_code_pieces.dart';
 import 'package:niman/src/markdown/render/read_column_hosts.dart';
+import 'package:niman/src/markdown/render/read_pieces.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
 /// The read view's entries and their heights.
 final class ReadEntries {
-  /// The blocks drawn, an entry each: the note's, with its long code blocks
+  /// The blocks drawn, an entry each: the note's, with its long code and tables
   /// in pieces ([pieces]).
   List<Block> get blocks => _blocks;
   List<Block> _blocks = const <Block>[];
@@ -41,7 +41,7 @@ final class ReadEntries {
 
   /// Which entries of the block list are pieces of a longer code block, and
   /// where in it.
-  final ReadCodePieces pieces = ReadCodePieces();
+  final ReadPieces pieces = ReadPieces();
 
   /// The note's side-by-side `columns` blocks (#729).
   final ReadColumnHosts hosts = ReadColumnHosts();
@@ -96,6 +96,37 @@ final class ReadEntries {
     lineHeight: 21,
   );
 
+  /// How tall a blank line of block [index] is, in lines: the setting's, but a
+  /// whole one at least beside a heading, which keeps its distance however
+  /// close the paragraphs are.
+  double blankLinesAt(int index) {
+    final set = (_theme ?? _fallbackTheme).setting.blankLines;
+    bool heads(int at) =>
+        at >= 0 && at < _blocks.length && _blocks[at].kind == BlockKind.heading;
+    return set < 1 && (heads(index - 1) || heads(index + 1)) ? 1 : set;
+  }
+
+  /// Whether block [index] is a paragraph of prose going on from what comes
+  /// before it, which a book indents: not the first of the text, nor the
+  /// first after a heading or a rule, nor an item's.
+  bool goesOn(int index) {
+    final block = _blocks[index];
+    if (block.kind != BlockKind.paragraph || block.listDepth >= 0) {
+      return false;
+    }
+    var before = index - 1;
+    while (before >= 0 && _blocks[before].kind == BlockKind.blank) {
+      before--;
+    }
+    return before >= 0 &&
+        switch (_blocks[before].kind) {
+          BlockKind.heading ||
+          BlockKind.thematicBreak ||
+          BlockKind.frontmatter => false,
+          _ => true,
+        };
+  }
+
   /// Takes [scan], the blocks of [buffer].
   ///
   /// With [keepTop], what is shown is the top of the note alone
@@ -111,6 +142,7 @@ final class ReadEntries {
   void show(
     SourceBuffer buffer,
     DocumentScan scan, {
+    bool cutTables = false,
     bool keepTop = false,
     DocumentScope? topScope,
   }) {
@@ -118,7 +150,7 @@ final class ReadEntries {
     final changes = scan.changes;
     if (!_follow(changes, scan.blocks)) {
       final top = keepTop ? (blocks: _blocks, heights: _heights) : null;
-      _blocks = pieces.pieced(scan.blocks);
+      _blocks = pieces.pieced(scan.blocks, buffer, tables: cutTables);
       // A new map assumes no block side by side, until a layout says.
       hosts.flags = null;
       _hostsStale = true;
@@ -210,8 +242,8 @@ final class ReadEntries {
   /// on a note of 2 M of them, and forgot every measurement.
   ///
   /// False, with nothing changed, when they do not follow it, were not
-  /// worth keeping, or a long code block is involved: the pane lays those
-  /// out in pieces that are entries of their own, and the changes count
+  /// worth keeping, or a long code block or table is involved: the pane lays
+  /// those out in pieces that are entries of their own, and the changes count
   /// blocks.
   bool _follow(ScanChanges? changes, List<Block> blocks) {
     final heights = _heights;
@@ -232,7 +264,7 @@ final class ReadEntries {
         at < stretch.start + stretch.inserted;
         at++
       ) {
-        if (ReadCodePieces.isLongCode(blocks[at])) return false;
+        if (ReadPieces.isLong(blocks[at])) return false;
       }
     }
     if (length != blocks.length) return false;
@@ -328,9 +360,9 @@ final class ReadEntries {
       BlockKind.heading => line * 1.3,
       BlockKind.math => block.lineCount * line * 1.6,
       BlockKind.div => textScaler.scale(theme.divBand),
+      BlockKind.blank => block.lineCount * line * blankLinesAt(index),
       BlockKind.fencedCode ||
       BlockKind.indentedCode ||
-      BlockKind.blank ||
       BlockKind.table ||
       BlockKind.html ||
       BlockKind.listItem ||

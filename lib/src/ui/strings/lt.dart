@@ -553,6 +553,57 @@ final class LithuanianStrings extends Strings {
   String get epubFontMono => 'Lygiaplotis';
   @override
   String get epubTextSizeTitle => 'Teksto dydis';
+  @override
+  String get epubScopeThis => 'Ši knyga';
+  @override
+  String get epubScopeAll => 'Visos knygos';
+  @override
+  String get epubScopeThisHint =>
+      'Tai, ką čia pakeisite, galioja tik šiai knygai';
+  @override
+  String get epubScopeAllHint => 'Knygoms be savo pasirinkimų';
+  @override
+  String get epubUseSharedLook => 'Naudoti visų knygų reikšmes';
+  @override
+  String get epubThemeForAll => 'Ši kortelė galioja visoms knygoms';
+  @override
+  String get epubTwoPagesTitle => 'Du puslapiai plačiame ekrane';
+  @override
+  String get epubHyphenateTitle => 'Žodžių kėlimas';
+  @override
+  String get epubHyphenateMissing => 'Šios knygos kalbai nėra';
+  @override
+  String get epubIndentTitle => 'Pirmos eilutės įtrauka';
+  @override
+  String get epubWeightTitle => 'Teksto storis';
+  @override
+  String get epubWeightOnlyLiterata => 'Tik su „Literata“';
+  @override
+  String get epubTabText => 'Tekstas';
+  @override
+  String get epubTabParagraphs => 'Pastraipos';
+  @override
+  String get epubTabPage => 'Puslapis';
+  @override
+  String get epubLetterSpacingTitle => 'Tarpas tarp raidžių';
+  @override
+  String get epubWordSpacingTitle => 'Tarpas tarp žodžių';
+  @override
+  String get epubLineSpacingTitle => 'Tarpas tarp eilučių';
+  @override
+  String get epubParagraphSpacingTitle => 'Tarpas tarp pastraipų';
+  @override
+  String get epubMarginTitle => 'Paraštės';
+  @override
+  String get epubColumnAsNotes => 'Kaip užrašų';
+  @override
+  String get epubJustifyTitle => 'Abipusė lygiuotė';
+  @override
+  String get epubSpacingNone => 'Nėra';
+  @override
+  String get epubResetTab => 'Atkurti šią kortelę';
+  @override
+  String get epubColumnFull => 'Tekstas jau užpildo ekraną';
 
   // Books: reading progress (#1275).
   @override

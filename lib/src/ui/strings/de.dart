@@ -568,6 +568,57 @@ final class GermanStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Textgröße';
+  @override
+  String get epubScopeThis => 'Dieses Buch';
+  @override
+  String get epubScopeAll => 'Alle Bücher';
+  @override
+  String get epubScopeThisHint => 'Änderungen hier gelten nur für dieses Buch';
+  @override
+  String get epubScopeAllHint => 'Für Bücher ohne eigene Auswahl';
+  @override
+  String get epubUseSharedLook => 'Werte aller Bücher verwenden';
+  @override
+  String get epubThemeForAll => 'Dieser Tab gilt für alle Bücher';
+  @override
+  String get epubTwoPagesTitle => 'Zwei Seiten auf breitem Bildschirm';
+  @override
+  String get epubHyphenateTitle => 'Silbentrennung';
+  @override
+  String get epubHyphenateMissing =>
+      'Für die Sprache dieses Buchs nicht verfügbar';
+  @override
+  String get epubIndentTitle => 'Einzug der ersten Zeile';
+  @override
+  String get epubWeightTitle => 'Schriftstärke';
+  @override
+  String get epubWeightOnlyLiterata => 'Nur mit Literata';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Absätze';
+  @override
+  String get epubTabPage => 'Seite';
+  @override
+  String get epubLetterSpacingTitle => 'Abstand zwischen Buchstaben';
+  @override
+  String get epubWordSpacingTitle => 'Abstand zwischen Wörtern';
+  @override
+  String get epubLineSpacingTitle => 'Zeilenabstand';
+  @override
+  String get epubParagraphSpacingTitle => 'Abstand zwischen Absätzen';
+  @override
+  String get epubMarginTitle => 'Ränder';
+  @override
+  String get epubColumnAsNotes => 'Wie die Notizen';
+  @override
+  String get epubJustifyTitle => 'Blocksatz';
+  @override
+  String get epubSpacingNone => 'Keiner';
+  @override
+  String get epubResetTab => 'Diesen Tab zurücksetzen';
+  @override
+  String get epubColumnFull => 'Der Text füllt den Bildschirm bereits';
 
   // Books: reading progress (#1275).
   @override

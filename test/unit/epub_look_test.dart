@@ -6,6 +6,7 @@ import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_progress.dart';
+import 'package:niman/src/epub/epub_spacing.dart';
 
 void main() {
   test('a fresh library reads its books in Literata, in the app colors', () {
@@ -91,6 +92,57 @@ void main() {
     expect(read(maxBookTextScale).textScale, maxBookTextScale);
     expect(read(4).textScale, maxBookTextScale, reason: 'a hand-edited file');
     expect(read(0.5).textScale, minTextScale);
+  });
+
+  test('a fresh library spaces its books as the app always did', () {
+    const spacing = EpubSpacing();
+    expect(const EpubLook().spacing, spacing);
+    expect(spacing.of(EpubMeasure.lines), 1.5);
+    expect(spacing.of(EpubMeasure.paragraphs), 1);
+    expect(spacing.of(EpubMeasure.margin), 16);
+    expect(spacing[EpubMeasure.column], isNull, reason: 'as the notes');
+    expect(spacing.isOn(EpubToggle.justify), isFalse);
+    expect(spacing.toJson(), isEmpty);
+  });
+
+  test('every measure and toggle goes to the settings and back', () {
+    var spacing = const EpubSpacing();
+    for (final measure in EpubMeasure.values) {
+      spacing = spacing.withMeasure(measure, measure.max);
+    }
+    for (final toggle in EpubToggle.values) {
+      spacing = spacing.withToggle(toggle, on: !toggle.standard);
+    }
+    expect(spacing.toJson().keys.toSet(), EpubSpacing.keys);
+    final look = EpubLook(spacing: spacing);
+    expect(EpubLook.fromJson(look.toJson()), look);
+    expect(EpubLook.fromJson(look.toJson()).hashCode, look.hashCode);
+
+    // Set back one by one, nothing is left to keep.
+    for (final measure in EpubMeasure.values) {
+      spacing = spacing.withMeasure(measure, measure.standard);
+    }
+    for (final toggle in EpubToggle.values) {
+      spacing = spacing.withToggle(toggle, on: toggle.standard);
+    }
+    expect(spacing, const EpubSpacing());
+    expect(spacing.toJson(), isEmpty);
+  });
+
+  test('a measure is on its grid, the nearest end when out of it', () {
+    double? lines(Object? raw) =>
+        EpubSpacing.fromJson({EpubMeasure.lines.key: raw})[EpubMeasure.lines];
+    expect(lines(1.7), 1.7);
+    expect(lines(1.6799), 1.7);
+    expect(lines(9), 2.2);
+    expect(lines(-1), 1.2);
+    expect(lines('wide'), 1.5);
+    expect(lines(double.nan), 1.5);
+    expect(
+      EpubSpacing.fromJson(const {'epubJustify': 'yes'})
+          .isOn(EpubToggle.justify),
+      isFalse,
+    );
   });
 
   test('clearing the theme and brightness puts back the app ones', () {

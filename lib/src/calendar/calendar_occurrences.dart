@@ -76,9 +76,6 @@ final class CalendarOccurrences {
     for (final rule in _rules) rule.anchor,
   };
 
-  /// Whether any event of the file repeats.
-  bool get hasRules => _rules.isNotEmpty;
-
   /// Every event on [date], in time order — an event with no time written
   /// last, in the order the file writes them.
   List<CalendarEntryEvent> eventsOn(DateTime date) {

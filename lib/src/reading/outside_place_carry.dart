@@ -4,6 +4,7 @@ library;
 
 import 'package:niman/src/comic/comic_choice_store.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/epub/epub_book_looks.dart';
 import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 
@@ -27,6 +28,13 @@ Future<void> carryPlaceToLibrary({
     if (keepTheLibrarys && await positions.read(path) != null) return;
     final location = await place.store.read(place.key);
     if (location != null) await positions.write(path, location);
+    // A book's own look, which the library has none of yet.
+    const looks = EpubBookLooks.device();
+    final key = EpubBookLooks.keyOf(positions.root, path);
+    final look = await looks.read(place.key);
+    if (!look.isEmpty && (await looks.read(key)).isEmpty) {
+      await looks.write(key, look);
+    }
     // Only a comic has a choice to carry.
     final Object store = place.store;
     if (store is! ComicChoiceStore) return;

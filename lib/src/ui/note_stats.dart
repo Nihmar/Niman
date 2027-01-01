@@ -164,11 +164,10 @@ final class NoteStatsController extends ChangeNotifier {
   /// The note's headings, from a scan something already paid for, or worked
   /// out here for a note small enough to walk now.
   ///
-  /// The source pane's own reading of the blocks, the read pane's — scanned
-  /// for the page — or the surface's, for a note whose pane is hidden or has
-  /// not scanned yet. The first three cost nothing; the last is a scan over
-  /// the note's text, which is why it is behind [syncWorkLimit] and nothing
-  /// larger takes it.
+  /// The source pane's own reading of the blocks or the read pane's, scanned
+  /// for the page, cost nothing. For a note whose pane is hidden or has not
+  /// scanned yet it is a scan over the note's text, which is why it is behind
+  /// [syncWorkLimit] and nothing larger takes it.
   List<OutlineEntry>? _outlineNow(MarkdownSurfaceController surface) {
     final source = sourceView();
     if (source != null) {
@@ -180,8 +179,6 @@ final class NoteStatsController extends ChangeNotifier {
       final headings = read.headings;
       if (headings != null) return headings;
     }
-    final scanned = surface.headings;
-    if (scanned != null) return scanned;
     // Nothing has scanned this note yet — a note just opened, or one whose
     // pane is off stage — and only a small one may be walked for its
     // headings here. A big one keeps the outline it has until a pane's own

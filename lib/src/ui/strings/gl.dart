@@ -562,6 +562,56 @@ final class GalicianStrings extends Strings {
   String get epubFontMono => 'Monoespazada';
   @override
   String get epubTextSizeTitle => 'Tamaño do texto';
+  @override
+  String get epubScopeThis => 'Este libro';
+  @override
+  String get epubScopeAll => 'Todos os libros';
+  @override
+  String get epubScopeThisHint => 'O que cambies aquí só vale para este libro';
+  @override
+  String get epubScopeAllHint => 'Para os libros sen escollas propias';
+  @override
+  String get epubUseSharedLook => 'Usar os valores de todos os libros';
+  @override
+  String get epubThemeForAll => 'Esta lapela vale para todos os libros';
+  @override
+  String get epubTwoPagesTitle => 'Dúas páxinas en pantalla ancha';
+  @override
+  String get epubHyphenateTitle => 'División de palabras';
+  @override
+  String get epubHyphenateMissing => 'Non dispoñible para a lingua deste libro';
+  @override
+  String get epubIndentTitle => 'Sangría da primeira liña';
+  @override
+  String get epubWeightTitle => 'Grosor do texto';
+  @override
+  String get epubWeightOnlyLiterata => 'Só con Literata';
+  @override
+  String get epubTabText => 'Texto';
+  @override
+  String get epubTabParagraphs => 'Parágrafos';
+  @override
+  String get epubTabPage => 'Páxina';
+  @override
+  String get epubLetterSpacingTitle => 'Espazo entre letras';
+  @override
+  String get epubWordSpacingTitle => 'Espazo entre palabras';
+  @override
+  String get epubLineSpacingTitle => 'Interliñado';
+  @override
+  String get epubParagraphSpacingTitle => 'Espazo entre parágrafos';
+  @override
+  String get epubMarginTitle => 'Marxes';
+  @override
+  String get epubColumnAsNotes => 'Como as notas';
+  @override
+  String get epubJustifyTitle => 'Texto xustificado';
+  @override
+  String get epubSpacingNone => 'Ningún';
+  @override
+  String get epubResetTab => 'Restablecer esta lapela';
+  @override
+  String get epubColumnFull => 'O texto xa enche a pantalla';
 
   // Books: reading progress (#1275).
   @override

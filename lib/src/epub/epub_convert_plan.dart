@@ -18,9 +18,6 @@ export 'package:niman/src/import/book/book_plan.dart' show noteFolderOf;
 /// One note of a converted book: see [BookPlannedNote].
 typedef EpubPlannedNote = BookPlannedNote;
 
-/// One entry of the book's contents as `index.md` lists it.
-typedef EpubPlannedEntry = BookPlannedEntry;
-
 /// The words a conversion writes in the user's language, handed in: the
 /// isolate that writes has no locale.
 typedef EpubConvertWords = BookWords;

@@ -386,7 +386,7 @@ final class NoteWriter {
   /// wants the index as the disk has it.
   Future<void> get indexed => _reindexer.indexed;
 
-  Future<NoteSaveResult?> _write(
+  Future<NoteSaveResult> _write(
     String path,
     NoteText content,
     int? editSession,
@@ -414,7 +414,7 @@ final class NoteWriter {
       lastWritten: _stampOf(_written[path]),
       lastWrittenSha256: _written[path]?.sha256,
     );
-    final NoteWriteResult? result;
+    final NoteWriteResult result;
     try {
       result = content is String
           ? await _writeOffIsolate(root, path, content, request, mustExist)
@@ -429,10 +429,6 @@ final class NoteWriter {
       _log.error('save failed: "$path": $e');
       rethrow;
     }
-    // A save the producer abandoned: the disk was not touched, so there is
-    // nothing to report, log or reindex — the caller's next save writes the
-    // note as it then stands.
-    if (result == null) return null;
     history?.report(path, result.snapshot, result.snapshotError);
     _written[path] = (
       sha256: result.sha256,

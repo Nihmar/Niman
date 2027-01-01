@@ -557,6 +557,58 @@ final class HungarianStrings extends Strings {
   String get epubFontMono => 'Fix szélességű';
   @override
   String get epubTextSizeTitle => 'Szövegméret';
+  @override
+  String get epubScopeThis => 'Ez a könyv';
+  @override
+  String get epubScopeAll => 'Minden könyv';
+  @override
+  String get epubScopeThisHint =>
+      'Az itteni változtatások csak erre a könyvre érvényesek';
+  @override
+  String get epubScopeAllHint => 'A saját beállítás nélküli könyvekhez';
+  @override
+  String get epubUseSharedLook => 'Az összes könyv értékeinek használata';
+  @override
+  String get epubThemeForAll => 'Ez a lap minden könyvre érvényes';
+  @override
+  String get epubTwoPagesTitle => 'Két oldal széles képernyőn';
+  @override
+  String get epubHyphenateTitle => 'Elválasztás';
+  @override
+  String get epubHyphenateMissing =>
+      'Ennek a könyvnek a nyelvéhez nem érhető el';
+  @override
+  String get epubIndentTitle => 'Első sor behúzása';
+  @override
+  String get epubWeightTitle => 'A szöveg vastagsága';
+  @override
+  String get epubWeightOnlyLiterata => 'Csak Literatával';
+  @override
+  String get epubTabText => 'Szöveg';
+  @override
+  String get epubTabParagraphs => 'Bekezdések';
+  @override
+  String get epubTabPage => 'Oldal';
+  @override
+  String get epubLetterSpacingTitle => 'Betűköz';
+  @override
+  String get epubWordSpacingTitle => 'Szóköz mérete';
+  @override
+  String get epubLineSpacingTitle => 'Sorköz';
+  @override
+  String get epubParagraphSpacingTitle => 'Bekezdések közötti hely';
+  @override
+  String get epubMarginTitle => 'Margók';
+  @override
+  String get epubColumnAsNotes => 'Mint a jegyzeteké';
+  @override
+  String get epubJustifyTitle => 'Sorkizárt szöveg';
+  @override
+  String get epubSpacingNone => 'Nincs';
+  @override
+  String get epubResetTab => 'A lap visszaállítása';
+  @override
+  String get epubColumnFull => 'A szöveg már kitölti a képernyőt';
 
   // Books: reading progress (#1275).
   @override

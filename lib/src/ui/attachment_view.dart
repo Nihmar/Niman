@@ -25,6 +25,7 @@ import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/comic_pane.dart';
+import 'package:niman/src/ui/epub_look_target.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/full_screen.dart';
@@ -97,7 +98,7 @@ final class AttachmentView extends StatelessWidget {
   final NoteColumn column;
 
   /// Opens the sheet that sets how the books look ([EpubPane.onEditLook]).
-  final ValueChanged<Rect?>? onEditEpubLook;
+  final EpubLookRequest? onEditEpubLook;
 
   /// Opens the sheet that sets how the comics look and read
   /// ([ComicPane.onEditLook]).

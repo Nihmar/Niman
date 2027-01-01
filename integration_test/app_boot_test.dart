@@ -17,8 +17,10 @@ import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/ui/strings.dart';
 
 import '../test/fakes/fake_library_session.dart';
+import 'own_data.dart';
 
 void main() {
+  useOwnData();
   testWidgets('app boots with the open-library screen', (tester) async {
     final controller = FakeLibrarySession();
     addTearDown(controller.dispose);

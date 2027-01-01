@@ -185,13 +185,6 @@ WhiteboardNode? nodeOf(String text, String id) {
   return document.node(id);
 }
 
-/// The edge in [text] with [id], or null; throws when the id is repeated.
-WhiteboardEdge? edgeOf(String text, String id) {
-  final document = WhiteboardDocument.parse(text);
-  _requireUnique(document, id);
-  return document.edge(id);
-}
-
 List<WhiteboardItem> _kept(int count) => [
   for (var at = 0; at < count; at++) WhiteboardItem.kept(at),
 ];

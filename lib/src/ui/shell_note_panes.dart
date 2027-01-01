@@ -15,11 +15,8 @@ import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/attachment_view.dart';
-import 'package:niman/src/ui/comic_look_sheet.dart';
-import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/diagram_export_flow.dart';
 import 'package:niman/src/ui/epub_edit/epub_save_seams_of.dart';
-import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/export_seams.dart';
@@ -41,6 +38,7 @@ import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_detail_pane.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
+import 'package:niman/src/ui/shell_look_sheets.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_note_actions.dart';
@@ -296,9 +294,10 @@ final class ShellNotePanes {
           key: shown.phoneKey,
           path: p.join(controller.root ?? '', selectedPath),
           column: settings.editor.noteColumn,
-          onEditEpubLook: (anchor) => _editEpubLook(controller, anchor),
+          onEditEpubLook: (anchor, book) =>
+              editEpubLook(context(), controller, anchor, book),
           onEditComicLook: (anchor, comic) =>
-              _editComicLook(controller, anchor, comic),
+              editComicLook(context(), controller, anchor, comic),
           onEpubTextScale: (scale) =>
               unawaited(keepEpubTextScale(controller, scale)),
           onEpubProgressView: (view) =>
@@ -686,9 +685,10 @@ final class ShellNotePanes {
     marks: annotating() ? annotations : null,
     statusActions: noteActions.statusActionsFor(pane),
     header: _above,
-    onEditEpubLook: (anchor) => _editEpubLook(controller, anchor),
+    onEditEpubLook: (anchor, book) =>
+        editEpubLook(context(), controller, anchor, book),
     onEditComicLook: (anchor, comic) =>
-        _editComicLook(controller, anchor, comic),
+        editComicLook(context(), controller, anchor, comic),
     onEpubTextScale: (scale) => unawaited(keepEpubTextScale(controller, scale)),
     onEpubProgressView: (view) =>
         unawaited(keepEpubProgressView(controller, view)),
@@ -698,27 +698,6 @@ final class ShellNotePanes {
   /// Edits the details, or sets the cover, of the book at [path] (#1538).
   void _rewriteBook(String path, BookRewrite what) => unawaited(
     rewriteOpenBook(context(), session: controller, path: path, what: what),
-  );
-
-  /// Opens the sheet that sets how the books look (#280); a pointer's menu
-  /// grows from [anchor], the book's Aa button.
-  void _editEpubLook(LibrarySession controller, Rect? anchor) => unawaited(
-    showEpubLookSheet(context(), session: controller, anchor: anchor),
-  );
-
-  /// Opens the sheet that sets how the comics look (#1420), on [comic]'s own
-  /// choices; a pointer's menu grows from [anchor], the look button.
-  void _editComicLook(
-    LibrarySession controller,
-    Rect? anchor,
-    ComicLookTarget comic,
-  ) => unawaited(
-    showComicLookSheet(
-      context(),
-      session: controller,
-      target: comic,
-      anchor: anchor,
-    ),
   );
 
   /// The notes whose editor is mounted (#23): the showing tab and the

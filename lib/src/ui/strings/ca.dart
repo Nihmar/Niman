@@ -561,6 +561,58 @@ final class CatalanStrings extends Strings {
   String get epubFontMono => 'Monoespaiat';
   @override
   String get epubTextSizeTitle => 'Mida del text';
+  @override
+  String get epubScopeThis => 'Aquest llibre';
+  @override
+  String get epubScopeAll => 'Tots els llibres';
+  @override
+  String get epubScopeThisHint =>
+      'El que canvies aquí només val per a aquest llibre';
+  @override
+  String get epubScopeAllHint => 'Per als llibres sense tria pròpia';
+  @override
+  String get epubUseSharedLook => 'Usa els valors de tots els llibres';
+  @override
+  String get epubThemeForAll => 'Aquesta pestanya val per a tots els llibres';
+  @override
+  String get epubTwoPagesTitle => 'Dues pàgines en pantalla ampla';
+  @override
+  String get epubHyphenateTitle => 'Partició de mots';
+  @override
+  String get epubHyphenateMissing =>
+      "No disponible per a la llengua d'aquest llibre";
+  @override
+  String get epubIndentTitle => 'Sagnat de la primera línia';
+  @override
+  String get epubWeightTitle => 'Gruix del text';
+  @override
+  String get epubWeightOnlyLiterata => 'Només amb Literata';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Paràgrafs';
+  @override
+  String get epubTabPage => 'Pàgina';
+  @override
+  String get epubLetterSpacingTitle => 'Espai entre lletres';
+  @override
+  String get epubWordSpacingTitle => 'Espai entre paraules';
+  @override
+  String get epubLineSpacingTitle => 'Interlineat';
+  @override
+  String get epubParagraphSpacingTitle => 'Espai entre paràgrafs';
+  @override
+  String get epubMarginTitle => 'Marges';
+  @override
+  String get epubColumnAsNotes => 'Com les notes';
+  @override
+  String get epubJustifyTitle => 'Text justificat';
+  @override
+  String get epubSpacingNone => 'Cap';
+  @override
+  String get epubResetTab => 'Restableix aquesta pestanya';
+  @override
+  String get epubColumnFull => 'El text ja omple la pantalla';
 
   // Books: reading progress (#1275).
   @override

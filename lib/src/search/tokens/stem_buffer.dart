@@ -89,9 +89,6 @@ final class StemBuffer {
     return true;
   }
 
-  /// Whether the word is exactly [text].
-  bool isWord(String text) => length == text.length && startsWith(text);
-
   /// The word.
   @override
   String toString() => String.fromCharCodes(_units, 0, length);

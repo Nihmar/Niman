@@ -10,6 +10,8 @@ import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/markdown/background_scan.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/block_parser.dart';
+import 'package:niman/src/markdown/line_tokens.dart';
+import 'package:niman/src/markdown/live_inlines.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_edit.dart';
 import 'package:niman/src/markdown/source_styler.dart';
@@ -810,4 +812,61 @@ void main() {
       );
     },
   );
+
+  // A long paragraph is one line of thousands of pieces: they are walked once,
+  // and come to what looking all of them over at each stretch comes to.
+  test('the pieces of a line are flattened as looking at each says', () {
+    final random = Random(7);
+    for (var round = 0; round < 400; round++) {
+      final pieces = <InlinePiece>[
+        for (var at = random.nextInt(14); at > 0; at--)
+          () {
+            final start = random.nextInt(20);
+            return InlinePiece(
+              TokenKind.values[random.nextInt(TokenKind.values.length)],
+              start,
+              start + random.nextInt(9),
+              random.nextInt(6) == 0
+                  ? LineTokens.structural
+                  : random.nextInt(4),
+              marker: random.nextInt(3) == 0,
+            );
+          }(),
+      ];
+      final marksEnd = random.nextInt(6);
+      final flat = LineTokens.flatten(pieces, marksEnd);
+      final cuts = {
+        for (final piece in pieces) ...[piece.start, piece.end],
+      }.toList()..sort();
+      for (var at = 0; at + 1 < cuts.length; at++) {
+        final (from, to) = (cuts[at], cuts[at + 1]);
+        final over = [
+          for (final piece in pieces)
+            if (piece.start <= from && piece.end >= to)
+              if (piece.depth == LineTokens.structural || from >= marksEnd)
+                piece,
+        ];
+        // The deepest, the last given of two as deep.
+        final best = over.fold<InlinePiece?>(
+          null,
+          (best, piece) =>
+              best == null || piece.depth >= best.depth ? piece : best,
+        );
+        final around = <TokenKind>{
+          if (best != null && best.depth < LineTokens.structural)
+            for (var depth = 0; depth < best.depth; depth++)
+              for (final piece in over)
+                if (piece.depth == depth && !piece.marker) piece.kind,
+        }..remove(best?.kind);
+        final token = flat
+            .where((token) => token.start <= from && token.end >= to)
+            .singleOrNull;
+        expect(
+          (token?.kind, token?.marker, token?.outer.join(' ') ?? ''),
+          (best?.kind, best?.marker, around.join(' ')),
+          reason: 'round $round, $from to $to',
+        );
+      }
+    }
+  });
 }

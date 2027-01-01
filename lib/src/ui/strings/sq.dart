@@ -554,6 +554,56 @@ final class AlbanianStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Madhësia e tekstit';
+  @override
+  String get epubScopeThis => 'Ky libër';
+  @override
+  String get epubScopeAll => 'Të gjithë librat';
+  @override
+  String get epubScopeThisHint => "Ç'ndryshon këtu vlen vetëm për këtë libër";
+  @override
+  String get epubScopeAllHint => 'Për librat pa zgjedhje të tyret';
+  @override
+  String get epubUseSharedLook => 'Përdor vlerat e të gjithë librave';
+  @override
+  String get epubThemeForAll => 'Kjo skedë vlen për të gjithë librat';
+  @override
+  String get epubTwoPagesTitle => 'Dy faqe në ekran të gjerë';
+  @override
+  String get epubHyphenateTitle => 'Ndarja e fjalëve';
+  @override
+  String get epubHyphenateMissing => 'Nuk ka për gjuhën e këtij libri';
+  @override
+  String get epubIndentTitle => 'Kryeradha';
+  @override
+  String get epubWeightTitle => 'Trashësia e tekstit';
+  @override
+  String get epubWeightOnlyLiterata => 'Vetëm me Literata';
+  @override
+  String get epubTabText => 'Teksti';
+  @override
+  String get epubTabParagraphs => 'Paragrafët';
+  @override
+  String get epubTabPage => 'Faqja';
+  @override
+  String get epubLetterSpacingTitle => 'Hapësira midis shkronjave';
+  @override
+  String get epubWordSpacingTitle => 'Hapësira midis fjalëve';
+  @override
+  String get epubLineSpacingTitle => 'Hapësira midis rreshtave';
+  @override
+  String get epubParagraphSpacingTitle => 'Hapësira midis paragrafëve';
+  @override
+  String get epubMarginTitle => 'Anësoret';
+  @override
+  String get epubColumnAsNotes => 'Si shënimet';
+  @override
+  String get epubJustifyTitle => 'Tekst i përligjur';
+  @override
+  String get epubSpacingNone => 'Asnjë';
+  @override
+  String get epubResetTab => 'Rikthe këtë skedë';
+  @override
+  String get epubColumnFull => 'Teksti e mbush tashmë ekranin';
 
   // Books: reading progress (#1275).
   @override

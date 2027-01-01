@@ -90,10 +90,6 @@ final class TallyRow {
   /// Whether the box is ticked.
   final bool checked;
 
-  /// This row with its box set to [checked].
-  TallyRow withChecked({required bool checked}) =>
-      TallyRow(label: label, count: count, checked: checked);
-
   @override
   bool operator ==(Object other) =>
       other is TallyRow &&

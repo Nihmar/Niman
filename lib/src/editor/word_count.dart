@@ -38,6 +38,3 @@ bool isWordSpace(int unit) {
       unit == 0x3000 ||
       unit == 0xFEFF;
 }
-
-/// The number of characters (UTF-16 code units) in [text].
-int countCharacters(String text) => text.length;

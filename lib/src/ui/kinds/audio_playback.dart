@@ -50,9 +50,6 @@ final class AudioPlayback extends ChangeNotifier {
   /// The known length of the file at [absolutePath], or null.
   Duration? lengthOf(String absolutePath) => _lengths[absolutePath];
 
-  /// Whether the length of [absolutePath] is already known.
-  bool knowsLength(String absolutePath) => _lengths.containsKey(absolutePath);
-
   /// How fast clips play (#1478): 1 as recorded, 0.5 to 2.
   double get speed => _speed;
 

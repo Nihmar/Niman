@@ -14,6 +14,10 @@ abstract interface class EpubLookSource {
   /// Keeps [look], and puts it on screen with the theme it names.
   Future<void> setLook(EpubLook look);
 
+  /// How wide the notes' column is, which these books keep to unless told
+  /// otherwise; null where they fill their window.
+  Future<double?> get notesColumnWidth;
+
   /// The custom themes this installation holds, by name: the themes a look
   /// may name besides the shipped ones.
   Future<List<CustomTheme>> customThemes();

@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
+import 'package:niman/src/markdown/source_edit.dart';
 import 'package:niman/src/markdown/table/markdown_table.dart';
 
 /// A piece of a line a point is in — or nearest — the paragraph that draws
@@ -20,12 +23,15 @@ final class SourceParagraphs {
   /// The paragraph of each line a frame has built, so a tap can ask the line
   /// it landed on where an offset is, and the caret can ask its own line for
   /// the rectangle.
-  final Map<int, GlobalKey> _lineKeys = <int, GlobalKey>{};
+  Map<int, GlobalKey> _lineKeys = <int, GlobalKey>{};
+
+  /// The line each of [_lineKeys] is at.
+  final Map<GlobalKey, int> _lines = Map<GlobalKey, int>.identity();
 
   /// The keys of a wrapped table row's fragments past its first, by line and
   /// fragment: a row laid out in fitted columns is several paragraphs, and
   /// the caret and a tap have to find the one they are in.
-  final Map<(int, int), GlobalKey> _fragmentKeys = <(int, int), GlobalKey>{};
+  Map<(int, int), GlobalKey> _fragmentKeys = <(int, int), GlobalKey>{};
 
   /// The lines that hold a key: the ones a frame built, less the ones a
   /// long scroll made it forget.
@@ -37,13 +43,52 @@ final class SourceParagraphs {
     return object is RenderParagraph ? object : null;
   }
 
+  /// The line [key] draws, a line's widget being keyed by its paragraph's key;
+  /// null for a line an edit took out.
+  int? lineOf(Key key) => key is ObjectKey ? _lines[key.value] : null;
+
   /// The key of line `index`'s paragraph, created on first use.
   GlobalKey keyFor(int index) {
-    final key = _lineKeys.putIfAbsent(index, GlobalKey.new);
+    final key = _lineKeys.putIfAbsent(index, () {
+      final key = GlobalKey();
+      _lines[key] = index;
+      return key;
+    });
     if (_lineKeys.length > 512) {
-      _lineKeys.removeWhere((_, key) => key.currentContext == null);
+      _lineKeys.removeWhere((_, key) {
+        final gone = key.currentContext == null;
+        if (gone) _lines.remove(key);
+        return gone;
+      });
     }
     return key;
+  }
+
+  /// Moves the keys with their lines after [edit]: a line it did not touch
+  /// keeps its own at its new index, and with it the paragraph laid out.
+  void edited(SourceEdit edit) {
+    if (edit.preservesLineCount) return;
+    final kept =
+        edit.firstLine + math.min(edit.removedLines, edit.insertedLines);
+    int? moved(int line) => line < kept
+        ? line
+        : line < edit.firstUntouchedLine
+        ? null
+        : line + edit.lineDelta;
+    _lineKeys = <int, GlobalKey>{
+      for (final MapEntry(key: line, value: key) in _lineKeys.entries)
+        ?moved(line): key,
+    };
+    _lines
+      ..clear()
+      ..addAll(<GlobalKey, int>{
+        for (final MapEntry(key: line, value: key) in _lineKeys.entries)
+          key: line,
+      });
+    _fragmentKeys = <(int, int), GlobalKey>{
+      for (final MapEntry(key: (line, at), value: key) in _fragmentKeys.entries)
+        if (moved(line) case final now?) (now, at): key,
+    };
   }
 
   /// The key of fragment [at] of line [line] — the line's own paragraph for

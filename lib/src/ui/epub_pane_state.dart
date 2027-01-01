@@ -9,9 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/epub_document.dart';
-import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_marks.dart';
-import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
@@ -32,15 +30,19 @@ import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_gather.dart';
 import 'package:niman/src/ui/epub_line_keeper.dart';
 import 'package:niman/src/ui/epub_links.dart';
+import 'package:niman/src/ui/epub_look_follower.dart';
+import 'package:niman/src/ui/epub_look_target.dart';
+import 'package:niman/src/ui/epub_own_look.dart';
+import 'package:niman/src/ui/epub_pager.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_pane_find.dart';
 import 'package:niman/src/ui/epub_pane_look.dart';
+import 'package:niman/src/ui/epub_pane_progress.dart';
 import 'package:niman/src/ui/epub_places.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/epub_read_aloud_host.dart';
 import 'package:niman/src/ui/epub_selection_actions.dart';
-import 'package:niman/src/ui/epub_status_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/file_marks.dart';
@@ -56,6 +58,19 @@ final class EpubPaneState extends State<EpubPane> {
       GlobalKey<MarkdownReadViewState>();
   final ScrollController _scroll = ScrollController();
   final ReadParser _parser = ReadParser();
+
+  /// The look the book is drawn in: the books', and its own choices.
+  late final EpubOwnLook _own = EpubOwnLook(store: widget.looks);
+
+  /// The book's pages, while it is turned rather than scrolled.
+  late final EpubPager _pager = EpubPager(
+    own: _own,
+    view: () => _readKey.currentState,
+    onTurned: () {
+      _aloud?.scrolledByHand();
+      _controls.scrolled();
+    },
+  );
   final MathCache _mathCache = MathCache();
 
   /// The book, once read.
@@ -63,10 +78,12 @@ final class EpubPaneState extends State<EpubPane> {
   EpubDocument? get _document => _opened?.document;
   EpubReading? _opened;
 
-  /// How far it has been read (#1275): the book's measure, counted once,
-  /// and where the reader is in it, followed as it scrolls.
-  EpubProgress? _progress;
-  ValueNotifier<EpubProgressHere>? _here;
+  /// How far it has been read (#1275), followed as it scrolls.
+  late final EpubPaneProgress _progress = EpubPaneProgress(
+    controls: _controls,
+    bookmarks: _bookmarks,
+    seek: (place) => _readKey.currentState?.showAnchor(place),
+  );
 
   /// The book's contents, and where they show.
   late final ReaderContents _contents = ReaderContents(
@@ -134,11 +151,13 @@ final class EpubPaneState extends State<EpubPane> {
     view: () => _readKey.currentState,
     scroll: _scroll,
   );
-  bool _held = false;
 
-  /// Whether the clock's line is over the book (#1414): it takes room at
-  /// the book's top, so coming or going it moves the text.
-  bool _status = false;
+  /// What the look and the controls move of the text.
+  late final EpubLookFollower _look = EpubLookFollower(
+    own: _own,
+    controls: _controls,
+    keeper: _keeper,
+  );
 
   /// The editing of the book's text (#1535).
   late final EpubEditHost _edit = EpubEditHost(
@@ -152,6 +171,7 @@ final class EpubPaneState extends State<EpubPane> {
     },
     topLine: () => _readKey.currentState?.topAnchor?.line ?? 0,
     holdReading: () => _reading.flush(),
+    look: () => _own.look,
   );
 
   /// The book's bookmarks (#1573).
@@ -160,7 +180,7 @@ final class EpubPaneState extends State<EpubPane> {
     places: () => _places,
     marks: () => _marks,
     placed: _blockMarks,
-    progress: () => _progress,
+    progress: () => _progress.measure,
     goTo: _goTo,
     context: () => _readKey.currentContext,
   );
@@ -184,12 +204,10 @@ final class EpubPaneState extends State<EpubPane> {
     _controls
       ..follow(widget.fullScreen)
       ..addListener(_onControls);
-    EpubLooks.revision.addListener(_onLook);
     _edit
       ..addListener(_onEdit)
       ..follow(widget.fileChanges);
-    _status = _withStatus;
-    _keeper.attach();
+    _look.attach();
     _restarts = ReadingPositions.restarts.listen(_onRestart);
     unawaited(_open());
     _incognito = ReaderIncognito(tracker: () => _reading, show: _goBack)
@@ -224,37 +242,16 @@ final class EpubPaneState extends State<EpubPane> {
   /// Follows the controls and the shell's word on the screen: this pane's
   /// own taps and button, or the shell's Back.
   void _onControls() {
-    final held = _controls.holdsScreen;
-    final moves = held != _held;
-    final status = _withStatus;
-    if (moves || status != _status) {
-      _held = held;
-      _status = status;
-      _keeper.moved(held: held);
-    }
+    final moves = _look.followControls();
+    final held = _look.held;
     setState(() {
       if (moves) held ? _portal.show() : _portal.hide();
     });
     if (moves && held) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _held) _fullScreenFocus.requestFocus();
+        if (mounted && _look.held) _fullScreenFocus.requestFocus();
       });
     }
-  }
-
-  /// Whether full screen shows the clock's line, as the look asks.
-  bool get _withStatus {
-    final look = EpubLooks.look;
-    return _controls.immersive && (look.showClock || look.showBattery);
-  }
-
-  /// The look changed: a clock switched on or off in full screen moves the
-  /// book, and the line read stays where it is.
-  void _onLook() {
-    final status = _withStatus;
-    if (status == _status) return;
-    _status = status;
-    _keeper.moved(held: _held);
   }
 
   @override
@@ -290,7 +287,7 @@ final class EpubPaneState extends State<EpubPane> {
     // The build that follows shows the spinner until the new book is read.
     _opened = null;
     _edit.reset();
-    _dropProgress();
+    _progress.drop();
     _dropAloud();
     _find.detach();
     _failed = false;
@@ -311,8 +308,7 @@ final class EpubPaneState extends State<EpubPane> {
   @override
   void dispose() {
     unawaited(_restarts.cancel());
-    _keeper.detach();
-    EpubLooks.revision.removeListener(_onLook);
+    _look.detach();
     _controls.removeListener(_onControls);
     _edit
       ..removeListener(_onEdit)
@@ -324,7 +320,7 @@ final class EpubPaneState extends State<EpubPane> {
     _fullScreenFocus.dispose();
     _contents.dispose();
     _bookmarks.dispose();
-    _dropProgress();
+    _progress.drop();
     _dropAloud();
     _find.dispose();
     _marks?.dispose();
@@ -333,6 +329,7 @@ final class EpubPaneState extends State<EpubPane> {
     _incognito.dispose();
     _scroll.dispose();
     _mathCache.dispose();
+    _own.dispose();
     super.dispose();
   }
 
@@ -344,8 +341,10 @@ final class EpubPaneState extends State<EpubPane> {
     final reading = _reading = widget.readingTracker();
     try {
       final left = reading.read();
+      final own = _own.open(widget.lookKey);
       final read = await openEpub(widget.path, await widget.cacheDir());
       final document = read.document;
+      await own;
       final saved = switch (await left) {
         final EpubLocation location => location,
         _ => null,
@@ -353,11 +352,9 @@ final class EpubPaneState extends State<EpubPane> {
       if (!mounted || open != _opens) return;
       setState(() {
         _opened = read;
+        _pager.open(document);
         _edit.attach(document);
-        _dropProgress();
-        final progress = _progress = document.progress();
-        _here = ValueNotifier(epubProgressHere(document, progress, null));
-        _contents.load(epubContents(document, progress));
+        _contents.load(epubContents(document, _progress.open(document)));
         _dropAloud();
         if (_engine case final engine?) {
           _aloud = EpubReadAloudHost(
@@ -440,52 +437,12 @@ final class EpubPaneState extends State<EpubPane> {
     if (aloud != null) unawaited(aloud.start(context, line));
   }
 
-  void _dropProgress() {
-    _here?.dispose();
-    _here = null;
-    _progress = null;
-  }
-
-  /// Moves the progress line to where the view is: the top line, or the
-  /// book's end once the view can go no further.
   void _followProgress() {
-    final document = _document;
-    final progress = _progress;
-    final here = _here;
-    if (document == null || progress == null || here == null) return;
-    here.value = epubProgressHere(
-      document,
-      progress,
+    _progress.follow(
       _readKey.currentState?.topAnchor,
-      atEnd: epubScrolledToEnd(_scroll),
+      atEnd: _pager.atEnd(_scroll),
     );
-    _contents.current.value = here.value.entry;
-  }
-
-  /// A tap on the progress line: the next view, shown on every book at
-  /// once and kept.
-  void _onProgressView(EpubProgressView view) {
-    showEpubProgressView(view);
-    widget.onProgressView?.call(view);
-  }
-
-  /// The book's progress line, once the book is read and has text.
-  EpubProgressBuilder? get _progressLine {
-    final progress = _progress;
-    final here = _here;
-    if (progress == null || here == null || progress.isEmpty) return null;
-    return ({required shape, heading}) => EpubProgressLine(
-      progress: progress,
-      here: here,
-      view: EpubLooks.look.progress,
-      onView: widget.onProgressView == null ? null : _onProgressView,
-      onControls: _controls.tap,
-      onSeek: (place) => _readKey.currentState?.showAnchor(place),
-      onScrub: (active) => _controls.scrub(active: active),
-      bookmarks: _bookmarks,
-      shape: shape,
-      heading: heading,
-    );
+    if (_progress.here case final here?) _contents.current.value = here.entry;
   }
 
   /// A tap on the text: the controls and the screen answer it, and the view
@@ -520,7 +477,7 @@ final class EpubPaneState extends State<EpubPane> {
         ? null
         : _document?.locationAt(anchor.line, anchor.fraction);
     if (here != null) {
-      final at = _here?.value.at;
+      final at = _progress.here?.at;
       _reading.moved(
         here,
         progress: at?.inBook,
@@ -585,7 +542,7 @@ final class EpubPaneState extends State<EpubPane> {
 
   /// The zoom of the books' text, while the pane has a size to keep.
   EpubTextZoom? get _zoom => switch (widget.onTextScale) {
-    final keep? => EpubTextZoom(keep),
+    final keep? => EpubTextZoom(keep, own: _own),
     null => null,
   };
 
@@ -604,7 +561,12 @@ final class EpubPaneState extends State<EpubPane> {
   Widget build(BuildContext context) {
     final pane = KeyedSubtree(
       key: _paneKey,
-      child: EpubPaneLook(contents: _contents, pane: _pane),
+      child: EpubPaneLook(
+        contents: _contents,
+        own: _own,
+        language: _document?.language,
+        pane: _pane,
+      ),
     );
     return OverlayPortal(
       controller: _portal,
@@ -615,18 +577,15 @@ final class EpubPaneState extends State<EpubPane> {
         keys: _zoomKeys,
         pane: pane,
       ),
-      child: _held ? const SizedBox.expand() : _zoomKeys(pane),
+      child: _look.held ? const SizedBox.expand() : _zoomKeys(pane),
     );
   }
 
   Widget _pane(BuildContext context) {
     final document = _document;
     final buffer = _opened?.buffer;
-    final look = EpubLooks.look;
-    final status = _withStatus
-        ? EpubStatusLine(clock: look.showClock, battery: look.showBattery)
-        : null;
     _contents.bookmarks = _bookmarks.ready ? _bookmarks : null;
+    final progressLine = _progress.line(keep: widget.onProgressView);
     return _edit.wrap(
       ColoredBox(
         color: Theme.of(context).colorScheme.surface,
@@ -644,7 +603,16 @@ final class EpubPaneState extends State<EpubPane> {
             launcher: widget.launcher,
             linkType: widget.linkType,
             title: document?.title,
-            onEditLook: widget.onEditLook,
+            onEditLook: switch (widget.onEditLook) {
+              final edit? => (anchor) => edit(
+                anchor,
+                EpubLookTarget(
+                  language: document?.language,
+                  own: _own.possible ? _own : null,
+                ),
+              ),
+              null => null,
+            },
             onFind: _find.ready ? _find.open : null,
             onContents: _contentsEdit.offerIn(_contents, this.context),
             onConvert: document == null ? null : widget.onConvert,
@@ -670,7 +638,7 @@ final class EpubPaneState extends State<EpubPane> {
             onFullScreen: _controls.canTakeScreen
                 ? _controls.toggleFullScreen
                 : null,
-            progress: _progressLine,
+            progress: progressLine,
             incognito: _incognito,
             readsAloud: _engine != null,
             onReadAloud: _aloud == null
@@ -678,14 +646,14 @@ final class EpubPaneState extends State<EpubPane> {
                 : () => _readAloudFrom(_places.topLine() ?? 0),
           ),
           find: _find.bar(context),
-          hairline: _progressLine?.call(shape: EpubProgressShape.hairline),
+          hairline: progressLine?.call(shape: EpubProgressShape.hairline),
           player: switch (_aloud) {
             final aloud? when aloud.active => aloud.bar(context),
             _ => null,
           },
           shown: _controls.shown,
           floating: _controls.floating,
-          status: status,
+          status: _look.statusLine,
           sign: _incognito.sign(context, small: _controls.floating),
           inOverlay: _controls.holdsScreen,
           onScroll: _controls.scrolled,
@@ -715,32 +683,40 @@ final class EpubPaneState extends State<EpubPane> {
     SourceBuffer buffer,
   ) => MediaQuery(
     data: MediaQuery.of(context)
-        .copyWith(textScaler: epubTextScalerOf(context)),
+        .copyWith(textScaler: epubTextScalerOf(context, _own.look)),
     child: _bookmarks.watch(
-      MarkdownReadView(
-        key: _readKey,
-        buffer: buffer,
-        parser: _parser,
-        mathCache: _mathCache,
-        controller: _scroll,
-        column: widget.column,
-        onTapLink: (text, href) =>
-            followEpubLink(context, _document, href, jumpToLine: _goTo),
-        knownScan: (asked) =>
-            identical(asked, _opened?.buffer) ? _opened?.scan : null,
-        embedResolver: (target) async => document.pictures[target],
-        // A paragraph links, and annotates, only in a library.
-        selectionActions: _selectionActions(),
-        selectAllRange: document.chapterLinesAt,
-        marks: [
-          ..._blockMarks.of(document, _marks?.marks ?? const []),
-          ...?_aloud?.marks,
-          ..._find.marks,
-        ]..sort((a, b) => a.line.compareTo(b.line)),
-        ribbons: _bookmarks.lines,
-        onTapMark: (start, end, anchor) =>
-            _openMarks(document, start, end, anchor),
-        onTapText: _tapText,
+      _pager.read(
+        onCenterTap: _tapText,
+        builder: (hand) => MarkdownReadView(
+          key: hand.facing ? null : _readKey,
+          buffer: buffer,
+          parser: _parser,
+          mathCache: _mathCache,
+          controller: hand.facing ? null : _scroll,
+          leader: hand.facing ? () => _readKey.currentState : null,
+          column: epubColumn(_own.look, widget.column),
+          pages: hand.pages,
+          onTurn: hand.turn,
+          pageHand: hand.around,
+          padding: _pager.padding,
+          onTapLink: (text, href) =>
+              followEpubLink(context, _document, href, jumpToLine: _goTo),
+          knownScan: (asked) =>
+              identical(asked, _opened?.buffer) ? _opened?.scan : null,
+          embedResolver: (target) async => document.pictures[target],
+          // A paragraph links, and annotates, only in a library.
+          selectionActions: _selectionActions(),
+          selectAllRange: document.chapterLinesAt,
+          marks: [
+            ..._blockMarks.of(document, _marks?.marks ?? const []),
+            ...?_aloud?.marks,
+            ..._find.marks,
+          ]..sort((a, b) => a.line.compareTo(b.line)),
+          ribbons: _bookmarks.lines,
+          onTapMark: (start, end, anchor) =>
+              _openMarks(document, start, end, anchor),
+          onTapText: hand.tap,
+        ),
       ),
     ),
   );

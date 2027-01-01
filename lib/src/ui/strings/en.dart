@@ -553,6 +553,56 @@ final class EnglishStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Text size';
+  @override
+  String get epubScopeThis => 'This book';
+  @override
+  String get epubScopeAll => 'All books';
+  @override
+  String get epubScopeThisHint => 'What you change here is for this book only';
+  @override
+  String get epubScopeAllHint => 'For the books with no choices of their own';
+  @override
+  String get epubUseSharedLook => 'Use the values of all books';
+  @override
+  String get epubThemeForAll => 'This tab is for all books';
+  @override
+  String get epubTwoPagesTitle => 'Two pages on a wide screen';
+  @override
+  String get epubHyphenateTitle => 'Hyphenation';
+  @override
+  String get epubHyphenateMissing => "Not available for this book's language";
+  @override
+  String get epubIndentTitle => 'First-line indent';
+  @override
+  String get epubWeightTitle => 'Text weight';
+  @override
+  String get epubWeightOnlyLiterata => 'Only with Literata';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Paragraphs';
+  @override
+  String get epubTabPage => 'Page';
+  @override
+  String get epubLetterSpacingTitle => 'Space between letters';
+  @override
+  String get epubWordSpacingTitle => 'Space between words';
+  @override
+  String get epubLineSpacingTitle => 'Line spacing';
+  @override
+  String get epubParagraphSpacingTitle => 'Space between paragraphs';
+  @override
+  String get epubMarginTitle => 'Margins';
+  @override
+  String get epubColumnAsNotes => 'Same as the notes';
+  @override
+  String get epubJustifyTitle => 'Justified text';
+  @override
+  String get epubSpacingNone => 'None';
+  @override
+  String get epubResetTab => 'Reset this tab';
+  @override
+  String get epubColumnFull => 'The text already fills the screen';
 
   // Books: reading progress (#1275).
   @override

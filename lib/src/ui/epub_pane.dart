@@ -22,6 +22,7 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/editing/epub_edit_saver.dart';
+import 'package:niman/src/epub/epub_book_looks.dart';
 import 'package:niman/src/epub/epub_cache_dir.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/epub_looks.dart';
@@ -31,6 +32,7 @@ import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
+import 'package:niman/src/ui/epub_look_target.dart';
 import 'package:niman/src/ui/epub_pane_state.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
@@ -65,6 +67,7 @@ final class EpubPane extends StatefulWidget {
     this.readAloud,
     this.spellCheck,
     this.drafts = const EpubDrafts.device(),
+    this.looks = const EpubBookLooks.device(),
     this.saveSeams,
     this.fileChanges,
     super.key,
@@ -86,7 +89,7 @@ final class EpubPane extends StatefulWidget {
   /// Opens the sheet that sets how the books look; null leaves its button
   /// on the row, disabled. It is handed the button's place on screen, for
   /// a pointer's menu to grow from.
-  final ValueChanged<Rect?>? onEditLook;
+  final EpubLookRequest? onEditLook;
 
   /// Keeps the books' text size a pinch or a zoom key reached (#538), the
   /// size the look sheet sets; null leaves the text unzoomed by either.
@@ -170,6 +173,20 @@ final class EpubPane extends StatefulWidget {
   ReadingTracker readingTracker() => switch (outside) {
     final place? => ReadingTracker.keyed(place.store, place.key),
     null => ReadingTracker(positions, path),
+  };
+
+  /// Where the looks of single books are kept.
+  final EpubBookLooks looks;
+
+  /// The key the book's own look is kept under; null for a book that is
+  /// nowhere its place would be kept either.
+  String? get lookKey => switch ((outside, positions, positions?.keyOf(path))) {
+    (final place?, _, _) => place.key,
+    (_, final positions?, final key?) => EpubBookLooks.keyOf(
+      positions.root,
+      key,
+    ),
+    _ => null,
   };
 
   @override

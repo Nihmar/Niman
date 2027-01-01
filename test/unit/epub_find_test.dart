@@ -10,7 +10,6 @@ import 'package:niman/src/epub/book_text.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
-import 'package:niman/src/markdown/render/scroll_anchor.dart';
 import 'package:niman/src/ui/epub_find.dart';
 import 'package:niman/src/ui/epub_find_results.dart';
 
@@ -38,13 +37,13 @@ EpubDocument _document() => EpubDocument(
 );
 
 void main() {
-  late List<ScrollAnchor> shown;
+  late List<({int line, int at})> shown;
   late int? top;
 
   EpubFind make({BookSearcher? search}) => EpubFind(
     document: _document(),
     topLine: () => top,
-    show: shown.add,
+    show: (line, at) => shown.add((line: line, at: at)),
     delay: Duration.zero,
     index: (markdown) async => buildBookText(markdown),
     search: search ?? (book, query) async => findInBook(book, query),

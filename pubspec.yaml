@@ -7,7 +7,7 @@ publish_to: 'none'
 # The following defines the version and build number for your application.
 # Both the version and the build number may be overridden by flutter
 # build by specifying --build-name and --build-number, respectively.
-version: 0.6.2+57
+version: 0.6.3+58
 
 environment:
   sdk: ^3.13.2
@@ -184,6 +184,10 @@ dev_dependencies:
   integration_test:
     sdk: flutter
 
+  # The folders of the platform, replaced by an integration test's own, which
+  # runs the real app (integration_test/own_data.dart).
+  path_provider_platform_interface: ^2.1.2
+
   # Strict lint set for the whole project.
   very_good_analysis: ^11.0.0
 
@@ -214,22 +218,21 @@ flutter:
     - assets/welcome/
     # The holiday decorations of the Home (lib/src/holidays/).
     - assets/holidays/
+    # Where the words of a book are divided, each list with its licence.
+    - assets/hyphenation/
     - CHANGELOG.md
     # Literata's license travels with the font (SIL OFL 1.1).
     - assets/fonts/literata/OFL.txt
 
   # The reading face the books can be set in (#280): Literata, by the
-  # Literata Project Authors, under the SIL Open Font License 1.1.
+  # Literata Project Authors, under the SIL Open Font License 1.1. One file
+  # for every weight from 300 to 900, which a `FontWeight` picks by itself: the
+  # variable font of Google Fonts, cut to its text size (`opsz` 12).
   fonts:
     - family: Literata
       fonts:
-        - asset: assets/fonts/literata/Literata-Regular.ttf
+        - asset: assets/fonts/literata/Literata.ttf
         - asset: assets/fonts/literata/Literata-Italic.ttf
-          style: italic
-        - asset: assets/fonts/literata/Literata-Bold.ttf
-          weight: 700
-        - asset: assets/fonts/literata/Literata-BoldItalic.ttf
-          weight: 700
           style: italic
 
 # SQLite with SQLite3 Multiple Ciphers: the index of a library encrypted on

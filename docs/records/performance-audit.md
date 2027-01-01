@@ -532,3 +532,83 @@ Two more were weighed for the scan and left out:
   a note wrongly taken for new would keep stale rows.
 - Reading a directory while the one before it is written holds two
   directories' text in memory, on the pass that is bounded for a phone's sake.
+
+## What is built again (2026-12-30)
+
+The passes above timed work; this one counted widgets. The whole app was
+pumped over 30 notes, and `debugOnRebuildDirtyWidget` counted what was built
+again at each step: an idle frame, a key, an arrow, a scroll, a resize, the
+keyboard coming up. Widget tests on the host of the second pass; no number
+here is a phone's.
+
+| Step | Before | After | What it took |
+|---|---:|---:|---|
+| A frame of the keyboard coming up, on a tablet | 1,899 widgets | 683 | The shell was made where the whole of the window's data was read (`ui/library_home.dart`), so each frame made it again and read the library's settings again with it |
+| The same, on a phone | 1,173 widgets | 317 | The same |
+| The caret crossing to another word, 20,000 lines | 3.1 ms | 1.9 ms | Every line on screen was built at each move; now the one it leaves and the one it enters (`markdown/render/caret_spot_builder.dart`). The design's 3 ms holds |
+
+An idle frame builds nothing, and nor does the tree scrolled within the rows
+it has.
+
+### The lines and the blocks an edit left alone (2026-12-31)
+
+A key typed built every line on screen, 250 to 490 widgets, and a line added
+laid out again every line under it. Median frame times on the same host, a
+note of 2,000 lines of every kind, in debug; two rounds of each, in turns.
+
+| Step | View | Before | After |
+|---|---|---:|---:|
+| A key | live | 6.8–7.3 ms | 4.8–5.8 ms |
+| A key | source | 4.3–4.5 ms | 3.5–3.6 ms |
+| Enter at the top of the screen | live | 15.3–17.1 ms | 9.6–10.6 ms |
+| The same | source | 8.1–8.2 ms | 5.7–6.4 ms |
+| Its undo | live | 15.3–17.2 ms | 9.7–10.7 ms |
+| Another revision in the read view | read | 8.4–10.3 ms | 4.3–4.6 ms |
+
+- **A line's key follows it** (`markdown/render/source_paragraphs.dart`). Lines
+  were keyed by their index, so one added made each line under it another line.
+  Now an edit moves the keys, and the paragraphs with them.
+- **A line that would be drawn the same is the same widget**
+  (`markdown/render/source_lines_kept.dart`), compared field by field: a key
+  builds the line it is typed in. A test reads the fields off the source, so one
+  added and not compared fails. A table's rows are always built: their columns
+  are as wide as the other rows make them.
+- **A block's reading outlives the revision** (`markdown/read_parser.dart`) while
+  its lines, what the scan says of them and the note's definitions are the same,
+  and its widget with it (`markdown/render/read_block_views.dart`).
+
+Random edits hold both: what is kept is compared with the same page drawn anew.
+
+Not done: a line that moved is still built, though not laid out, since what it
+draws from says its index; and a block of the read view that moved is read and
+laid out again. Scrolling was in its time already and is as it was.
+
+### Tables and very long paragraphs (2026-12-31)
+
+What the pass above left slow. Median times on the same host, in debug, `main`
+and the change in turns, two rounds of each.
+
+| Step | Before | After |
+|---|---:|---:|
+| A key in a cell, live, a table of 20 rows | 7.3–7.4 ms | 5.8 ms |
+| The same, of 500 rows | 9.0–9.4 ms | 5.5–6.1 ms |
+| The caret to the next row, live, 20 rows | 2.1–2.5 ms | 1.6–1.7 ms |
+| A key in a paragraph of 3,000 words, live | 32.5–32.6 ms | 21.3–21.6 ms |
+| The same, source | 29.4–29.9 ms | 18.4 ms |
+| The read view opened on a table of 100 rows | 35–40 ms | 22 ms |
+| The same, of 500 rows | 138–140 ms | 41 ms |
+
+- **A table's row stands while it is laid out the same**
+  (`markdown/render/live_table_layout.dart`, `source_table_row.dart`): over the
+  same columns, the row laid out before is the one handed out, and a line whose
+  row is the same is not built. A key in the cell its column is as wide as moves
+  every row, and is about what it was.
+- **A line's tokens are made in one walk of its pieces**
+  (`markdown/line_tokens.dart`), where each stretch looked at all of them. What
+  is left of such a key is the text engine's.
+- **The read view draws a table of more than 50 lines in pieces of 25**
+  (`markdown/render/read_pieces.dart`), as it does long code, its columns still
+  measured over every row. A test holds them to the whole table's places and
+  pixels. A text that can be selected or marked, a book's or an OCR's, keeps its
+  tables whole, since a mark counts a block's characters from its start; so does
+  a table with a formula or a picture in it, whose width no text says.

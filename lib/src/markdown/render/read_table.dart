@@ -24,7 +24,7 @@ import 'package:niman/src/markdown/table/markdown_table.dart';
 /// a few characters. One that already fits keeps the columns Flutter gives
 /// it — each as wide as its widest cell — and without a measured pane (an
 /// export) so does every table.
-final class ReadTable extends StatefulWidget {
+final class ReadTable extends StatelessWidget {
   /// The table of [rows] — the first one the header unless [head] is false,
   /// the chunk of a table drawn on after its first — drawn in [theme].
   const new({
@@ -35,6 +35,7 @@ final class ReadTable extends StatefulWidget {
     required this.spansOf,
     this.footnoteNumbers = const <String, int>{},
     this.availableWidth,
+    this.lines,
     super.key,
   });
 
@@ -59,39 +60,45 @@ final class ReadTable extends StatefulWidget {
   /// How wide the pane is; null when the table is not drawn on a pane.
   final double? availableWidth;
 
-  @override
-  State<ReadTable> createState() => _ReadTableState();
-}
+  /// The lines of the table to draw, from its first, when it is drawn a piece
+  /// at a time (`ReadPieces`); null draws all of it. The columns are the whole
+  /// table's either way.
+  final ({int start, int end})? lines;
 
-/// What the cells of a table ask of its columns.
-typedef _Asks = ({List<double> natural, List<double> least, List<bool> widget});
+  /// What each table's columns ask for, by its rows: a rebuild that changes
+  /// nothing they were measured from (a selection, a search highlight), and
+  /// every piece of a long table, measures nothing again.
+  static final Expando<_Measured> _measured = Expando<_Measured>();
 
-final class _ReadTableState extends State<ReadTable> {
-  // What the asks were measured from: the cells, the typography, the text
-  // scale and the footnote numbers. A rebuild that changes none of them (a
-  // selection, a search highlight) measures nothing again.
-  List<List<ReadInline>>? _rows;
-  MarkdownTheme? _theme;
-  TextScaler? _scaler;
-  TextStyle? _ambient;
-  Map<String, int>? _footnotes;
-  bool? _head;
-  _Asks? _asks;
+  /// The first row [lines] cover and one past the last: the delimiter's line,
+  /// under a header, is no row.
+  (int, int) get _shown {
+    final lines = this.lines;
+    if (lines == null) return (0, rows.length);
+    int rowOf(int line) => head && line > 0 ? line - 1 : line;
+    return (rowOf(lines.start), rowOf(lines.end));
+  }
 
   @override
   Widget build(BuildContext context) {
-    final rows = widget.rows;
     if (rows.isEmpty) return const SizedBox.shrink();
-    final theme = widget.theme;
-    final head = widget.head;
-    final aligns = widget.aligns;
+    final (from, to) = _shown;
     // A hairline: one device pixel, wherever the columns end. A table as
     // wide as its columns ends on a fraction of a pixel, and a half-pixel
     // side drawn inside that edge was split across two pixels too faint to
     // see — the table stood open on its right.
-    final border = TableBorder.all(
+    final side = BorderSide(
       color: theme.tableBorder,
       width: LiveTableGridPainter.thickness,
+    );
+    final border = TableBorder(
+      top: side,
+      left: side,
+      right: side,
+      // The next piece's top is this one's bottom.
+      bottom: to < rows.length ? BorderSide.none : side,
+      horizontalInside: side,
+      verticalInside: side,
     );
     final columns = rows.fold<int>(
       0,
@@ -99,19 +106,17 @@ final class _ReadTableState extends State<ReadTable> {
     );
     // Each cell's spans, built once: the cell is measured and drawn from the
     // same spans, and the recognizers a link's span carries are made once.
-    final headSpans = widget.spansOf(theme.tableHeader);
-    final cellSpans = widget.spansOf(theme.tableCell);
-    final spans = <List<TextSpan>>[
-      for (var at = 0; at < rows.length; at++)
-        [
-          for (final cell in rows[at])
-            if (at == 0 && head)
-              TextSpan(children: headSpans.of(cell), style: theme.tableHeader)
-            else
-              TextSpan(children: cellSpans.of(cell), style: theme.tableCell),
-        ],
+    final headSpans = spansOf(theme.tableHeader);
+    final cellSpans = spansOf(theme.tableCell);
+    final spans = List<List<TextSpan>?>.filled(rows.length, null);
+    List<TextSpan> spansAt(int at) => spans[at] ??= [
+      for (final cell in rows[at])
+        if (at == 0 && head)
+          TextSpan(children: headSpans.of(cell), style: theme.tableHeader)
+        else
+          TextSpan(children: cellSpans.of(cell), style: theme.tableCell),
     ];
-    final widths = _columnWidths(context, spans, columns);
+    final widths = _columnWidths(context, spansAt, columns);
     return Align(
       alignment: Alignment.topLeft,
       child: Table(
@@ -119,19 +124,19 @@ final class _ReadTableState extends State<ReadTable> {
         columnWidths: widths,
         defaultColumnWidth: const IntrinsicColumnWidth(),
         children: <TableRow>[
-          for (var at = 0; at < rows.length; at++)
+          for (var at = from; at < to; at++)
             TableRow(
               children: <Widget>[
                 for (var column = 0; column < columns; column++)
                   // A chunk of a table can have rows of different lengths:
                   // a short one is filled up, as a Table needs it.
-                  if (column >= spans[at].length)
+                  if (column >= spansAt(at).length)
                     const SizedBox.shrink()
                   else
                     Padding(
                       padding: theme.tableCellPadding,
                       child: Text.rich(
-                        spans[at][column],
+                        spansAt(at)[column],
                         textAlign: column < aligns.length
                             ? _textAlignOf(aligns[column])
                             : TextAlign.start,
@@ -144,32 +149,35 @@ final class _ReadTableState extends State<ReadTable> {
     );
   }
 
-  /// The columns' widths when the table is wider than the pane, else null:
-  /// the columns Flutter gives a table that fits.
+  /// The columns' widths when the table is wider than the pane or drawn in
+  /// pieces, else null: the columns Flutter gives a table that fits.
   Map<int, TableColumnWidth>? _columnWidths(
     BuildContext context,
-    List<List<TextSpan>> spans,
+    List<TextSpan> Function(int row) spansAt,
     int columns,
   ) {
-    final budget = widget.availableWidth;
-    if (budget == null) return null;
+    final budget = availableWidth;
+    if (budget == null && lines == null) return null;
     final asks = _asksOf(
       MediaQuery.textScalerOf(context),
       DefaultTextStyle.of(context).style,
-      spans,
+      spansAt,
       columns,
     );
-    final pad = widget.theme.tableCellPadding.left;
+    final pad = theme.tableCellPadding.left;
     final total =
         asks.natural.fold<double>(0, (sum, width) => sum + width) +
         2 * pad * columns;
-    if (total <= budget) return null;
-    final fitted = fitTableColumns(
-      natural: asks.natural,
-      least: asks.least,
-      pad: pad,
-      budget: budget,
-    );
+    final fits = budget == null || total <= budget;
+    if (fits && lines == null) return null;
+    final fitted = fits
+        ? asks.natural
+        : fitTableColumns(
+            natural: asks.natural,
+            least: asks.least,
+            pad: pad,
+            budget: budget,
+          );
     return {
       for (var at = 0; at < columns; at++)
         at: asks.widget[at]
@@ -178,42 +186,45 @@ final class _ReadTableState extends State<ReadTable> {
     };
   }
 
-  /// What each column asks for, measured from [spans] — once, until what
-  /// they were measured from changes.
+  /// What each column asks for, measured from every row's spans — once, until
+  /// what they were measured from changes.
   _Asks _asksOf(
     TextScaler scaler,
     TextStyle ambient,
-    List<List<TextSpan>> spans,
+    List<TextSpan> Function(int row) spansAt,
     int columns,
   ) {
-    final kept = _asks;
+    final kept = _measured[rows];
     if (kept != null &&
-        identical(_rows, widget.rows) &&
-        identical(_theme, widget.theme) &&
-        identical(_footnotes, widget.footnoteNumbers) &&
-        _head == widget.head &&
-        _ambient == ambient &&
-        _scaler == scaler) {
-      return kept;
+        identical(kept.theme, theme) &&
+        identical(kept.footnotes, footnoteNumbers) &&
+        kept.head == head &&
+        kept.ambient == ambient &&
+        kept.scaler == scaler) {
+      return kept.asks;
     }
     final natural = List<double>.filled(columns, 0);
     final least = List<double>.filled(columns, 0);
     final holds = List<bool>.filled(columns, false);
-    for (final row in spans) {
-      for (var at = 0; at < row.length; at++) {
-        final cell = measureTableCell(row[at], scaler, ambient: ambient);
+    for (var row = 0; row < rows.length; row++) {
+      final spans = spansAt(row);
+      for (var at = 0; at < spans.length; at++) {
+        final cell = measureTableCell(spans[at], scaler, ambient: ambient);
         natural[at] = math.max(natural[at], cell.natural);
         least[at] = math.max(least[at], cell.least);
         holds[at] = holds[at] || cell.widget;
       }
     }
-    _rows = widget.rows;
-    _theme = widget.theme;
-    _footnotes = widget.footnoteNumbers;
-    _head = widget.head;
-    _scaler = scaler;
-    _ambient = ambient;
-    return _asks = (natural: natural, least: least, widget: holds);
+    final asks = (natural: natural, least: least, widget: holds);
+    _measured[rows] = _Measured(
+      asks,
+      theme: theme,
+      scaler: scaler,
+      ambient: ambient,
+      footnotes: footnoteNumbers,
+      head: head,
+    );
+    return asks;
   }
 
   static TextAlign _textAlignOf(TableAlign align) => switch (align) {
@@ -221,6 +232,29 @@ final class _ReadTableState extends State<ReadTable> {
     TableAlign.right => TextAlign.right,
     TableAlign.none || TableAlign.left => TextAlign.start,
   };
+}
+
+/// What the cells of a table ask of its columns.
+typedef _Asks = ({List<double> natural, List<double> least, List<bool> widget});
+
+/// A table's [asks], and what they were measured from beside its cells: the
+/// typography, the text scale and the footnote numbers.
+final class _Measured {
+  const new(
+    this.asks, {
+    required this.theme,
+    required this.scaler,
+    required this.ambient,
+    required this.footnotes,
+    required this.head,
+  });
+
+  final _Asks asks;
+  final MarkdownTheme theme;
+  final TextScaler scaler;
+  final TextStyle ambient;
+  final Map<String, int> footnotes;
+  final bool head;
 }
 
 /// The width of a column that holds a widget (inline math, an image): the

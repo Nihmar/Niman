@@ -545,6 +545,57 @@ final class TurkishStrings extends Strings {
   String get epubFontMono => 'Eş aralıklı';
   @override
   String get epubTextSizeTitle => 'Metin boyutu';
+  @override
+  String get epubScopeThis => 'Bu kitap';
+  @override
+  String get epubScopeAll => 'Tüm kitaplar';
+  @override
+  String get epubScopeThisHint =>
+      'Burada değiştirdikleriniz yalnızca bu kitap içindir';
+  @override
+  String get epubScopeAllHint => 'Kendi seçimi olmayan kitaplar için';
+  @override
+  String get epubUseSharedLook => 'Tüm kitapların değerlerini kullan';
+  @override
+  String get epubThemeForAll => 'Bu sekme tüm kitaplar içindir';
+  @override
+  String get epubTwoPagesTitle => 'Geniş ekranda iki sayfa';
+  @override
+  String get epubHyphenateTitle => 'Heceleme';
+  @override
+  String get epubHyphenateMissing => 'Bu kitabın dili için yok';
+  @override
+  String get epubIndentTitle => 'İlk satır girintisi';
+  @override
+  String get epubWeightTitle => 'Metin kalınlığı';
+  @override
+  String get epubWeightOnlyLiterata => 'Yalnızca Literata ile';
+  @override
+  String get epubTabText => 'Metin';
+  @override
+  String get epubTabParagraphs => 'Paragraflar';
+  @override
+  String get epubTabPage => 'Sayfa';
+  @override
+  String get epubLetterSpacingTitle => 'Harfler arası boşluk';
+  @override
+  String get epubWordSpacingTitle => 'Sözcükler arası boşluk';
+  @override
+  String get epubLineSpacingTitle => 'Satır aralığı';
+  @override
+  String get epubParagraphSpacingTitle => 'Paragraflar arası boşluk';
+  @override
+  String get epubMarginTitle => 'Kenar boşlukları';
+  @override
+  String get epubColumnAsNotes => 'Notlar gibi';
+  @override
+  String get epubJustifyTitle => 'İki yana yaslı metin';
+  @override
+  String get epubSpacingNone => 'Yok';
+  @override
+  String get epubResetTab => 'Bu sekmeyi sıfırla';
+  @override
+  String get epubColumnFull => 'Metin zaten ekranı dolduruyor';
 
   // Books: reading progress (#1275).
   @override

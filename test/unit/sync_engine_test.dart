@@ -55,7 +55,6 @@ final class _ConnectionCounter extends HttpOverrides {
 final class _Device {
   new _(
     this.root,
-    this.dbDir,
     this.index,
     this.app,
     this.ops,
@@ -73,10 +72,10 @@ final class _Device {
     int transferConcurrency = kSyncTransferConcurrency,
   }) async {
     final root = await Directory.current.createTemp('niman_sync_$name');
-    final dbDir = await Directory.current.createTemp('niman_sync_db_$name');
-    final index = IndexDatabase(
-      NativeDatabase(File(p.join(dbDir.path, 'index.sqlite'))),
-    );
+    // In memory: on a file, a write waits for the disk on this isolate, which
+    // the app never does, and long enough for the client to give up on the
+    // server (`sync_service_test.dart`).
+    final index = IndexDatabase(NativeDatabase.memory());
     final app = AppDatabase(NativeDatabase.memory());
     final path = p.normalize(root.path);
     final ops = NoteOps(
@@ -87,7 +86,6 @@ final class _Device {
     );
     return _Device._(
       root,
-      dbDir,
       index,
       app,
       ops,
@@ -99,7 +97,6 @@ final class _Device {
   }
 
   final Directory root;
-  final Directory dbDir;
   final IndexDatabase index;
   final AppDatabase app;
   final NoteOps ops;
@@ -193,7 +190,6 @@ final class _Device {
     await index.close();
     await app.close();
     await root.delete(recursive: true);
-    await dbDir.delete(recursive: true);
   }
 }
 

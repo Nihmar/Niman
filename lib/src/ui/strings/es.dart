@@ -567,6 +567,58 @@ final class SpanishStrings extends Strings {
   String get epubFontMono => 'Monoespaciada';
   @override
   String get epubTextSizeTitle => 'Tamaño del texto';
+  @override
+  String get epubScopeThis => 'Este libro';
+  @override
+  String get epubScopeAll => 'Todos los libros';
+  @override
+  String get epubScopeThisHint =>
+      'Lo que cambies aquí solo vale para este libro';
+  @override
+  String get epubScopeAllHint => 'Para los libros sin ajustes propios';
+  @override
+  String get epubUseSharedLook => 'Usar los valores de todos los libros';
+  @override
+  String get epubThemeForAll => 'Esta pestaña vale para todos los libros';
+  @override
+  String get epubTwoPagesTitle => 'Dos páginas en pantalla ancha';
+  @override
+  String get epubHyphenateTitle => 'Separación silábica';
+  @override
+  String get epubHyphenateMissing =>
+      'No disponible para el idioma de este libro';
+  @override
+  String get epubIndentTitle => 'Sangría de la primera línea';
+  @override
+  String get epubWeightTitle => 'Grosor del texto';
+  @override
+  String get epubWeightOnlyLiterata => 'Solo con Literata';
+  @override
+  String get epubTabText => 'Texto';
+  @override
+  String get epubTabParagraphs => 'Párrafos';
+  @override
+  String get epubTabPage => 'Página';
+  @override
+  String get epubLetterSpacingTitle => 'Espacio entre letras';
+  @override
+  String get epubWordSpacingTitle => 'Espacio entre palabras';
+  @override
+  String get epubLineSpacingTitle => 'Interlineado';
+  @override
+  String get epubParagraphSpacingTitle => 'Espacio entre párrafos';
+  @override
+  String get epubMarginTitle => 'Márgenes';
+  @override
+  String get epubColumnAsNotes => 'Como las notas';
+  @override
+  String get epubJustifyTitle => 'Texto justificado';
+  @override
+  String get epubSpacingNone => 'Ninguno';
+  @override
+  String get epubResetTab => 'Restablecer esta pestaña';
+  @override
+  String get epubColumnFull => 'El texto ya llena la pantalla';
 
   // Books: reading progress (#1275).
   @override

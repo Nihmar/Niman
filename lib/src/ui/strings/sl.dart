@@ -559,6 +559,56 @@ final class SlovenianStrings extends Strings {
   String get epubFontMono => 'Enakomerno široka';
   @override
   String get epubTextSizeTitle => 'Velikost besedila';
+  @override
+  String get epubScopeThis => 'Ta knjiga';
+  @override
+  String get epubScopeAll => 'Vse knjige';
+  @override
+  String get epubScopeThisHint => 'Spremembe tukaj veljajo samo za to knjigo';
+  @override
+  String get epubScopeAllHint => 'Za knjige brez lastnih izbir';
+  @override
+  String get epubUseSharedLook => 'Uporabi vrednosti vseh knjig';
+  @override
+  String get epubThemeForAll => 'Ta zavihek velja za vse knjige';
+  @override
+  String get epubTwoPagesTitle => 'Dve strani na širokem zaslonu';
+  @override
+  String get epubHyphenateTitle => 'Deljenje besed';
+  @override
+  String get epubHyphenateMissing => 'Ni na voljo za jezik te knjige';
+  @override
+  String get epubIndentTitle => 'Zamik prve vrstice';
+  @override
+  String get epubWeightTitle => 'Debelina besedila';
+  @override
+  String get epubWeightOnlyLiterata => 'Samo s pisavo Literata';
+  @override
+  String get epubTabText => 'Besedilo';
+  @override
+  String get epubTabParagraphs => 'Odstavki';
+  @override
+  String get epubTabPage => 'Stran';
+  @override
+  String get epubLetterSpacingTitle => 'Razmik med črkami';
+  @override
+  String get epubWordSpacingTitle => 'Razmik med besedami';
+  @override
+  String get epubLineSpacingTitle => 'Razmik med vrsticami';
+  @override
+  String get epubParagraphSpacingTitle => 'Razmik med odstavki';
+  @override
+  String get epubMarginTitle => 'Robovi';
+  @override
+  String get epubColumnAsNotes => 'Kot zapiski';
+  @override
+  String get epubJustifyTitle => 'Obojestranska poravnava';
+  @override
+  String get epubSpacingNone => 'Brez';
+  @override
+  String get epubResetTab => 'Ponastavi ta zavihek';
+  @override
+  String get epubColumnFull => 'Besedilo že zapolni zaslon';
 
   // Books: reading progress (#1275).
   @override

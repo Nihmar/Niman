@@ -589,14 +589,6 @@ CalendarToken? _reminderToken(List<CalendarToken> tokens) {
   return null;
 }
 
-/// The value of the first `rem:` of [tokens] (`13:15` of `rem:13:15`), or
-/// null.
-String? calendarReminderOf(List<CalendarToken> tokens) {
-  final token = _reminderToken(tokens);
-  if (token == null) return null;
-  return token.value.substring(token.value.indexOf(':') + 1);
-}
-
 /// Parses a written time (`9`, `08:15`, `0815`, `0600Z`), or null when it
 /// is not a time at all.
 CalendarMoment? parseCalendarMoment(String raw) {

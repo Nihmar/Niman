@@ -14,6 +14,7 @@ import 'dart:math' as math;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
+import 'package:niman/src/markdown/render/prose_span.dart';
 
 /// A character range of a block's text, the end excluded.
 typedef CharRange = ({int start, int end});
@@ -100,15 +101,16 @@ final class RenderRangeHighlight extends RenderProxyBox {
       final paint = Paint()..color = _color;
       final underline = _underline;
       var base = 0;
-      for (final paragraph in _paragraphsOf(child)) {
-        final length = paragraph.text.toPlainText().length;
+      for (final prose in DrawnProse.under(child)) {
+        final paragraph = prose.paragraph;
+        final length = prose.length;
         final transform = paragraph.getTransformTo(this);
         for (final range in _ranges) {
           final start = math.max(range.start - base, 0);
           final end = math.min(range.end - base, length);
           if (start >= end) continue;
           final boxes = paragraph.getBoxesForSelection(
-            TextSelection(baseOffset: start, extentOffset: end),
+            prose.laidOut(start, end),
           );
           for (final box in boxes) {
             final rect = MatrixUtils.transformRect(transform, box.toRect());
@@ -129,20 +131,5 @@ final class RenderRangeHighlight extends RenderProxyBox {
       }
     }
     super.paint(context, offset);
-  }
-
-  /// The paragraphs under [root], in the order their text is read.
-  static List<RenderParagraph> _paragraphsOf(RenderObject root) {
-    final out = <RenderParagraph>[];
-    void visit(RenderObject node) {
-      if (node is RenderParagraph) {
-        out.add(node);
-        return;
-      }
-      node.visitChildren(visit);
-    }
-
-    visit(root);
-    return out;
   }
 }

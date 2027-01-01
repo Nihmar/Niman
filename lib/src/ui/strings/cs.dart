@@ -553,6 +553,56 @@ final class CzechStrings extends Strings {
   String get epubFontMono => 'Neproporcionální';
   @override
   String get epubTextSizeTitle => 'Velikost textu';
+  @override
+  String get epubScopeThis => 'Tato kniha';
+  @override
+  String get epubScopeAll => 'Všechny knihy';
+  @override
+  String get epubScopeThisHint => 'Změny zde platí jen pro tuto knihu';
+  @override
+  String get epubScopeAllHint => 'Pro knihy bez vlastních voleb';
+  @override
+  String get epubUseSharedLook => 'Použít hodnoty všech knih';
+  @override
+  String get epubThemeForAll => 'Tato karta platí pro všechny knihy';
+  @override
+  String get epubTwoPagesTitle => 'Dvě stránky na široké obrazovce';
+  @override
+  String get epubHyphenateTitle => 'Dělení slov';
+  @override
+  String get epubHyphenateMissing => 'Není pro jazyk této knihy';
+  @override
+  String get epubIndentTitle => 'Odsazení prvního řádku';
+  @override
+  String get epubWeightTitle => 'Tloušťka textu';
+  @override
+  String get epubWeightOnlyLiterata => 'Jen s písmem Literata';
+  @override
+  String get epubTabText => 'Text';
+  @override
+  String get epubTabParagraphs => 'Odstavce';
+  @override
+  String get epubTabPage => 'Stránka';
+  @override
+  String get epubLetterSpacingTitle => 'Mezery mezi písmeny';
+  @override
+  String get epubWordSpacingTitle => 'Mezery mezi slovy';
+  @override
+  String get epubLineSpacingTitle => 'Řádkování';
+  @override
+  String get epubParagraphSpacingTitle => 'Mezery mezi odstavci';
+  @override
+  String get epubMarginTitle => 'Okraje';
+  @override
+  String get epubColumnAsNotes => 'Jako poznámky';
+  @override
+  String get epubJustifyTitle => 'Zarovnání do bloku';
+  @override
+  String get epubSpacingNone => 'Žádné';
+  @override
+  String get epubResetTab => 'Obnovit tuto kartu';
+  @override
+  String get epubColumnFull => 'Text už vyplňuje obrazovku';
 
   // Books: reading progress (#1275).
   @override

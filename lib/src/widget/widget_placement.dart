@@ -6,11 +6,9 @@
 // database — and Android-only, like the widgets themselves.
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
-import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/widget/widget_configs.dart';
 import 'package:niman/src/widget/widget_payload.dart';
 
@@ -90,30 +88,5 @@ final class PlatformWidgetPlacementStore implements WidgetPlacementStore {
       return null;
     }
     return (library: library, note: note);
-  }
-}
-
-/// Saves a placement choice (used by tests and a future in-app path;
-/// the config activity writes the same keys natively).
-///
-/// False off-Android or when the plugin is unavailable.
-Future<bool> saveWidgetPlacement({
-  required WidgetProvider provider,
-  required int androidWidgetId,
-  required String library,
-  String? note,
-}) async {
-  if (!Platform.isAndroid) return false;
-  try {
-    await HomeWidget.saveWidgetData<String>(
-      '${widgetPayloadKey(provider, androidWidgetId)}_config',
-      jsonEncode({'library': library, 'note': ?note}),
-    );
-    return true;
-  } on PlatformException catch (error) {
-    const AppLogger(name: 'widgets').warning('placement save failed ($error)');
-    return false;
-  } on MissingPluginException {
-    return false;
   }
 }

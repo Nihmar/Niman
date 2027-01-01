@@ -10,7 +10,7 @@
 /// | table | a real table, each cell its inline nodes |
 /// | thematic break | a row with a rule across its middle, as `live` draws it |
 /// | frontmatter | nothing: it is metadata |
-/// | blank | one of `live`'s rows per blank line |
+/// | blank | one of `live`'s rows per blank line, or what a book has there |
 ///
 /// A leaf leaves no room of its own around it: the space between two is
 /// the blank lines the note has between them, drawn as `live` draws them,
@@ -20,13 +20,16 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/markdown/block.dart';
+import 'package:niman/src/markdown/hyphenation/hyphenator.dart';
 import 'package:niman/src/markdown/read_block.dart';
 import 'package:niman/src/markdown/render/code_copy.dart';
 import 'package:niman/src/markdown/render/diagram_view.dart';
 import 'package:niman/src/markdown/render/fence_scope.dart';
 import 'package:niman/src/markdown/render/inline_spans.dart';
+import 'package:niman/src/markdown/render/line_hyphens.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/math_text.dart';
+import 'package:niman/src/markdown/render/prose_span.dart';
 import 'package:niman/src/markdown/render/read_table.dart';
 import 'package:niman/src/preview/code_highlight.dart';
 import 'package:niman/src/preview/math_cache.dart';
@@ -43,6 +46,9 @@ final class LeafView extends StatelessWidget {
     this.footnoteNumbers = const <String, int>{},
     this.availableWidth,
     this.printed = false,
+    this.tableLines,
+    this.indented = false,
+    this.blankLines,
     super.key,
   });
 
@@ -69,6 +75,16 @@ final class LeafView extends StatelessWidget {
   /// screen: a diagram carries no full-screen button there.
   final bool printed;
 
+  /// The lines of a table to draw, from its first (`BlockView.tableLines`).
+  final ({int start, int end})? tableLines;
+
+  /// Whether a paragraph's first line starts in from the others, by the
+  /// theme's setting.
+  final bool indented;
+
+  /// How tall a blank line is, in lines; the setting's by itself.
+  final double? blankLines;
+
   @override
   Widget build(BuildContext context) {
     final dead = taps.deadLinks;
@@ -85,14 +101,25 @@ final class LeafView extends StatelessWidget {
   }
 
   Widget _drawn(BuildContext context) => switch (leaf.kind) {
-    BlockKind.paragraph => _rich(theme.body, hideBlockId: true),
+    BlockKind.paragraph => _rich(
+      theme.body,
+      hideBlockId: true,
+      hyphenator: theme.setting.hyphenator,
+      align: theme.setting.justify ? TextAlign.justify : TextAlign.start,
+      indent: indented ? theme.setting.indent : 0,
+    ),
     BlockKind.heading => _heading(context),
     BlockKind.fencedCode => _fenced(context),
     BlockKind.indentedCode => _code(context, null),
     BlockKind.math => _math(),
     BlockKind.table => _table(),
     BlockKind.thematicBreak => _rule(context),
-    BlockKind.blank => SizedBox(height: leaf.lines.length * _row(context)),
+    BlockKind.blank => SizedBox(
+      height:
+          leaf.lines.length *
+          _row(context) *
+          (blankLines ?? theme.setting.blankLines),
+    ),
     BlockKind.html => _html(),
     BlockKind.div => SizedBox(
       height: MediaQuery.textScalerOf(context).scale(theme.divBand),
@@ -107,31 +134,54 @@ final class LeafView extends StatelessWidget {
   double _row(BuildContext context) =>
       MediaQuery.textScalerOf(context).scale(theme.lineHeight);
 
-  InlineSpans _spans(TextStyle base) => InlineSpans(
-    theme: theme,
-    base: base,
-    mathCache: mathCache,
-    taps: taps,
-    availableWidth: availableWidth,
-    footnoteNumbers: footnoteNumbers,
-    deadLinks: taps.deadLinks?.value ?? DeadLinks.none,
-  );
+  InlineSpans _spans(TextStyle base, {String Function(String text)? soften}) =>
+      InlineSpans(
+        theme: theme,
+        base: base,
+        mathCache: mathCache,
+        taps: taps,
+        availableWidth: availableWidth,
+        footnoteNumbers: footnoteNumbers,
+        deadLinks: taps.deadLinks?.value ?? DeadLinks.none,
+        soften: soften,
+      );
 
   /// The leaf's inline text, in [style]: nothing when it has none — a
   /// paragraph of link reference definitions is syntax, not prose.
   ///
   /// A paragraph's trailing ` ^id` is left out of what is drawn ([hideBlockId],
   /// #844): the id is the block's name for a `[[note#^id]]` link, not prose.
-  Widget _rich(TextStyle style, {bool hideBlockId = false}) {
+  Widget _rich(
+    TextStyle style, {
+    bool hideBlockId = false,
+    TextAlign align = TextAlign.start,
+    double indent = 0,
+    Hyphenator? hyphenator,
+  }) {
     final inline = leaf.inline;
     if (inline == null || inline.isEmpty) return const SizedBox.shrink();
-    return Text.rich(
-      TextSpan(
-        children: _spans(style).of(inline, hideBlockId: hideBlockId),
-        style: style,
-      ),
-      textAlign: TextAlign.start,
+    // A text that comes with its own divisions keeps them, and no others:
+    // they are characters of the book.
+    final divides =
+        hyphenator != null && !inline.plainText.contains(softHyphen);
+    final spans = _spans(
+      style,
+      soften: divides ? hyphenator.soften : null,
+    ).of(inline, hideBlockId: hideBlockId);
+    // A picture is no line of text to start in from the others.
+    final leads = indent > 0 && spans.firstOrNull is TextSpan;
+    final text = Text.rich(
+      leads || divides
+          ? ProseSpan(
+              children: spans,
+              indent: leads ? indent * style.fontSize! : null,
+              softened: divides,
+              style: style,
+            )
+          : TextSpan(children: spans, style: style),
+      textAlign: align,
     );
+    return hyphenator == null ? text : LineHyphens(child: text);
   }
 
   /// A heading, at its level's size. A setext heading's underline is a row
@@ -293,5 +343,6 @@ final class LeafView extends StatelessWidget {
     spansOf: _spans,
     footnoteNumbers: footnoteNumbers,
     availableWidth: availableWidth,
+    lines: tableLines,
   );
 }

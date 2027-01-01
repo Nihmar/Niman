@@ -17,6 +17,7 @@ import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/editing/chapter_editing.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/epub/epub_document.dart';
+import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/markdown/edit/source_find.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/surface.dart';
@@ -67,6 +68,7 @@ final class EpubEditor extends StatefulWidget {
     required this.onDiscard,
     required this.onReplace,
     this.column = NoteColumn.off,
+    this.look = const EpubLook(),
     this.spellCheck,
     super.key,
   });
@@ -98,6 +100,9 @@ final class EpubEditor extends StatefulWidget {
 
   /// The note column the text is set in.
   final NoteColumn column;
+
+  /// The look the book is read in.
+  final EpubLook look;
 
   /// The app's spelling.
   final EditorSpellCheck? spellCheck;
@@ -581,7 +586,7 @@ final class EpubEditorState extends State<EpubEditor> {
             : const CircularProgressIndicator(),
       );
     }
-    final scaler = epubTextScalerOf(context);
+    final scaler = epubTextScalerOf(context, widget.look);
     final spell = widget.spellCheck?.forLanguage(widget.document.language);
     return Semantics(
       label: AppStrings.epubEditEditorLabel(_file.split('/').last),

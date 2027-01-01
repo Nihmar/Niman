@@ -4,6 +4,8 @@
 // grow when the viewport moves, or the windowing would just be a way of not
 // rendering.
 import 'dart:async';
+import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -19,11 +21,13 @@ import 'package:niman/src/markdown/render/code_piece_view.dart';
 import 'package:niman/src/markdown/render/footnote_list.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
+import 'package:niman/src/markdown/render/read_pieces.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_styler.dart';
 import 'package:niman/src/preview/math_box_painter.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/preview/math_widget.dart';
+import 'package:path/path.dart' as p;
 
 import '../../tool/spec_suite.dart';
 import '../fakes/item_mark_finder.dart';
@@ -415,6 +419,159 @@ void main() {
     });
   });
 
+  group('a table too long to lay out whole', () {
+    String table(int rows, String Function(int row) cells) => [
+      '| A head | B | C |',
+      '|:--|:-:|--:|',
+      for (var at = 0; at < rows; at++) cells(at),
+    ].join('\n');
+
+    Future<void> pump(
+      WidgetTester tester,
+      String note,
+      ScrollController scroll, {
+      bool whole = false,
+      double width = 900,
+    }) async {
+      tester.view.physicalSize = Size(width, 700);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: MarkdownReadView(
+              key: ValueKey(whole),
+              buffer: SourceBuffer.fromText(note),
+              parser: ReadParser(),
+              mathCache: _syncCache(),
+              controller: scroll,
+              // A text that can be marked keeps its blocks whole.
+              onTapMark: whole ? (_, _, _) {} : null,
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    /// What is on screen at each step down the note: every text, and where, and
+    /// the page's pixels, the grid's lines with them.
+    Future<List<(Map<String, Rect>, Uint8List)>> scrolled(
+      WidgetTester tester,
+      ScrollController scroll,
+    ) async {
+      final out = <(Map<String, Rect>, Uint8List)>[];
+      for (final to in [0.0, 300.0, 900.0, 1500.0]) {
+        scroll.jumpTo(to);
+        await tester.pump();
+        final pixels = await tester.runAsync(() async {
+          final image = await captureImage(
+            find.byType(MarkdownReadView).evaluate().single,
+          );
+          final data = await image.toByteData();
+          image.dispose();
+          return data!.buffer.asUint8List();
+        });
+        final texts = {
+          for (final text
+              in tester.allRenderObjects.whereType<RenderParagraph>())
+            if (text.localToGlobal(Offset.zero) & text.size case final at
+                when at.bottom > 0 && at.top < 700)
+              '${text.text.toPlainText()} ${at.left.round()}': at,
+        };
+        out.add((texts, pixels!));
+      }
+      return out;
+    }
+
+    final notes = <String, String>{
+      'that fits':
+          'before\n\n${table(120, (at) => '| $at | **b**$at | c |')}'
+          '\n\nafter',
+      'wider than the pane': table(
+        120,
+        (at) =>
+            '| row $at ${'long words here ' * (at % 7)} | b$at '
+            '| `code` ${'and more ' * (at % 5)}|',
+      ),
+      'of rows of other lengths': table(
+        120,
+        (at) => at.isEven ? '| $at | b$at |' : '| $at | b$at | c | d$at |',
+      ),
+      'in an item': [
+        '- item',
+        '',
+        for (final line in table(
+          120,
+          (at) => '| $at | b$at | c$at |',
+        ).split('\n'))
+          '  $line',
+      ].join('\n'),
+    };
+    for (final MapEntry(key: name, value: note) in notes.entries) {
+      testWidgets('$name is drawn in pieces as it is whole', (tester) async {
+        final scroll = ScrollController();
+        addTearDown(scroll.dispose);
+        await pump(tester, note, scroll);
+        final table = tester.widgetList<Table>(find.byType(Table)).first;
+        expect(table.children.length, lessThan(ReadPieces.tableLines));
+        final pieces = await scrolled(tester, scroll);
+        await pump(tester, note, scroll, whole: true);
+        expect(find.byType(Table), findsOneWidget);
+        final whole = await scrolled(tester, scroll);
+        for (var step = 0; step < whole.length; step++) {
+          final (texts, pixels) = whole[step];
+          expect(pieces[step].$1.keys, texts.keys, reason: 'step $step');
+          for (final MapEntry(key: text, value: at) in texts.entries) {
+            expect(
+              pieces[step].$1[text],
+              rectMoreOrLessEquals(at, epsilon: 0.01),
+              reason: '"$text", step $step',
+            );
+          }
+          // But for a shade where a line of the grid is drawn as two.
+          final other = pieces[step].$2;
+          for (var at = 0; at < pixels.length; at++) {
+            if (pixels[at] == other[at]) continue;
+            expect(other[at], closeTo(pixels[at], 16), reason: 'step $step');
+          }
+        }
+      });
+    }
+
+    testWidgets('it ends where it is over, and the note goes on', (
+      tester,
+    ) async {
+      final scroll = ScrollController();
+      addTearDown(scroll.dispose);
+      await pump(tester, notes['that fits']!, scroll);
+      for (var pass = 0; pass < 10; pass++) {
+        scroll.jumpTo(scroll.position.maxScrollExtent);
+        await tester.pump();
+      }
+      expect(find.text('119', findRichText: true), findsOneWidget);
+      expect(find.text('after', findRichText: true), findsOneWidget);
+    });
+
+    testWidgets('a short one, and one with a formula, is one block', (
+      tester,
+    ) async {
+      final scroll = ScrollController();
+      addTearDown(scroll.dispose);
+      await pump(tester, table(40, (at) => '| $at | b | c |'), scroll);
+      expect(find.byType(Table), findsOneWidget);
+      await pump(
+        tester,
+        table(
+          120,
+          (at) => at == 100 ? r'| $x^2$ | b | c |' : '| $at | b | c |',
+        ),
+        scroll,
+      );
+      expect(find.byType(Table), findsOneWidget);
+    });
+  });
+
   group("a quote's content is drawn as blocks", () {
     // Drawn as one text, a quote showed a quote inside it as a paragraph
     // with no bar of its own, and a list inside it as its dashes.
@@ -729,6 +886,141 @@ void main() {
     await tester.pump();
     expect(state.blockCount, greaterThan(before));
     expect(tester.takeException(), isNull);
+  });
+
+  group('another revision of the note', () {
+    const kinds = <String>[
+      '# A heading',
+      'A paragraph with **bold**, `code` and a [link][r].',
+      '',
+      '',
+      '- an item',
+      '- [ ] a task',
+      '> a quote',
+      '> [!note] A callout',
+      '```dart',
+      'final x = 1;',
+      '```',
+      '| a | b |',
+      '|---|---|',
+      'Its citation[^1].',
+      '[^1]: a footnote',
+      '[r]: target',
+      '---',
+    ];
+
+    Widget pane(SourceBuffer buffer, ReadParser parser, MathCache math) =>
+        MaterialApp(
+          home: Scaffold(
+            body: MarkdownReadView(
+              buffer: buffer,
+              parser: parser,
+              mathCache: math,
+              // Another closure each time, as the note's pane gives.
+              onTapWikiLink: (_) => parser.parseCount,
+              onToggleTask: (_) => parser.parseCount,
+            ),
+          ),
+        );
+
+    /// What each text of the page says, styles and all, and where it is.
+    List<(String, Offset, Size)> drawn(WidgetTester tester) => [
+      for (final text in tester.allRenderObjects.whereType<RenderParagraph>())
+        (text.text.toStringDeep(), text.localToGlobal(Offset.zero), text.size),
+    ];
+
+    testWidgets('builds the blocks it changed', (tester) async {
+      final parser = ReadParser();
+      final math = _syncCache();
+      final note = SourceBuffer.fromText('# one\n\ntwo\n\n- three\n\nfour');
+      await tester.pumpWidget(pane(note.snapshot(), parser, math));
+      await tester.pump();
+      note.replaceRange(7, 10, 'TWO');
+      final built = <int>[];
+      addTearDown(() => debugOnRebuildDirtyWidget = null);
+      debugOnRebuildDirtyWidget = (element, _) {
+        if (element.widget case BlockView(:final read)) {
+          built.add(read.block.startLine);
+        }
+      };
+      await tester.pumpWidget(pane(note.snapshot(), parser, math));
+      debugOnRebuildDirtyWidget = null;
+      expect(built, [2]);
+      expect(find.text('TWO', findRichText: true), findsOneWidget);
+    });
+
+    testWidgets('a kept block calls what the pane is given now', (
+      tester,
+    ) async {
+      final parser = ReadParser();
+      final math = _syncCache();
+      final note = SourceBuffer.fromText('- [ ] do');
+      final ticked = <String>[];
+      Widget build(String owner) => MaterialApp(
+        home: Scaffold(
+          body: MarkdownReadView(
+            buffer: note,
+            parser: parser,
+            mathCache: math,
+            onToggleTask: (line) => ticked.add('$owner $line'),
+          ),
+        ),
+      );
+      await tester.pumpWidget(build('first'));
+      await tester.pumpWidget(build('second'));
+      await tester.tapAt(
+        tester.getTopLeft(find.byType(BlockView)) + const Offset(10, 10),
+      );
+      expect(ticked, ['second 0']);
+    });
+
+    testWidgets('draws what a page opened on it draws', (tester) async {
+      final random = Random(7);
+      String some(int lines) => List.generate(
+        lines,
+        (_) => kinds[random.nextInt(kinds.length)],
+      ).join('\n');
+      final note = SourceBuffer.fromText(some(40));
+      final parser = ReadParser();
+      final math = _syncCache();
+      for (var round = 0; round < 60; round++) {
+        final at = random.nextInt(min(note.length, 400) + 1);
+        final end = min(note.length, at + random.nextInt(40));
+        note.replaceRange(
+          at,
+          random.nextInt(3) == 0 ? end : at,
+          random.nextBool() ? 'x' : '\n${some(random.nextInt(3))}\n',
+        );
+        final now = note.snapshot();
+        await tester.pumpWidget(pane(now, parser, math));
+        await tester.pump();
+        final kept = drawn(tester);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pumpWidget(pane(now, ReadParser(), math));
+        await tester.pump();
+        expect(kept, drawn(tester), reason: 'round $round');
+        // The page the next round's revision is another of.
+        await tester.pumpWidget(pane(now, parser, math));
+        await tester.pump();
+      }
+    });
+  });
+
+  test('every field a block is drawn from is compared', () {
+    String read(String name) =>
+        File(p.join('lib', 'src', 'markdown', 'render', name))
+            .readAsStringSync();
+    final source = read('block_view.dart');
+    final fields = RegExp(r'^  final [^;=]+ (\w+);', multiLine: true)
+        .allMatches(source.substring(0, source.indexOf('final class _Drawer')))
+        .map((match) => match[1]!)
+        .toSet();
+    expect(fields, hasLength(greaterThan(10)));
+    final compared = read('read_block_views.dart');
+    expect(
+      fields.where((name) => !compared.contains(RegExp('a\\.$name\\b'))),
+      isEmpty,
+    );
   });
 
   group('a long note is scanned in the background', () {

@@ -57,7 +57,7 @@ final class _CalloutBoxState extends State<CalloutBox> {
     final folds = callout.fold != CalloutFold.none;
     final titleStyle = theme.body.copyWith(
       color: style.color,
-      fontWeight: FontWeight.w600,
+      fontWeight: theme.setting.heavier(FontWeight.w600),
     );
     // The note's text size as it is drawn, as `live` sizes the icon.
     final em = MediaQuery.textScalerOf(context)

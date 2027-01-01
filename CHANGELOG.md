@@ -6,6 +6,31 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.6.3] - 2026-12-30
+
+Books set the way you like to read them.
+
+The **Aa** sheet of an EPUB now has four tabs, and the book stays in sight
+above it while you change it: the text and its spacing, the paragraphs, the
+page, the theme. A book can be **turned a page at a time** instead of scrolled,
+and can have a look of its own, apart from the others.
+
+Until you choose otherwise, your books look as they did; only the titles in
+Literata are slightly lighter.
+
+**Projects are still under heavy development:** how they work may change in
+future updates.
+
+### Added
+- **Books** (#1681): an EPUB **one page at a time**, turned with a swipe, a tap at the sides, the wheel or the keys, and with **two pages** side by side where there is room. *Find* and reading aloud turn the pages too. There are no page numbers, and a selection stays within its page.
+- **Books** (#1681): the space between lines, paragraphs, letters and words, the margins, the width of the column, the indent of the first line, justified text and, with Literata, the thickness of the text.
+- **Books** (#1681): **hyphenation** by the rules of the book's language, for 31 languages.
+- **Books** (#1681): *This book* or *All books* says what a change is for. A book's own look stays on this device and follows the file when it is renamed or moved in Niman.
+
+### Fixed
+- **Books** (#1681): the line you are reading stays at the top when the size of the text changes.
+- **Linux** (#1682): Niman always closes when the system asks it to, within 15 seconds even if it has stopped answering.
+
 ## [0.6.2] - 2026-12-30
 
 A faster sync, and many corrections to whiteboards and projects.

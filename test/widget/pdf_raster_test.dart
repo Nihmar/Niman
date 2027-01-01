@@ -12,6 +12,7 @@ import 'package:niman/src/export/pdf_breaks.dart';
 import 'package:niman/src/export/pdf_printer.dart';
 import 'package:niman/src/export/pdf_raster.dart';
 import 'package:niman/src/links/held_pictures.dart';
+import 'package:niman/src/markdown/render/ink_spans.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/preview/math_cache.dart';
 
@@ -181,7 +182,7 @@ void main() {
       ),
     );
     final box = tester.renderObject<RenderBox>(find.byKey(key));
-    final spans = rasterInkSpans(box);
+    final spans = inkSpansOf(box);
     // One span per line, not one per paragraph: the break has to be able to
     // fall inside a paragraph (#63). And the leaf box is one of them.
     expect(spans.length, greaterThan(40));

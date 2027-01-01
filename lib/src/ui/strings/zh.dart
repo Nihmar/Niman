@@ -500,6 +500,56 @@ final class ChineseStrings extends Strings {
   String get epubFontMono => '等宽';
   @override
   String get epubTextSizeTitle => '文字大小';
+  @override
+  String get epubScopeThis => '这本书';
+  @override
+  String get epubScopeAll => '所有书籍';
+  @override
+  String get epubScopeThisHint => '此处的更改仅适用于这本书';
+  @override
+  String get epubScopeAllHint => '适用于没有单独设置的书籍';
+  @override
+  String get epubUseSharedLook => '使用所有书籍的值';
+  @override
+  String get epubThemeForAll => '此标签页适用于所有书籍';
+  @override
+  String get epubTwoPagesTitle => '宽屏显示两页';
+  @override
+  String get epubHyphenateTitle => '断字';
+  @override
+  String get epubHyphenateMissing => '此书的语言不支持';
+  @override
+  String get epubIndentTitle => '首行缩进';
+  @override
+  String get epubWeightTitle => '文字粗细';
+  @override
+  String get epubWeightOnlyLiterata => '仅限 Literata';
+  @override
+  String get epubTabText => '文字';
+  @override
+  String get epubTabParagraphs => '段落';
+  @override
+  String get epubTabPage => '页面';
+  @override
+  String get epubLetterSpacingTitle => '字母间距';
+  @override
+  String get epubWordSpacingTitle => '单词间距';
+  @override
+  String get epubLineSpacingTitle => '行距';
+  @override
+  String get epubParagraphSpacingTitle => '段落间距';
+  @override
+  String get epubMarginTitle => '页边距';
+  @override
+  String get epubColumnAsNotes => '与笔记相同';
+  @override
+  String get epubJustifyTitle => '两端对齐';
+  @override
+  String get epubSpacingNone => '无';
+  @override
+  String get epubResetTab => '重置此标签页';
+  @override
+  String get epubColumnFull => '文字已占满屏幕';
 
   // Books: reading progress (#1275).
   @override

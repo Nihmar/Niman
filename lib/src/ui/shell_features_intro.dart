@@ -36,9 +36,6 @@ final class ShellFeaturesIntro {
   /// not a normal one, and the introduction waits for the next.
   void requested() => _requested = true;
 
-  /// Whether this open came with a request, so far.
-  bool get wasRequested => _requested;
-
   /// Offers the introduction once the launch requests the shell has asked
   /// for ([launches]: the ones a cold start carries, each of which calls
   /// [requested] when it finds one) have answered, and the first frame has

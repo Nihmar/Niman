@@ -505,6 +505,56 @@ final class JapaneseStrings extends Strings {
   String get epubFontMono => '等幅';
   @override
   String get epubTextSizeTitle => '文字サイズ';
+  @override
+  String get epubScopeThis => 'この本';
+  @override
+  String get epubScopeAll => 'すべての本';
+  @override
+  String get epubScopeThisHint => 'ここでの変更はこの本だけに適用されます';
+  @override
+  String get epubScopeAllHint => '独自の設定がない本に適用されます';
+  @override
+  String get epubUseSharedLook => 'すべての本の値を使う';
+  @override
+  String get epubThemeForAll => 'このタブはすべての本に適用されます';
+  @override
+  String get epubTwoPagesTitle => '広い画面で2ページ表示';
+  @override
+  String get epubHyphenateTitle => 'ハイフネーション';
+  @override
+  String get epubHyphenateMissing => 'この本の言語では使えません';
+  @override
+  String get epubIndentTitle => '最初の行の字下げ';
+  @override
+  String get epubWeightTitle => '文字の太さ';
+  @override
+  String get epubWeightOnlyLiterata => 'Literata のみ';
+  @override
+  String get epubTabText => '文字';
+  @override
+  String get epubTabParagraphs => '段落';
+  @override
+  String get epubTabPage => 'ページ';
+  @override
+  String get epubLetterSpacingTitle => '文字の間隔';
+  @override
+  String get epubWordSpacingTitle => '単語の間隔';
+  @override
+  String get epubLineSpacingTitle => '行間';
+  @override
+  String get epubParagraphSpacingTitle => '段落の間隔';
+  @override
+  String get epubMarginTitle => '余白';
+  @override
+  String get epubColumnAsNotes => 'ノートと同じ';
+  @override
+  String get epubJustifyTitle => '両端揃え';
+  @override
+  String get epubSpacingNone => 'なし';
+  @override
+  String get epubResetTab => 'このタブをリセット';
+  @override
+  String get epubColumnFull => '文字はすでに画面いっぱいです';
 
   // Books: reading progress (#1275).
   @override

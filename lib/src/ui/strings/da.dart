@@ -557,6 +557,56 @@ final class DanishStrings extends Strings {
   String get epubFontMono => 'Monospace';
   @override
   String get epubTextSizeTitle => 'Tekststørrelse';
+  @override
+  String get epubScopeThis => 'Denne bog';
+  @override
+  String get epubScopeAll => 'Alle bøger';
+  @override
+  String get epubScopeThisHint => 'Det, du ændrer her, gælder kun denne bog';
+  @override
+  String get epubScopeAllHint => 'For bøger uden egne valg';
+  @override
+  String get epubUseSharedLook => 'Brug værdierne for alle bøger';
+  @override
+  String get epubThemeForAll => 'Denne fane gælder alle bøger';
+  @override
+  String get epubTwoPagesTitle => 'To sider på en bred skærm';
+  @override
+  String get epubHyphenateTitle => 'Orddeling';
+  @override
+  String get epubHyphenateMissing => 'Findes ikke for denne bogs sprog';
+  @override
+  String get epubIndentTitle => 'Indrykning af første linje';
+  @override
+  String get epubWeightTitle => 'Tekstens tykkelse';
+  @override
+  String get epubWeightOnlyLiterata => 'Kun med Literata';
+  @override
+  String get epubTabText => 'Tekst';
+  @override
+  String get epubTabParagraphs => 'Afsnit';
+  @override
+  String get epubTabPage => 'Side';
+  @override
+  String get epubLetterSpacingTitle => 'Afstand mellem bogstaver';
+  @override
+  String get epubWordSpacingTitle => 'Afstand mellem ord';
+  @override
+  String get epubLineSpacingTitle => 'Linjeafstand';
+  @override
+  String get epubParagraphSpacingTitle => 'Afstand mellem afsnit';
+  @override
+  String get epubMarginTitle => 'Margener';
+  @override
+  String get epubColumnAsNotes => 'Som noterne';
+  @override
+  String get epubJustifyTitle => 'Lige margener';
+  @override
+  String get epubSpacingNone => 'Ingen';
+  @override
+  String get epubResetTab => 'Nulstil denne fane';
+  @override
+  String get epubColumnFull => 'Teksten fylder allerede skærmen';
 
   // Books: reading progress (#1275).
   @override

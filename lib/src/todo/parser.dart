@@ -30,19 +30,6 @@ library;
 
 import 'package:meta/meta.dart';
 
-/// A `+project`, `@context` or `#tag` token found in a description.
-@immutable
-final class TodoToken {
-  /// Creates a token of [kind] with [value] (without the sigil).
-  const new({required this.kind, required this.value});
-
-  /// The token kind: `+`, `@` or `#`.
-  final String kind;
-
-  /// The token text after the sigil, verbatim (case kept).
-  final String value;
-}
-
 /// An unknown `key:value` tag kept verbatim (includes `rec:` and any
 /// malformed `due:`/`rem:` — the consumed first valid `due:`/`rem:` land
 /// on [TodoTask.due]/[TodoTask.reminder] instead).

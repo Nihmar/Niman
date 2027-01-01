@@ -27,24 +27,21 @@ import '../fakes/fake_webdav_server.dart';
 /// One device: its library folder, its databases, and the sync service
 /// the UI would drive — automatic triggers included.
 final class _Device {
-  new _(this.name, this.root, this.dbDir, this.index, this.app)
+  new _(this.name, this.root, this.index, this.app)
     : secrets = FakeSyncSecretStore();
 
   static Future<_Device> create(String name) async {
     final root = await Directory.current.createTemp('niman_e2e_$name');
-    final dbDir = await Directory.current.createTemp('niman_e2e_db_$name');
-    final index = IndexDatabase(
-      NativeDatabase(File(p.join(dbDir.path, 'index.sqlite'))),
-    );
-    final app = AppDatabase(
-      NativeDatabase(File(p.join(dbDir.path, 'app.sqlite'))),
-    );
-    return _Device._(name, root, dbDir, index, app);
+    // In memory: on a file, a write waits for the disk on this isolate, which
+    // the app never does, and long enough for the client to give up on the
+    // server (`sync_service_test.dart`).
+    final index = IndexDatabase(NativeDatabase.memory());
+    final app = AppDatabase(NativeDatabase.memory());
+    return _Device._(name, root, index, app);
   }
 
   final String name;
   final Directory root;
-  final Directory dbDir;
   final IndexDatabase index;
   final AppDatabase app;
   final FakeSyncSecretStore secrets;
@@ -124,7 +121,6 @@ final class _Device {
     await index.close();
     await app.close();
     await root.delete(recursive: true);
-    await dbDir.delete(recursive: true);
   }
 }
 

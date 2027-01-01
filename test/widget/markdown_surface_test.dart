@@ -9,10 +9,12 @@ import 'package:katex/katex.dart' show boxSizePx;
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/render/caret_painters.dart';
+import 'package:niman/src/markdown/render/caret_spot_builder.dart';
 import 'package:niman/src/markdown/render/embed_view.dart';
 import 'package:niman/src/markdown/render/live_decorations.dart';
 import 'package:niman/src/markdown/render/live_inline_math.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
+import 'package:niman/src/markdown/render/source_line.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface.dart';
@@ -1475,6 +1477,38 @@ void main() {
     state.placeCaret(0);
     await tester.pump();
     expect(told, 1, reason: 'another word: the spot changed, once');
+  });
+
+  testWidgets('a caret move builds only the lines it leaves and enters', (
+    tester,
+  ) async {
+    // The other half of the budget: every line on screen listens to the spot,
+    // and only those the caret changes are built for it.
+    final state = await pumpMode(
+      tester,
+      MarkdownSurfaceMode.live,
+      caret: null,
+      text: 'zero\none\ntwo\n\nlast\n',
+      lineNumbers: true,
+    );
+    state.placeCaret(0);
+    await tester.pump();
+    final built = <int>{};
+    addTearDown(() => debugOnRebuildDirtyWidget = null);
+    Future<Set<int>> movedTo(String text) async {
+      built.clear();
+      debugOnRebuildDirtyWidget = (element, _) {
+        if (element.widget is! CaretSpotBuilder) return;
+        built.add(element.findAncestorWidgetOfExactType<SourceLine>()!.index);
+      };
+      state.placeCaret(state.widget.buffer.text.indexOf(text));
+      await tester.pump();
+      debugOnRebuildDirtyWidget = null;
+      return {...built};
+    }
+
+    expect(await movedTo('two'), {0, 2});
+    expect(await movedTo('last'), {2, 4});
   });
 
   testWidgets('a long note is coloured once its reading lands', (tester) async {
