@@ -163,8 +163,21 @@ rewriting.
   the file to have them looked for again (a copy of the library made by an
   older version).
 
-The whole pass runs once each time a library opens, after the ready state
-and beside the stale-temp sweep.
+- **A note done is left alone.** Packing a note opens every object its log
+  names, and the collection opens them again: 226 notes took a phone 9 to 27 s
+  at every open, with nothing to do (2027-01-01). `.upkeep-done`
+  (`history_upkeep_done.dart`) keeps the size and time of each log a pass was
+  done with, and a log still the same is not opened: whatever changes a note's
+  versions writes its log. A note that failed, or whose newest version cannot
+  be read, is not recorded. With 226 notes of 20 versions on the desktop, a
+  pass with nothing to do goes from about 500 ms to 2. The file is a cache:
+  delete it to have every note gone through again.
+- **The collection is once a day** (`historyCollectEvery`). It has to read
+  every log and every object's header to know what nothing names, and an
+  object left a day longer only takes room.
+
+The pass runs each time a library opens, after the ready state and beside the
+stale-temp sweep.
 
 ## The history kept before
 

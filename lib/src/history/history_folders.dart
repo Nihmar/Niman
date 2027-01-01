@@ -20,3 +20,8 @@ const String historyGenerationFileName = '.generation';
 /// to move in (`history_legacy.dart`): delete it to have the upkeep look
 /// again.
 const String historyLegacyDoneFileName = '.legacy-done';
+
+/// The file in `.history/` that says which notes the upkeep has nothing left
+/// to do on (`history_upkeep_done.dart`): delete it to have every note gone
+/// through again.
+const String historyUpkeepDoneFileName = '.upkeep-done';
