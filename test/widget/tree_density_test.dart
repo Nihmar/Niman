@@ -70,13 +70,13 @@ void main() {
 
   testWidgets('a touch screen keeps the thumb-sized rows', (tester) async {
     await pumpTree(tester, VisualDensity.standard);
-    expect(rowOf(tester, 'nota.md').height, 40);
+    expect(rowOf(tester, 'nota.md').height, 48);
     expect(tester.getTopLeft(find.text('nota.md')).dx, 48 + 24);
     expect(tester.getTopLeft(find.text('Docs')).dx, 48 + 24);
     // The chevron keeps its thumb-sized target.
     expect(
       tester.getSize(find.widgetWithIcon(IconButton, Icons.chevron_right)),
-      const Size(48, 40),
+      const Size(48, 48),
     );
   });
 

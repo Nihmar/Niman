@@ -170,7 +170,7 @@ final class EmptyLibraryInvitation extends StatelessWidget {
         horizontal: 16,
         vertical: 10,
       ),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     );
     final label = Row(
       children: [

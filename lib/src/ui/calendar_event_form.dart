@@ -55,6 +55,7 @@ final class CalendarEventForm extends StatefulWidget {
     required this.onSave,
     this.draft,
     this.scope,
+    this.sheet = false,
     super.key,
   });
 
@@ -79,6 +80,10 @@ final class CalendarEventForm extends StatefulWidget {
   /// The occurrences an edit covers, or null for an event added or one that
   /// does not repeat.
   final CalendarOccurrenceScope? scope;
+
+  /// Whether the form is a phone's sheet, which is its surface; elsewhere it
+  /// is a card among the day's.
+  final bool sheet;
 
   @override
   State<CalendarEventForm> createState() => _CalendarEventFormState();
@@ -249,11 +254,22 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
     final scheme = theme.colorScheme;
     final draft = _draft();
     final suggestions = _suggestionsFor();
-    return Card.filled(
+    final save = FilledButton(
+      key: const Key('calendar-event-save'),
+      onPressed: draft == null ? null : _save,
+      child: Text(
+        widget.draft == null ? AppStrings.calendarAdd : AppStrings.todoSave,
+      ),
+    );
+    final sheet = widget.sheet;
+    return Material(
       key: const Key('calendar-event-form'),
-      margin: EdgeInsets.zero,
+      color: sheet ? Colors.transparent : scheme.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 10, 12, 6),
+        padding: sheet
+            ? const EdgeInsets.fromLTRB(4, 0, 4, 4)
+            : const EdgeInsets.fromLTRB(12, 10, 12, 6),
         child: Column(
           // Wrapped, not filled: on a phone the form rides in a bottom
           // sheet, whose loose height it would otherwise take in full and
@@ -263,13 +279,32 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
           children: [
             Row(
               children: [
-                Text(
-                  widget.draft == null
-                      ? AppStrings.calendarNewEvent
-                      : AppStrings.todoEditAction,
-                  style: theme.textTheme.titleSmall,
+                Expanded(
+                  child: Text(
+                    widget.draft == null
+                        ? AppStrings.calendarNewEvent
+                        : AppStrings.todoEditAction,
+                    style: sheet
+                        ? theme.textTheme.titleLarge
+                        : theme.textTheme.titleSmall,
+                  ),
                 ),
+                if (sheet) save,
               ],
+            ),
+            const SizedBox(height: 12),
+            // First, for it is the one thing an event cannot do without.
+            TextField(
+              key: const Key('calendar-event-text'),
+              controller: _text,
+              focusNode: _textFocus,
+              textInputAction: TextInputAction.done,
+              onChanged: (_) => setState(() {}),
+              onSubmitted: (_) => _save(),
+              decoration: InputDecoration(
+                border: const OutlineInputBorder(),
+                labelText: AppStrings.captureTitleField,
+              ),
             ),
             CalendarEventDay(
               day: _day,
@@ -288,38 +323,15 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
               onEnd: (end) => setState(() => _end = end),
             ),
             const SizedBox(height: 6),
-            TextField(
-              key: const Key('calendar-event-text'),
-              controller: _text,
-              focusNode: _textFocus,
-              textInputAction: TextInputAction.done,
-              onChanged: (_) => setState(() {}),
-              onSubmitted: (_) => _save(),
-              decoration: const InputDecoration(
-                isDense: true,
-                border: OutlineInputBorder(),
-                hintText: 'meeting with Luca',
-              ),
-            ),
-            if (suggestions.isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Wrap(
-                spacing: 6,
-                runSpacing: 4,
-                children: [
-                  for (final token in suggestions)
-                    ActionChip(
-                      key: Key('calendar-event-suggest-$token'),
-                      label: Text(token),
-                      onPressed: () => _insertToken(token),
-                    ),
-                ],
-              ),
-            ],
             Wrap(
               spacing: 6,
-              runSpacing: 4,
               children: [
+                for (final token in suggestions)
+                  ActionChip(
+                    key: Key('calendar-event-suggest-$token'),
+                    label: Text(token),
+                    onPressed: () => _insertToken(token),
+                  ),
                 ActionChip(
                   label: Text(AppStrings.todoAddProject),
                   onPressed: () => _insertToken('+'),
@@ -346,10 +358,16 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
             ),
             Row(
               children: [
+                Icon(
+                  Icons.alarm_outlined,
+                  size: 20,
+                  color: scheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 16),
                 Expanded(
                   child: Text(
                     AppStrings.calendarRemindMe,
-                    style: theme.textTheme.bodyMedium,
+                    style: theme.textTheme.labelLarge,
                   ),
                 ),
                 if (_remind && _fittingLead != null)
@@ -396,26 +414,19 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
                 body: calendarEventAsText(draft),
               ),
             ],
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                TextButton(
-                  key: const Key('calendar-event-cancel'),
-                  onPressed: widget.onCancel,
-                  child: Text(AppStrings.actionCancel),
-                ),
-                const SizedBox(width: 4),
-                FilledButton(
-                  key: const Key('calendar-event-save'),
-                  onPressed: draft == null ? null : _save,
-                  child: Text(
-                    widget.draft == null
-                        ? AppStrings.calendarAdd
-                        : AppStrings.todoSave,
+            if (!sheet)
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    key: const Key('calendar-event-cancel'),
+                    onPressed: widget.onCancel,
+                    child: Text(AppStrings.actionCancel),
                   ),
-                ),
-              ],
-            ),
+                  const SizedBox(width: 4),
+                  save,
+                ],
+              ),
           ],
         ),
       ),

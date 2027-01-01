@@ -156,11 +156,9 @@ final class _Item extends StatelessWidget {
         fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
       ),
     );
-    final pill = DecoratedBox(
-      decoration: ShapeDecoration(
-        color: selected ? scheme.secondaryContainer : Colors.transparent,
-        shape: const StadiumBorder(),
-      ),
+    final pill = _Pill(
+      selected: selected,
+      color: scheme.secondaryContainer,
       child: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: compact ? 12 : 20,
@@ -206,4 +204,41 @@ final class _Item extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The mark under the place the user is on: it widens from the icon's centre
+/// as the place is chosen, and goes the same way.
+final class _Pill extends StatelessWidget {
+  const new({required this.selected, required this.color, required this.child});
+
+  final bool selected;
+  final Color color;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(end: selected ? 1 : 0),
+    duration: MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : Durations.short4,
+    curve: Curves.easeOutCubic,
+    builder: (context, shown, child) => Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned.fill(
+          child: FractionallySizedBox(
+            widthFactor: shown,
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                color: color.withValues(alpha: color.a * shown),
+                shape: const StadiumBorder(),
+              ),
+            ),
+          ),
+        ),
+        child!,
+      ],
+    ),
+    child: child,
+  );
 }

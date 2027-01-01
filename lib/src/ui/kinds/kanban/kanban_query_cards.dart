@@ -69,7 +69,7 @@ final class _Ghost extends StatelessWidget {
     return Material(
       color: palette.card,
       elevation: 6,
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(12),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 260),
         child: Padding(

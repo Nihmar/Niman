@@ -55,7 +55,10 @@ final class ShelfView extends StatelessWidget {
     builder: (context, _) {
       final grid = place.grid;
       return Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+        // On a phone the title row is the page's app bar, edge to edge.
+        padding: isWideShell(context)
+            ? const EdgeInsets.fromLTRB(16, 12, 16, 0)
+            : EdgeInsets.zero,
         child: ShelfHeader(
           title: ShelfLabels.title(grid.filter),
           libraryName: place.libraryName,

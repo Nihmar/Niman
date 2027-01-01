@@ -240,7 +240,7 @@ final class _Cell extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return InkWell(
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(8),
       onTap: () => onPick(page),
       // The picture is built once; the outline follows the reading.
       child: ValueListenableBuilder(
@@ -254,7 +254,7 @@ final class _Cell extends StatelessWidget {
                 child: DecoratedBox(
                   position: DecorationPosition.foreground,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(8),
                     border: Border.all(
                       width: read ? 2 : 1,
                       color: read
@@ -263,7 +263,7 @@ final class _Cell extends StatelessWidget {
                     ),
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(8),
                     child: picture,
                   ),
                 ),

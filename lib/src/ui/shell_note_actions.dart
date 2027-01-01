@@ -239,6 +239,7 @@ final class ShellNoteActions {
     BuildContext button, {
     required bool phone,
   }) => NoteMenuButton(
+    sheet: phone,
     kindToggle: phone && !kind.showsDeck ? kind.toggle : null,
     typewriter: settings.editor.typewriter,
     textNote: !shown.isAttachment,

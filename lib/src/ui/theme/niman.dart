@@ -23,7 +23,11 @@ SyntaxColors nimanSyntax(Brightness brightness) =>
 // The three the logo is drawn with.
 const Color _anthracite = Color(0xFF23262B); // the ground of the mark
 const Color _cream = Color(0xFFF2EDE5); // the "N"
-const Color _blue = Color(0xFF587CD3); // the square
+
+// The logo's square is #587CD3, which reads on neither ground: night has it
+// lighter and day darker, so a word in the accent passes the contrast of body
+// text on both.
+const Color _blueOnAnthracite = Color(0xFF8FAAEE);
 
 // Night — the logo's own look. The grounds step down from the mark's
 // anthracite; the raised surfaces step up from it.
@@ -33,10 +37,10 @@ const PaletteTokens _dark = PaletteTokens(
   surface: Color(0xFF2C3037),
   surfaceHigh: Color(0xFF363B44),
   text: _cream,
-  muted: Color(0xFFA6A29A),
+  muted: Color(0xFFAAA69E),
   outline: Color(0xFF4A4F59),
-  accent: _blue,
-  onAccent: _cream,
+  accent: _blueOnAnthracite,
+  onAccent: Color(0xFF14213F),
   error: Color(0xFFE0687A),
 );
 
@@ -45,7 +49,7 @@ const SyntaxColors _darkSyntax = SyntaxColors(
   code: Color(0xFF7FD1C4),
   codeMuted: Color(0xFF6B7079),
   link: Color(0xFF7CA0E6),
-  wikilink: _blue,
+  wikilink: _blueOnAnthracite,
   image: Color(0xFFD8A56B),
   task: Color(0xFF8FBF7F),
   quote: Color(0xFF9A968E),
@@ -68,8 +72,7 @@ const SyntaxColors _darkSyntax = SyntaxColors(
 );
 
 // Day — the same three colors turned over: the cream is the ground and
-// the anthracite the ink. The blue is nudged darker so accent-colored
-// text stays readable on the light ground.
+// the anthracite the ink.
 const Color _blueOnCream = Color(0xFF4762BE);
 
 const PaletteTokens _light = PaletteTokens(
@@ -78,7 +81,7 @@ const PaletteTokens _light = PaletteTokens(
   surface: Color(0xFFEBE5DB),
   surfaceHigh: Color(0xFFDCD5C8),
   text: _anthracite,
-  muted: Color(0xFF6E7178),
+  muted: Color(0xFF56595F),
   outline: Color(0xFFC4BDAF),
   accent: _blueOnCream,
   onAccent: _cream,
@@ -98,12 +101,12 @@ const SyntaxColors _lightSyntax = SyntaxColors(
   tag: Color(0xFF217F94),
   template: Color(0xFF5E7F2A),
   todoPriority: Color(0xFFB26A25),
-  todoDate: Color(0xFF6E7178),
+  todoDate: Color(0xFF56595F),
   todoProject: Color(0xFF8A44B0),
   todoContext: Color(0xFF3E63C7),
   todoKeyValue: Color(0xFF2E8C86),
   todoDone: Color(0xFF9B968C),
-  calendarDate: Color(0xFF6E7178),
+  calendarDate: Color(0xFF56595F),
   calendarHead: Color(0xFF9B968C),
   calendarGoal: Color(0xFF5E7F2A),
   calendarTime: Color(0xFFB26A25),

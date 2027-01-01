@@ -18,7 +18,7 @@ final class PaletteSurface extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       color: scheme.surfaceContainer,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: scheme.outlineVariant),
       ),
       child: child,

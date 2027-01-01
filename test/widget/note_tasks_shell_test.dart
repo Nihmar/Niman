@@ -205,7 +205,7 @@ void main() {
       await openMenu(tester);
       await tester.tap(find.byKey(const Key('note-menu-newTask')));
       await settle(tester);
-      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.byType(BottomSheet), findsOneWidget);
       expect(dialogText(tester), ' [[alpha]]');
     });
 
@@ -264,7 +264,7 @@ void main() {
       expect(find.textContaining('New task for this note'), findsOneWidget);
       await tester.tap(find.byKey(const Key('palette-item-0')));
       await settle(tester);
-      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(find.byType(BottomSheet), findsOneWidget);
       expect(dialogText(tester), ' [[alpha]]');
     });
 

@@ -217,7 +217,7 @@ Future<DateTime?> showCalendarPopover(
         child: Material(
           key: const Key('calendar-popover'),
           elevation: 8,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           clipBehavior: Clip.antiAlias,
           child: SizedBox(
             width: 320,

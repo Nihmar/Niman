@@ -239,7 +239,7 @@ class _AudioComposerState extends State<AudioComposer> {
       padding: const EdgeInsets.only(left: 4, right: 12),
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainer,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(28),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,

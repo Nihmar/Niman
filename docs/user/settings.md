@@ -59,8 +59,7 @@ window. A switch flips in place, from a tap anywhere on its row; anything with
 more than two choices shows its current value at the end of the name's line,
 or under the text where both do not fit, and opens the choices: a drop-down
 under the value on a desktop, a dialog on a phone (#712). A size or a width is
-a slider: in the row itself on a desktop, the value at its end and kept when
-you let go; in a dialog on a phone.
+a slider in the row itself, the value at its end and kept when you let go.
 A row that cannot be used at the moment stays in its place, greyed, and says
 why where its description was: *Turn on “Readable line length” first*.
 
@@ -537,13 +536,13 @@ installer cannot be opened, the message offers the release page instead. A
 downloaded APK is cleared at the next launch.
 
 `Check for updates` runs the same check on demand, and only checks: it
-says whether a newer release is out, and when one is, the **Download** row
-under it turns on. Nothing is fetched until you press it. It works even
+says in the card at the top of the section whether a newer release is out,
+and when one is, the card's **Download** turns on. Nothing is fetched until you press it. It works even
 with automatic updates off, and an update the automatic check already
 found is ready to download when you open the page.
 
-While an update downloads, the banner (and the **Download** row) show how
-far it got; **Cancel** there stops it and leaves nothing behind, and a
+While an update downloads, the banner and the card show how
+far it got, with a bar; **Cancel** there stops it and leaves nothing behind, and a
 second Download is not started over one already running. **Later** puts the
 banner away for this run.
 

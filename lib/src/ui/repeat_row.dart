@@ -10,6 +10,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/recurrence/recurrence_rule.dart';
 import 'package:niman/src/ui/action_sheet.dart';
+import 'package:niman/src/ui/form_value_row.dart';
 import 'package:niman/src/ui/recurrence_words.dart';
 import 'package:niman/src/ui/repeat_sheet.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -93,7 +94,6 @@ final class RepeatRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final current = rule;
     final bad = unreadable;
-    final scheme = Theme.of(context).colorScheme;
     final label = current != null
         ? sentenceCase(
             recurrenceWords(current.description, fromDue: countsFrom),
@@ -101,33 +101,23 @@ final class RepeatRow extends StatelessWidget {
         : bad != null
         ? 'rec:$bad'
         : AppStrings.todoRepeatNever;
-    return Row(
-      children: [
-        const Icon(Icons.repeat, size: 20),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Builder(
-            builder: (context) => TextButton(
-              key: Key('$keyPrefix-dialog-repeat'),
-              onPressed: enabled ? () => _open(context) : null,
-              style: TextButton.styleFrom(
-                alignment: Alignment.centerLeft,
-                foregroundColor: current == null && bad != null
-                    ? scheme.error
-                    : null,
+    return Builder(
+      builder: (context) => FormValueRow(
+        icon: Icons.repeat,
+        label: AppStrings.todoRepeat,
+        value: label,
+        buttonKey: Key('$keyPrefix-dialog-repeat'),
+        error: current == null && bad != null,
+        onPressed: enabled ? () => _open(context) : null,
+        trailing: current == null && bad == null
+            ? null
+            : IconButton(
+                key: Key('$keyPrefix-dialog-repeat-clear'),
+                tooltip: AppStrings.todoRepeatNever,
+                icon: const Icon(Icons.clear),
+                onPressed: enabled ? () => onChanged(null) : null,
               ),
-              child: Text(label),
-            ),
-          ),
-        ),
-        if (current != null || bad != null)
-          IconButton(
-            key: Key('$keyPrefix-dialog-repeat-clear'),
-            tooltip: AppStrings.todoRepeatNever,
-            icon: const Icon(Icons.clear),
-            onPressed: enabled ? () => onChanged(null) : null,
-          ),
-      ],
+      ),
     );
   }
 

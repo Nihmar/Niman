@@ -280,7 +280,7 @@ final class _TreeDragFeedback extends StatelessWidget {
     final many = paths.length > 1;
     return Material(
       elevation: 4,
-      borderRadius: BorderRadius.circular(6),
+      borderRadius: BorderRadius.circular(8),
       color: theme.colorScheme.surfaceContainerHigh,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10),

@@ -139,7 +139,8 @@ void main() {
     // task does not take the day it came from off screen.
     expect(find.byType(JournalBrowser), findsOne);
     expect(find.byKey(const Key('todo-dialog-field')), findsOne);
-    await tester.tap(find.text(AppStrings.todoCancel));
+    // A phone's sheet has no Cancel: Back closes it.
+    await tester.binding.handlePopRoute();
     await settle(tester);
     expect(find.byType(JournalBrowser), findsOne);
     await controller.close();

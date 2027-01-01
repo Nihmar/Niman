@@ -559,7 +559,7 @@ final class ShortcutKeys extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(5),
+        borderRadius: BorderRadius.circular(4),
         border: Border.all(color: theme.colorScheme.outlineVariant),
       ),
       child: Text(

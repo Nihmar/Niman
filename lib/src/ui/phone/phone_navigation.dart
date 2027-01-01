@@ -8,6 +8,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/ui/phone/phone_plan.dart';
@@ -58,6 +59,7 @@ final class PhoneNavigation {
 
   NavigationLayout? _layout;
   Features? _features;
+  AppLanguage? _language;
   PhonePlan? _plan;
   late ShellTab _last;
   bool _restoring = false;
@@ -72,11 +74,17 @@ final class PhoneNavigation {
     final layout = nav.layout ?? const NavigationLayout();
     final features = this.features();
     final cached = _plan;
-    if (cached != null && layout == _layout && features == _features) {
+    // The destinations carry their names, in the language they were made in.
+    final language = AppLanguages.resolved;
+    if (cached != null &&
+        layout == _layout &&
+        features == _features &&
+        language == _language) {
       return cached;
     }
     _layout = layout;
     _features = features;
+    _language = language;
     return _plan = phonePlan(layout, features: features);
   }
 

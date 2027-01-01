@@ -4,7 +4,6 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
-import 'package:niman/src/ui/search_memory.dart';
 import 'package:niman/src/ui/search_phone/search_phone_chip.dart';
 import 'package:niman/src/ui/search_phone/search_phone_chips.dart';
 import 'package:niman/src/ui/search_phone/search_phone_commands.dart';
@@ -34,9 +33,6 @@ final class SearchPhoneBody extends StatefulWidget {
     required this.query,
     required this.filtersOn,
     required this.onAddFilter,
-    required this.memory,
-    required this.canReplace,
-    required this.onReplace,
     required this.notesCount,
     required this.replacing,
     required this.notes,
@@ -60,16 +56,6 @@ final class SearchPhoneBody extends StatefulWidget {
 
   /// Adds the text of a filter to the query.
   final ValueChanged<String> onAddFilter;
-
-  /// The saved searches, which the app bar's bookmark keeps.
-  final SearchMemory memory;
-
-  /// Whether there is something to replace, and what Replace does: the app
-  /// bar's button.
-  final bool canReplace;
-
-  /// Starts a replace across the matching notes.
-  final VoidCallback onReplace;
 
   /// The notes' count, as it is written, or null.
   final String? notesCount;
@@ -103,12 +89,6 @@ final class _SearchPhoneBodyState extends State<SearchPhoneBody> {
   void initState() {
     super.initState();
     _tasks = _tasksOf(widget.taskEvents);
-    widget.host.toolbar.attach(
-      query: widget.query,
-      memory: widget.memory,
-      replace: widget.onReplace,
-    );
-    widget.host.toolbar.canReplace = widget.canReplace;
   }
 
   SearchPhoneTasks? _tasksOf(TaskEvents? events) =>
@@ -128,7 +108,6 @@ final class _SearchPhoneBodyState extends State<SearchPhoneBody> {
   @override
   void didUpdateWidget(covariant SearchPhoneBody oldWidget) {
     super.didUpdateWidget(oldWidget);
-    widget.host.toolbar.canReplace = widget.canReplace;
     if (widget.taskEvents != oldWidget.taskEvents) {
       _tasks?.dispose();
       _tasks = _tasksOf(widget.taskEvents);
@@ -137,7 +116,6 @@ final class _SearchPhoneBodyState extends State<SearchPhoneBody> {
 
   @override
   void dispose() {
-    widget.host.toolbar.detach();
     _shown?.removeListener(_toggled);
     _tasks?.dispose();
     super.dispose();

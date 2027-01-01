@@ -90,6 +90,40 @@ void main() {
     expect(syntax.calendarGoal, isNot(syntax.calendarHead));
   });
 
+  testWidgets('goals that start on the same day are all drawn', (tester) async {
+    // The year and its first day both start on the 1st of January.
+    final day = DateTime(today.year);
+    final at = calendarSnapshotOf(
+      CalendarFileContent(
+        lines: [
+          CalendarRawLine('${day.year}  The year of the move', '\n'),
+          CalendarRawLine('${day.year}-01  Rest', '\n'),
+        ],
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: JournalBrowser(
+            today: day,
+            entryDays: () async => [day],
+            readEntry: (day) async => '',
+            onOpenDay: (day, {confirmed = false}) {},
+            eventsOn: at.eventsFor,
+            goalsOn: (day) => [
+              for (final entry in at.goalsFor(day)) entry.line,
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('The year of the move'), findsOne);
+    expect(find.text('Rest'), findsOne);
+  });
+
   testWidgets("the day's events come above Due, the goals over them", (
     tester,
   ) async {

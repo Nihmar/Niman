@@ -100,7 +100,7 @@ final class _KanbanAddFieldState extends State<KanbanAddField> {
         color: palette.muted.withValues(alpha: 0.6),
         child: InkWell(
           key: const Key('kanban-add'),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           onTap: _openField,
           child: SizedBox(
             height: 40,
@@ -138,7 +138,7 @@ final class _KanbanAddFieldState extends State<KanbanAddField> {
           filled: true,
           fillColor: palette.card,
           hintText: widget.hint,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
+          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
         ),
         // Not onSubmitted: completing the field keeps its focus, which a
         // submit would drop.

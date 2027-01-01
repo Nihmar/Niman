@@ -148,7 +148,7 @@ void main() {
 
     // The dentist, with its reminder, under Events.
     await tapEvent(tester, 'dentist');
-    expect(find.byKey(const Key('journal-event-sheet-grab')), findsOne);
+    expect(find.byType(BottomSheet), findsOne);
     expect(find.textContaining('12 October'), findsWidgets);
     expect(find.text('Reminder at 15:15'), findsOne);
 
@@ -231,7 +231,7 @@ void main() {
     await tapEvent(tester, 'dentist');
 
     expect(opened, hasLength(1));
-    expect(find.byKey(const Key('journal-event-sheet-grab')), findsNothing);
+    expect(find.byType(BottomSheet), findsNothing);
   });
 
   testWidgets('a phone keeps the buttons in the day card, and a sheet opens', (

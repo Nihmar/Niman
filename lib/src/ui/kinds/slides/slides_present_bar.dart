@@ -50,7 +50,7 @@ final class SlidesPresentBar extends StatelessWidget {
       key: const Key('slides-present-bar'),
       color: scheme.surfaceContainerHigh.withValues(alpha: 0.9),
       elevation: 6,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(999),
       child: Padding(
         padding: const EdgeInsets.all(4),
         child: Row(

@@ -1,6 +1,6 @@
 /// The shared download-and-apply flow (issue #81: auto-update).
 ///
-/// Used by the update banner and the settings "Download" row: downloads the
+/// Used by the update banner and the card in Settings: downloads the
 /// asset with its progress on show, hands it to the platform, and reports
 /// the outcome in a snackbar. One download at a time, whichever of the two
 /// started it: both read [updateDownload] (#900).
@@ -18,7 +18,7 @@ import 'package:niman/src/update/update_service.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// The download running now, if any (#900): how far it got, and the way to
-/// stop it. The banner and the Settings row both show it.
+/// stop it. The banner and the card in Settings both show it.
 final class UpdateDownload extends ChangeNotifier {
   /// Whether a download is running.
   bool get running => _running;

@@ -163,7 +163,8 @@ void main() {
     await tester.tap(key('new-task-action'));
     await settle(tester);
     expect(key('todo-dialog-field'), findsOneWidget);
-    await tester.tap(find.text(AppStrings.todoCancel));
+    // A phone's sheet has no Cancel: Back closes it.
+    await tester.binding.handlePopRoute();
     await settle(tester);
 
     await openSheet(tester);

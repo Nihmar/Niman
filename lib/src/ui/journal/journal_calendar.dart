@@ -37,14 +37,12 @@ final class JournalMonthButtons extends StatelessWidget {
         IconButton(
           key: const Key('journal-month-previous'),
           tooltip: words.previousMonthTooltip,
-          visualDensity: VisualDensity.compact,
           icon: const Icon(Icons.chevron_left),
           onPressed: () => onMonth(DateTime(month.year, month.month - 1)),
         ),
         IconButton(
           key: const Key('journal-month-next'),
           tooltip: words.nextMonthTooltip,
-          visualDensity: VisualDensity.compact,
           icon: const Icon(Icons.chevron_right),
           onPressed: () => onMonth(DateTime(month.year, month.month + 1)),
         ),

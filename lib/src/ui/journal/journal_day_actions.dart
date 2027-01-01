@@ -77,6 +77,7 @@ final class JournalDayActions {
           ),
           child: SingleChildScrollView(
             child: JournalEventEditor(
+              sheet: true,
               day: day,
               editing: editing,
               scope: scope,

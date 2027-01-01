@@ -93,18 +93,28 @@ void main() {
     await tester.longPress(noteRow('Note.md'));
     await settle(tester);
 
-    // What the note is, then what the file is, then what to make beside
-    // it — "here" on a note only ever meant "in the folder it happens to
-    // be in" — and the destructive one alone at the bottom.
+    // What the menu is opened for most in one row at its head, then what the
+    // note is, what the file is and what to make beside it — "here" on a
+    // note only ever meant "in the folder it happens to be in" — and the
+    // destructive one alone at the bottom.
+    for (final key in ['menu-select', 'menu-pin', 'menu-move']) {
+      expect(top(tester, key), top(tester, 'menu-rename'), reason: key);
+    }
+    expect(
+      top(tester, 'menu-rename'),
+      lessThan(top(tester, 'menu-quick-note')),
+    );
     expect(
       top(tester, 'menu-quick-note'),
-      lessThan(top(tester, 'menu-rename')),
+      lessThan(top(tester, 'menu-new-note')),
     );
-    expect(top(tester, 'menu-rename'), lessThan(top(tester, 'menu-new-note')));
-    expect(top(tester, 'menu-new-note'), lessThan(top(tester, 'menu-delete')));
+    // Delete does not wait for a scroll: it stands under the rows.
+    expect(
+      tester.getRect(find.byKey(const Key('menu-delete'))).bottom,
+      lessThanOrEqualTo(tester.getRect(find.byType(BottomSheet)).bottom),
+    );
     // Duplicate is a note's, beside the other file actions (#1100).
     expect(top(tester, 'menu-move'), lessThan(top(tester, 'menu-duplicate')));
-    expect(top(tester, 'menu-duplicate'), lessThan(top(tester, 'menu-delete')));
 
     // And it says which folder it means.
     expect(find.text('New note in the same folder'), findsOneWidget);
@@ -180,8 +190,11 @@ void main() {
 
     // Here "here" means inside this folder, which is most of why the
     // menu is opened at all.
-    expect(top(tester, 'menu-new-note'), lessThan(top(tester, 'menu-rename')));
-    expect(top(tester, 'menu-rename'), lessThan(top(tester, 'menu-delete')));
+    expect(top(tester, 'menu-new-note'), top(tester, 'menu-rename'));
+    expect(
+      top(tester, 'menu-new-folder'),
+      lessThan(top(tester, 'menu-search-folder')),
+    );
     // Here "here" is the folder itself, and says so.
     expect(find.text('New note here'), findsOneWidget);
     // The kinds whose folder is the choice, made inside it (#997).
@@ -297,7 +310,7 @@ void main() {
     expect(tile.iconColor, scheme.error);
     // And nothing else is.
     final rename = tester.widget<ListTile>(
-      find.byKey(const Key('menu-rename')),
+      find.byKey(const Key('menu-quick-note')),
     );
     expect(rename.textColor, isNull);
   });

@@ -141,7 +141,7 @@ final class _FloatingWindowState extends State<FloatingWindow> {
           },
           child: Material(
             elevation: 8,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
             clipBehavior: Clip.antiAlias,
             color: theme.colorScheme.surface,
             child: Column(

@@ -98,10 +98,10 @@ class _AudioTextBubbleState extends State<AudioTextBubble> {
       colorScheme.surface,
     );
     const radius = BorderRadius.only(
-      topLeft: Radius.circular(18),
-      topRight: Radius.circular(18),
-      bottomLeft: Radius.circular(18),
-      bottomRight: Radius.circular(6),
+      topLeft: Radius.circular(16),
+      topRight: Radius.circular(16),
+      bottomLeft: Radius.circular(16),
+      bottomRight: Radius.circular(8),
     );
     return LayoutBuilder(
       builder: (context, constraints) {

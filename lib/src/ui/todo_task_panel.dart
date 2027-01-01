@@ -12,6 +12,7 @@ import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/todo/todo_controller.dart';
 import 'package:niman/src/todo/todo_filter.dart';
 import 'package:niman/src/todo/todo_store.dart';
+import 'package:niman/src/ui/todo_delete.dart';
 import 'package:niman/src/ui/todo_edit_dialog.dart';
 import 'package:niman/src/ui/todo_link_host.dart';
 
@@ -62,7 +63,7 @@ final class TodoTaskPanel extends StatelessWidget {
     return TodoTaskEditor(
       // A task tapped after this one starts over, with its own text.
       key: ValueKey(('todo-panel', done, entry.lineIndex, entry.task.raw)),
-      panel: true,
+      shape: TodoEditorShape.panel,
       initial: entry.task,
       text: '',
       due: null,
@@ -76,7 +77,12 @@ final class TodoTaskPanel extends StatelessWidget {
         if (now == null) return;
         _log.debug('todo panel delete: line ${now.lineIndex} (done $done)');
         unawaited(
-          done ? controller.deleteDone(now) : controller.deleteTodo(now),
+          deleteTodoTask(
+            ScaffoldMessenger.of(context),
+            controller,
+            now,
+            done: done,
+          ),
         );
       },
       health: reminders?.health.value ?? ReminderHealth.ok,

@@ -28,6 +28,7 @@ Future<void> showNewEventSheet(
       ),
       child: SingleChildScrollView(
         child: JournalEventEditor(
+          sheet: true,
           day: on,
           knownTokens: journal.knownTokens(),
           calendarFile: journal.calendarFile(),

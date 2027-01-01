@@ -38,13 +38,13 @@ final class PaletteRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6),
       child: Material(
         color: selected ? railTint(theme.colorScheme) : Colors.transparent,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(8),
         // Not the ink's own hover, nor `onEnter`: both also tell of a row that
         // scrolled under the pointer, which took the selection from the arrows.
         child: MouseRegion(
           onHover: (_) => onHover(),
           child: InkWell(
-            borderRadius: BorderRadius.circular(6),
+            borderRadius: BorderRadius.circular(8),
             // The field keeps the keyboard: a row that took the focus left
             // the arrows and Alt+P doing nothing until Tab put it back.
             canRequestFocus: false,

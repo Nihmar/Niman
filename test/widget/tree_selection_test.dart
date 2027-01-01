@@ -120,9 +120,9 @@ void main() {
       await openShell(tester, _phone);
       await tester.longPress(noteRow('alpha.md'));
       await settle(tester);
-      final select = tester.getTopLeft(key('menu-select')).dy;
-      expect(select, lessThan(tester.getTopLeft(key('menu-rename')).dy));
-      expect(select, lessThan(tester.getTopLeft(key('menu-new-note')).dy));
+      final select = tester.getTopLeft(key('menu-select'));
+      expect(select.dx, lessThan(tester.getTopLeft(key('menu-rename')).dx));
+      expect(select.dy, lessThan(tester.getTopLeft(key('menu-new-note')).dy));
 
       await tester.tap(key('menu-select'));
       await settle(tester);

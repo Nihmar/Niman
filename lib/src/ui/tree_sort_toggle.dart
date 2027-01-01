@@ -61,7 +61,7 @@ final class TreeSortToggle extends StatelessWidget {
       icon: AnimatedRotation(
         turns: sort.descending ? 0.5 : 0,
         duration: const Duration(milliseconds: 180),
-        child: const Icon(Icons.unfold_more),
+        child: const Icon(Icons.sort),
       ),
       onSelected: (choice) {
         if (choice is TreeSort) {

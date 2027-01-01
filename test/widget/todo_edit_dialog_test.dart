@@ -92,15 +92,27 @@ void main() {
     expect(result(), '2026-09-07 first second');
   });
 
-  testWidgets('a wide window gives the dialog more width', (tester) async {
+  testWidgets('a dialog in a wide window, a sheet on a phone', (tester) async {
     await open(tester, width: 1200);
-    final wide = tester.getSize(find.byType(AlertDialog)).width;
+    expect(
+      tester.getSize(find.byType(AlertDialog)).width,
+      greaterThanOrEqualTo(500),
+    );
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
-    await open(tester);
-    final narrow = tester.getSize(find.byType(AlertDialog)).width;
-    expect(wide, greaterThan(narrow + 100));
-    expect(narrow, lessThanOrEqualTo(400));
+
+    final result = await open(tester);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(BottomSheet), findsOneWidget);
+    // Save is over the fields, where a keyboard does not reach it.
+    expect(
+      tester.getRect(find.byKey(const Key('todo-dialog-save'))).bottom,
+      lessThan(tester.getRect(field).top),
+    );
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(result(), isNull, reason: 'Back is the Cancel');
   });
 
   group('dates in place (#268)', () {

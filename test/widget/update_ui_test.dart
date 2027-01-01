@@ -6,7 +6,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/settings_keys.dart';
-import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/settings_updates.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/update_actions.dart';
@@ -25,10 +24,10 @@ final UpdateAvailable _update = UpdateAvailable(
   ),
 );
 
-Finder _downloadRow() => find.byKey(const Key('settings-update-download'));
+Finder _download() => find.byKey(const Key('settings-update-download'));
 
 bool _enabled(WidgetTester tester) =>
-    tester.widget<SettingsActionRow>(_downloadRow()).disabledNote == null;
+    tester.widget<FilledButton>(_download()).onPressed != null;
 
 void main() {
   testWidgets('the banner clears the status bar', (tester) async {
@@ -79,10 +78,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(_downloadRow(), findsOne, reason: 'there before any check');
+    expect(_download(), findsOne, reason: 'there before any check');
     expect(_enabled(tester), isFalse, reason: 'nothing found yet');
     expect(find.text(AppStrings.updateNoneFound), findsOne);
-    await tester.tap(_downloadRow());
+    await tester.tap(_download());
     await tester.pumpAndSettle();
     expect(downloads, 0, reason: 'off, it fetches nothing');
 
@@ -92,7 +91,7 @@ void main() {
     expect(find.text(AppStrings.updateAvailableMessage('9.9.9')), findsOne);
     expect(_enabled(tester), isTrue);
 
-    await tester.tap(_downloadRow());
+    await tester.tap(_download());
     await tester.pumpAndSettle();
     expect(downloads, 1);
   });
@@ -137,6 +136,40 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.updateAvailableMessage('9.9.9')), findsOne);
     expect(_enabled(tester), isTrue);
+  });
+
+  testWidgets('a download in Settings shows its bar and its Cancel, and '
+      'moves neither button', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: SettingsUpdatesSection(
+              controller: FakeLibrarySession()..pendingUpdate = _update,
+              checkUpdate: () async => null,
+              downloadUpdate: (_, _) async => false,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final place = tester.getRect(_download());
+    final bar = find.byKey(const Key('update-card-progress'));
+    expect(bar, findsNothing);
+
+    expect(updateDownload.start(), isTrue);
+    addTearDown(updateDownload.finish);
+    updateDownload.report(42, 100);
+    await tester.pump();
+    expect(tester.widget<LinearProgressIndicator>(bar).value, 0.42);
+    expect(find.text(AppStrings.updateDownloading(42)), findsOne);
+    expect(tester.getRect(_download()), place);
+    expect(_enabled(tester), isFalse, reason: 'one at a time');
+
+    await tester.tap(find.byKey(const Key('settings-update-cancel')));
+    await tester.pump();
+    expect(updateDownload.cancelled, isTrue);
   });
 
   testWidgets('a download in the banner shows how far it got, and its '
@@ -186,7 +219,7 @@ void main() {
       expect(find.text(AppStrings.updateFromReleasePage), findsOne);
       expect(find.byKey(SettingsKeys.autoUpdate), findsNothing);
       expect(find.byKey(SettingsKeys.checkUpdates), findsNothing);
-      expect(_downloadRow(), findsNothing);
+      expect(_download(), findsNothing);
       expect(checks, 0);
     },
     variant: TargetPlatformVariant.desktop(),

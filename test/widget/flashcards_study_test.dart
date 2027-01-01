@@ -228,6 +228,8 @@ void main() {
     expect(find.byKey(const Key('tab-study')), findsNothing);
     await openPlace(tester, 'search');
     await settle(tester);
+    await tester.tap(find.byKey(const Key('search-options')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('search-open-palette')));
     await settle(tester);
     await tester.enterText(find.byKey(const Key('palette-field')), 'Study');

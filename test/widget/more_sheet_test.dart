@@ -226,9 +226,9 @@ void main() {
     await tester.tap(key('more-place-search'));
     await settle(tester);
     expect(key('more-sheet'), findsNothing);
-    expect(key('hidden-tab-back'), findsOneWidget);
+    expect(key('search-back'), findsOneWidget);
     expect(bar(tester).moreSelected, isTrue);
-    await tester.tap(key('hidden-tab-back'));
+    await tester.tap(key('search-back'));
     await settle(tester);
     expect(key('more-sheet'), findsOneWidget);
     expect(bar(tester).moreSelected, isTrue);

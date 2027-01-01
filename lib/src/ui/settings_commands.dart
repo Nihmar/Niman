@@ -196,7 +196,7 @@ final class _CommandRow extends StatelessWidget {
                         message: AppStrings.commandsChangeKeyTooltip,
                         child: InkWell(
                           key: Key('command-keys-${command.name}'),
-                          borderRadius: BorderRadius.circular(5),
+                          borderRadius: BorderRadius.circular(4),
                           onTap: onKeys,
                           child: ShortcutKeys(describeActivator(keys)),
                         ),

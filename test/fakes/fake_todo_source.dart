@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/recurring_line.dart';
 import 'package:niman/src/todo/task_line_edit.dart';
@@ -108,6 +110,18 @@ final class FakeTodoSource implements TodoSource {
     _version++;
     final raw = _done.removeAt(lineIndex);
     _todo.add(uncompleteTodoLine(raw));
+    return _snapshot();
+  }
+
+  @override
+  Future<TodoSnapshot> insertAt(
+    int lineIndex,
+    String line, {
+    required bool done,
+  }) async {
+    _version++;
+    final lines = done ? _done : _todo;
+    lines.insert(min(lineIndex, lines.length), line);
     return _snapshot();
   }
 

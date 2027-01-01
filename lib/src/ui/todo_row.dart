@@ -100,6 +100,7 @@ final class TodoRow extends StatelessWidget {
     return ListTile(
       leading: Checkbox(
         value: task.completed,
+        semanticLabel: linked.text,
         onChanged: (value) {
           _log.debug(
             'todo row toggle: line ${entry.lineIndex} -> ${value == true}',
@@ -114,13 +115,18 @@ final class TodoRow extends StatelessWidget {
             ? const TextStyle(decoration: TextDecoration.lineThrough)
             : null,
       ),
-      subtitle: TodoRowSubtitle(
-        task: task,
-        today: now,
-        done: done,
-        links: linked.chips,
-        host: links,
-      ),
+      // Nothing to say under the text, and no line kept for it: the box
+      // and the text stand on one line.
+      subtitle:
+          TodoRowSubtitle.isEmpty(task, now, done: done, links: linked.chips)
+          ? null
+          : TodoRowSubtitle(
+              task: task,
+              today: now,
+              done: done,
+              links: linked.chips,
+              host: links,
+            ),
       trailing: showPriority && task.priority != null
           ? TodoPriorityBadge(priority: task.priority!)
           : null,
@@ -151,6 +157,17 @@ final class TodoRowSubtitle extends StatelessWidget {
     this.host,
     super.key,
   });
+
+  /// Whether the subtitle of [task] would show nothing.
+  static bool isEmpty(
+    TodoTask task,
+    DateTime today, {
+    required bool done,
+    required List<TaskRowLink> links,
+  }) =>
+      links.isEmpty &&
+      todoRowTiming(task, today, done: done).isEmpty &&
+      todoRowTokenChips(task).isEmpty;
 
   /// The task the row shows.
   final TodoTask task;

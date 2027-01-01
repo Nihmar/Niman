@@ -152,7 +152,7 @@ final class _TodoBlockViewState extends State<TodoBlockView> {
         color: scheme.surfaceContainerLow,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           side: BorderSide(
             color: failed
                 ? scheme.error.withValues(alpha: 0.55)

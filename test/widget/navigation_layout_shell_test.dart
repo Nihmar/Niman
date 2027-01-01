@@ -55,6 +55,8 @@ void main() {
 
   // The phone's way to a hidden tab: the palette's Go to.
   Future<void> goToTodo(WidgetTester tester) async {
+    await tester.tap(find.byKey(const Key('search-options')));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('search-open-palette')));
     await settle(tester);
     expect(find.byKey(const Key('command-palette')), findsOne);

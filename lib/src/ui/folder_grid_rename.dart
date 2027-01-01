@@ -54,7 +54,7 @@ final class FolderGridRename extends StatelessWidget {
       },
       child: Material(
         elevation: 6,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(8),
         color: Theme.of(context).colorScheme.surfaceContainerHigh,
         child: Padding(
           padding: const EdgeInsets.all(4),

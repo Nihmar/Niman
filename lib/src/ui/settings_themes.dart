@@ -115,23 +115,6 @@ final class _SettingsThemesScreenState extends State<SettingsThemesScreen> {
     }
   }
 
-  /// Asks how bright the app should be.
-  Future<void> _chooseBrightness() async {
-    final brightness = await showSettingsChoice<AppBrightness>(
-      context,
-      dialogKey: const Key('theme-brightness-dialog'),
-      title: AppStrings.themeBrightnessTitle,
-      subtitle: AppStrings.themeBrightnessSubtitle,
-      current: _brightness,
-      options: [
-        SettingsOption(AppBrightness.system, AppStrings.themeBrightnessSystem),
-        SettingsOption(AppBrightness.day, AppStrings.themeBrightnessDay),
-        SettingsOption(AppBrightness.night, AppStrings.themeBrightnessNight),
-      ],
-    );
-    if (brightness != null) await _setBrightness(brightness);
-  }
-
   /// The names the list already answers to, lowercased: the user's own,
   /// and the shipped ones, which read just as much like a theme's name.
   Set<String> get _takenNames => {
@@ -168,15 +151,39 @@ final class _SettingsThemesScreenState extends State<SettingsThemesScreen> {
         children: [
           HighlightRow(
             key: SettingsKeys.brightness,
-            child: SettingsValueRow(
-              title: AppStrings.themeBrightnessTitle,
-              subtitle: AppStrings.themeBrightnessSubtitle,
-              value: switch (_brightness) {
-                AppBrightness.system => AppStrings.themeBrightnessSystem,
-                AppBrightness.day => AppStrings.themeBrightnessDay,
-                AppBrightness.night => AppStrings.themeBrightnessNight,
-              },
-              onTap: () => unawaited(_chooseBrightness()),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SettingsRowFrame(
+                  title: AppStrings.themeBrightnessTitle,
+                  description: AppStrings.themeBrightnessSubtitle,
+                ),
+                // Out of the row, which a screen reader hears as one thing.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: SegmentedButton<AppBrightness>(
+                    key: const Key('theme-brightness'),
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                        value: AppBrightness.system,
+                        label: Text(AppStrings.themeBrightnessSystem),
+                      ),
+                      ButtonSegment(
+                        value: AppBrightness.day,
+                        label: Text(AppStrings.themeBrightnessDay),
+                      ),
+                      ButtonSegment(
+                        value: AppBrightness.night,
+                        label: Text(AppStrings.themeBrightnessNight),
+                      ),
+                    ],
+                    selected: {_brightness},
+                    onSelectionChanged: (picked) =>
+                        unawaited(_setBrightness(picked.single)),
+                  ),
+                ),
+              ],
             ),
           ),
           // The whole list is one searchable setting ("Theme"), so the
@@ -195,14 +202,16 @@ final class _SettingsThemesScreenState extends State<SettingsThemesScreen> {
                     onAction: (action) =>
                         unawaited(actions.act(context, action, theme)),
                   ),
-                SettingsActionRow(
+                ListTile(
                   key: SettingsThemesScreen.newTheme,
-                  title: AppStrings.themeNewTitle,
+                  leading: const Icon(Icons.add),
+                  title: Text(AppStrings.themeNewTitle),
                   onTap: () => unawaited(actions.newTheme(context)),
                 ),
-                SettingsActionRow(
+                ListTile(
                   key: SettingsThemesScreen.importTheme,
-                  title: AppStrings.themeImport,
+                  leading: const Icon(Icons.file_open_outlined),
+                  title: Text(AppStrings.themeImport),
                   onTap: () => unawaited(actions.import(context)),
                 ),
               ],

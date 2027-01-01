@@ -50,7 +50,7 @@ final class _RandomNoteTileState extends State<RandomNoteTile> {
             Expanded(
               child: InkWell(
                 key: const Key('home-random-open'),
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(8),
                 onTap: () => widget.host.openNote(note.path),
                 child: ListView(
                   padding: EdgeInsets.zero,

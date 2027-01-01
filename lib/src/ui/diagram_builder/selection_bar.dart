@@ -38,7 +38,7 @@ final class SelectionBar extends StatelessWidget {
       color: scheme.surfaceContainerHigh,
       elevation: 3,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: scheme.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,

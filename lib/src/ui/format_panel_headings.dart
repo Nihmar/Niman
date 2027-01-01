@@ -146,7 +146,7 @@ final class FormatPanelHeadings extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final radius = BorderRadius.circular(dense ? 9 : 12);
+    final radius = BorderRadius.circular(dense ? 8 : 12);
     final line = BorderSide(color: scheme.outlineVariant);
     return LayoutBuilder(
       builder: (context, constraints) {

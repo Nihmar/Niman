@@ -23,7 +23,7 @@ final class ColumnRow extends StatelessWidget {
   });
 
   /// The row's corner radius.
-  static const double radius = 6;
+  static const double radius = 8;
 
   /// The least room the count has, there before it lands: nothing moves for
   /// one of up to three digits, and a longer one takes its room from the name.

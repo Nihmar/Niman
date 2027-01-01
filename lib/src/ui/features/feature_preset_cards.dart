@@ -75,14 +75,14 @@ final class _PresetCard extends StatelessWidget {
             ? scheme.primaryContainer.withValues(alpha: 0.4)
             : Colors.transparent,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(12),
           side: BorderSide(
             color: selected ? scheme.primary : scheme.outlineVariant,
           ),
         ),
         child: InkWell(
           customBorder: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
           ),
           onTap: onTap,
           child: Padding(

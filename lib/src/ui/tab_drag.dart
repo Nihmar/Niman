@@ -58,7 +58,7 @@ final class TabDragFeedback extends StatelessWidget {
       opacity: 0.9,
       child: Material(
         elevation: 6,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(8),
         color: theme.colorScheme.surfaceContainerHigh,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

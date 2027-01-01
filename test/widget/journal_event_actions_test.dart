@@ -359,12 +359,14 @@ void main() {
     }
 
     String dayLabel(WidgetTester tester) => tester
-        .widget<Text>(
+        .widgetList<Text>(
           find.descendant(
             of: key('calendar-event-day'),
             matching: find.byType(Text),
           ),
+          // The row's name, then the day.
         )
+        .last
         .data!;
 
     Future<void> endOn(WidgetTester tester, int day) async {

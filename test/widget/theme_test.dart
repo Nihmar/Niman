@@ -11,6 +11,7 @@ import 'package:niman/src/core/theme_tokens.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_keys.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/theme/gruvbox.dart';
 import 'package:niman/src/ui/theme/palettes.dart';
 import 'package:niman/src/ui/tree.dart';
@@ -51,18 +52,6 @@ void main() {
   /// rows the tests drive live in the pushed area screen.
   Future<void> openArea(WidgetTester tester, Key area) async {
     await tester.tap(find.byKey(area));
-    await tester.pumpAndSettle();
-  }
-
-  /// Opens [row]'s dialog and takes the option for [value].
-  Future<void> choose(
-    WidgetTester tester, {
-    required Key row,
-    required Object value,
-  }) async {
-    await tester.tap(find.byKey(row));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(Key('settings-choice-$value')));
     await tester.pumpAndSettle();
   }
 
@@ -144,11 +133,8 @@ void main() {
     ) async {
       await pumpSettings(tester);
       await openArea(tester, const Key('settings-area-themes'));
-      await choose(
-        tester,
-        row: SettingsKeys.brightness,
-        value: AppBrightness.night,
-      );
+      await tester.tap(find.text(AppStrings.themeBrightnessNight));
+      await tester.pumpAndSettle();
 
       expect(await controller.themeBrightness, AppBrightness.night);
       expect(AppThemes.mode, ThemeMode.dark);

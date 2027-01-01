@@ -59,8 +59,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.drag(find.byKey(slider), const Offset(1000, 0));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('settings-slider-save')));
-    await tester.pumpAndSettle();
   }
 
   /// Opens [area]'s screen from the settings home (issue #104): the

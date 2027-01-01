@@ -515,7 +515,7 @@ final class TabSurface extends StatefulWidget {
   final Widget Function(BuildContext context, {required bool hover}) builder;
 
   /// The corner radius every tab wears.
-  static const double radius = 7;
+  static const double radius = 8;
 
   /// The height of a tab.
   static const double height = 30;

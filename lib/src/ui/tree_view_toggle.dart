@@ -18,7 +18,7 @@ final class TreeViewToggle extends StatelessWidget {
   const new({required this.view, required this.onView, super.key});
 
   /// The radius of the outline, and so of the clip inside it.
-  static const double cornerRadius = 7;
+  static const double cornerRadius = 8;
 
   /// The view in force.
   final TreeView view;

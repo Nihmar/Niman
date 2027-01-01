@@ -38,7 +38,9 @@ section already says it. While a filter is on, a strip under the bar
 lists it as chips you can remove one by one, with how many open tasks
 are shown out of how many, and **Clear** to drop them all.
 
-On a phone, help, **Filter** and **Sort** are in the app bar; the Filter
+On a phone the due ranges are a row of chips over the list, one press each,
+and the strip under them is for the tokens alone.
+Help, **Filter** and **Sort** are in the app bar; the Filter
 icon takes the accent color and a dot while a filter is on. On a
 desktop they are a toolbar over the list — **Filter** (`Filter · 2` with
 two filters on) and **Sort** as pills, then **Add task** and help — or
@@ -332,9 +334,10 @@ as ever.
 
 ## Editing and deleting
 
-On a phone, tap a task to edit it; the trash icon in the dialog's title
+On a phone, tap a task to edit it; the trash icon in the sheet's title
 deletes it. Long-press a row for the same Edit / Delete as a menu, or
-swipe it to the left and confirm.
+swipe it to the left. Nothing asks first: the notice that follows has
+**Undo**, which puts the line back where it was, here and on a desktop.
 
 On a tablet whose Todo pane has the room — in landscape, where Home and
 Todo take the width (#1266) — a tapped task opens **beside the list**
@@ -521,7 +524,9 @@ journal opens the same dialog with that day already set as the due date
 (see [journal](journal.md)). A long description wraps and
 the field grows downward, a few lines at most, then scrolls; it is still
 one line of `todo.txt`, so Enter saves and a pasted line break becomes a
-space. On a wide window the dialog is wider.
+space. On a wide window the dialog is wider; on a
+phone it is a sheet from the bottom edge, with **Save** beside its title, and
+Back or a drag down leaves it as it was.
 
 The **New todo** command opens the add-task dialog from anywhere: it goes
 to Todo first. It is in the command palette, on `Ctrl+T` (`⌘T` on

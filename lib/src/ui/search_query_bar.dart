@@ -5,8 +5,10 @@ import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/ui/search_filter_chips.dart';
 import 'package:niman/src/ui/search_filters_button.dart';
 import 'package:niman/src/ui/search_help_dialog.dart';
+import 'package:niman/src/ui/search_memory.dart';
 import 'package:niman/src/ui/search_order_button.dart';
 import 'package:niman/src/ui/search_phone/search_phone_field.dart';
+import 'package:niman/src/ui/search_phone/search_phone_host.dart';
 import 'package:niman/src/ui/search_phone/search_phone_options.dart';
 import 'package:niman/src/ui/search_replace_button.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -20,6 +22,7 @@ final class SearchQueryBar extends StatelessWidget {
   /// Creates the bar over [query].
   const new({
     required this.query,
+    required this.memory,
     required this.focusNode,
     required this.dense,
     required this.contains,
@@ -37,7 +40,7 @@ final class SearchQueryBar extends StatelessWidget {
     required this.order,
     required this.onOrder,
     this.save,
-    this.phone = false,
+    this.phone,
     super.key,
   });
 
@@ -98,15 +101,19 @@ final class SearchQueryBar extends StatelessWidget {
   /// wherever they are; null shows none.
   final Widget? save;
 
-  /// Whether this is the phone's page: the field alone, its ⋮ menu holding
-  /// the order, the mode, Tags and the help, and Replace, the bookmark and
-  /// Filters left to the app bar and the chips.
-  final bool phone;
+  /// Where the saved searches are kept.
+  final SearchMemory memory;
+
+  /// Set where this is the phone's page: one search bar with the way back,
+  /// its ⋮ menu holding Replace, the bookmark, the palette, the order, the
+  /// mode, Tags and the help, and Filters left to the chips.
+  final SearchPhoneHost? phone;
 
   @override
   Widget build(BuildContext context) {
-    if (phone) {
+    if (phone case final phone?) {
       return SearchPhoneField(
+        onBack: phone.onBack,
         query: query,
         focusNode: focusNode,
         filters: filters,
@@ -115,6 +122,10 @@ final class SearchQueryBar extends StatelessWidget {
         onClear: onClear,
         panel: panel,
         options: SearchPhoneOptions(
+          query: query,
+          memory: memory,
+          onReplace: canReplace ? onReplace : null,
+          onPalette: () => phone.onPalette(context),
           order: order,
           onOrder: onOrder,
           contains: contains,

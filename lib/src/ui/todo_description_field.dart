@@ -72,7 +72,10 @@ final class TodoDescriptionField extends StatelessWidget {
         maxLines: _fieldMaxLines,
         keyboardType: TextInputType.text,
         inputFormatters: const [_NoLineBreaks()],
-        decoration: InputDecoration(hintText: AppStrings.todoDescriptionHint),
+        decoration: InputDecoration(
+          labelText: AppStrings.todoDescriptionHint,
+          border: const OutlineInputBorder(),
+        ),
         textInputAction: TextInputAction.done,
         onChanged: (_) {
           links.edited();

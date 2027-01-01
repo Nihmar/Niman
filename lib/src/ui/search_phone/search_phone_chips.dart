@@ -53,7 +53,6 @@ final class SearchPhoneChips extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     Widget list(SearchPhoneChip chip, String label, {String? count}) =>
         ChoiceChip(
           key: Key('search-phone-chip-${chip.name}'),
@@ -63,9 +62,6 @@ final class SearchPhoneChips extends StatelessWidget {
             counted: chip != SearchPhoneChip.commands,
           ),
           selected: chip == selected,
-          showCheckmark: false,
-          visualDensity: VisualDensity.compact,
-          side: BorderSide(color: scheme.outlineVariant),
           onSelected: (_) => onSelected(chip),
         );
     return SingleChildScrollView(
@@ -105,8 +101,8 @@ final class _Label extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!counted) return Text(text);
     const widest = '99+';
-    final style = Theme.of(context).textTheme.labelLarge
-        ?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+    // The label's own style, so that a counted chip is as tall as the others.
+    const style = TextStyle(fontFeatures: [FontFeature.tabularFigures()]);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -116,7 +112,7 @@ final class _Label extends StatelessWidget {
         Stack(
           alignment: AlignmentDirectional.centerStart,
           children: [
-            ExcludeSemantics(
+            const ExcludeSemantics(
               child: Opacity(opacity: 0, child: Text(widest, style: style)),
             ),
             if (count case final count?) Text(count, style: style),
@@ -135,18 +131,15 @@ final class _FiltersChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final color = on ? scheme.primary : null;
-    return Padding(
-      // As tall as the chips beside it, the tap target of a thumb.
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Chip(
+    // The chip is the menu button's face: the button takes the press.
+    return IgnorePointer(
+      child: FilterChip(
         key: const Key('search-phone-chip-filters'),
-        avatar: Icon(Icons.filter_alt_outlined, size: 18, color: color),
+        avatar: const Icon(Icons.filter_alt_outlined),
         label: Text(AppStrings.searchFiltersTooltip),
-        labelStyle: color == null ? null : TextStyle(color: color),
-        visualDensity: VisualDensity.compact,
-        side: BorderSide(color: color ?? scheme.outlineVariant),
+        selected: on,
+        showCheckmark: false,
+        onSelected: (_) {},
       ),
     );
   }

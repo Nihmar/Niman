@@ -8,6 +8,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/form_value_row.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart' show journalDayLabel;
 import 'package:niman/src/ui/os_pickers.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -41,26 +42,12 @@ final class CalendarEventDay extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            const Icon(Icons.event_outlined, size: 20),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Tooltip(
-                message: AppStrings.calendarEventDay,
-                child: TextButton(
-                  key: const Key('calendar-event-day'),
-                  onPressed: () => _tap(context),
-                  style: TextButton.styleFrom(alignment: Alignment.centerLeft),
-                  child: Text(
-                    journalDayLabel(day),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ),
-            ),
-          ],
+        FormValueRow(
+          icon: Icons.event_outlined,
+          label: AppStrings.calendarEventDay,
+          value: journalDayLabel(day),
+          buttonKey: const Key('calendar-event-day'),
+          onPressed: () => _tap(context),
         ),
         if (open)
           TodoDatePanel(
