@@ -1,9 +1,11 @@
 import 'dart:io';
 
 import 'package:drift/native.dart';
+import 'package:niman/src/core/isolate_gauge.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/db/sqlite_cause.dart';
+import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
 
 const AppLogger _log = AppLogger(name: 'appdb');
 
@@ -24,8 +26,12 @@ const AppLogger _log = AppLogger(name: 'appdb');
 /// the first query that reached one — every minute, from the sync
 /// scheduler, and the sync never ran.
 ///
-/// The first query is a `quick_check`, which also runs the migration, so a
-/// file the upgrade cannot read is caught here as well. Only sqlite's
+/// The first query reads the app's settings, and runs the migration, so a
+/// file neither can read is caught here. The whole of it is not read: a
+/// `quick_check` goes through every page, the sync's rows among them, and a
+/// phone that had the app closed waited 256 to 480 ms for it before its first
+/// setting (2027-01-01). [checkAppDatabase] does that once the app is up, and
+/// what it finds damaged is checked here at the next open. Only sqlite's
 /// `SQLITE_CORRUPT` and `SQLITE_NOTADB` count as damage; any other failure
 /// (a lock, a full disk) is not a reason to discard settings and is
 /// rethrown.
@@ -34,9 +40,12 @@ Future<AppDatabase> openAppDatabaseRecovering(
   DateTime? now,
 }) async {
   final clock = Stopwatch()..start();
+  final mark = _markOf(file);
+  final suspect = await mark.exists();
   final db = _open(file);
   try {
-    await _verify(db);
+    await (suspect ? _verify(db) : db.select(db.appSettings).get());
+    if (suspect) await mark.delete();
     _log.debug('settings database open in ${clock.elapsedMilliseconds} ms');
     return db;
   } on Object catch (error) {
@@ -45,6 +54,7 @@ Future<AppDatabase> openAppDatabaseRecovering(
     if (cause == null || !isDamagedFile(cause)) rethrow;
     _log.warning('settings database ${file.path} is damaged: $cause');
     final aside = await _setAside(file, now ?? DateTime.now());
+    if (suspect) await mark.delete();
     _log.warning('settings database set aside as $aside; starting a new one');
   }
   final fresh = _open(file);
@@ -56,6 +66,47 @@ Future<AppDatabase> openAppDatabaseRecovering(
     rethrow;
   }
 }
+
+/// Reads the whole settings database at [file] for damage, on an isolate and
+/// a connection of its own: the app goes on reading and writing meanwhile.
+///
+/// A damaged file is marked, and the next [openAppDatabaseRecovering] sets it
+/// aside: this run has it open.
+Future<void> checkAppDatabase(File file) async {
+  final path = file.path;
+  try {
+    final damage = await IsolateGauge.run(
+      () => _damageOf(path),
+      'settings database check',
+    );
+    if (damage == null) return;
+    _log.warning(
+      'settings database $path is damaged: $damage; '
+      'set aside at the next start',
+    );
+    await _markOf(file).writeAsString('');
+  } on Object catch (error) {
+    _log.warning('settings database not checked ($error)');
+  }
+}
+
+/// What is wrong with the database at [path], or null when it is sound.
+String? _damageOf(String path) {
+  final db = sqlite3.open(path, mode: OpenMode.readOnly);
+  try {
+    db.execute('PRAGMA busy_timeout = 5000');
+    final verdict = db.select('PRAGMA quick_check(1)').single.values.first;
+    return verdict == 'ok' ? null : '$verdict';
+  } on SqliteException catch (error) {
+    if (!isDamagedFile(error)) rethrow;
+    return '$error';
+  } finally {
+    db.close();
+  }
+}
+
+/// The file that says the last check found [file] damaged.
+File _markOf(File file) => File('${file.path}.damaged');
 
 AppDatabase _open(File file) => AppDatabase(
   NativeDatabase.createInBackground(file, setup: appDatabaseSetup),
