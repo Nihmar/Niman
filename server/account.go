@@ -227,6 +227,9 @@ func (s *Server) useLink(r *http.Request) (any, error) {
 		User   *newUser
 		Device *newDevice
 		Cert   json.RawMessage
+		// Key is the space's key out of the link, sealed by who joins to
+		// themself so that their other devices find it.
+		Key *sealedKey
 	}](r)
 	if err != nil {
 		return nil, err
@@ -272,7 +275,10 @@ func (s *Server) useLink(r *http.Request) (any, error) {
 				return err
 			}
 		}
-		return s.join(tx, l, user, in.Cert)
+		if err := s.join(tx, l, user, in.Cert); err != nil {
+			return err
+		}
+		return ownKey(tx, l.space, user, in.Key)
 	})
 	if err == nil && l.space != "" {
 		s.hub.members(l.space)
@@ -284,6 +290,15 @@ func (s *Server) join(tx *sql.Tx, l link, user string, raw json.RawMessage) erro
 	var cert Cert
 	if json.Unmarshal(raw, &cert) != nil || cert.Via == nil || cert.User != user || cert.Role != l.role || cert.By != l.user {
 		return errBad
+	}
+	// Who made the link may have left since, or be an owner no more.
+	var inviter string
+	err := tx.QueryRow("SELECT role FROM members WHERE space = ? AND user = ? AND removed IS NULL", l.space, l.user).Scan(&inviter)
+	if errors.Is(err, sql.ErrNoRows) || (err == nil && inviter != "owner") {
+		return fail(404, "link-gone")
+	}
+	if err != nil {
+		return err
 	}
 	owner, mine, err := signKeys(tx, l.user, user)
 	if err != nil {
@@ -301,8 +316,7 @@ func (s *Server) join(tx *sql.Tx, l link, user string, raw json.RawMessage) erro
 	if !errors.Is(err, sql.ErrNoRows) {
 		return err
 	}
-	_, err = tx.Exec("INSERT OR REPLACE INTO members VALUES(?, ?, ?, ?, NULL)", l.space, user, cert.Role, string(raw))
-	return err
+	return putMember(tx, l.space, user, cert.Role, raw)
 }
 
 func signKeys(tx *sql.Tx, a, b string) (first, second []byte, err error) {
@@ -420,14 +434,21 @@ func (s *Server) me(r *http.Request, c caller) (any, error) {
 func (s *Server) newIdentity(r *http.Request, c caller) (any, error) {
 	in, err := read[struct {
 		Succession
-		Past  []byte
+		Past []byte
+		// Seeds are the new keys, sealed to each device. The one asking may
+		// seal them to itself too, and finds them if this answer is lost.
 		Seeds map[string][]byte
 		Keys  []sealedKey
+		// Remove is the lost device, which goes in the same step.
+		Remove string
 	}](r)
 	if err != nil {
 		return nil, err
 	}
-	return nil, s.store.tx(r.Context(), func(tx *sql.Tx) error {
+	if in.Remove == c.device {
+		return nil, errBad
+	}
+	err = s.store.tx(r.Context(), func(tx *sql.Tx) error {
 		var sign []byte
 		var text string
 		if err := tx.QueryRow("SELECT sign, successions FROM users WHERE id = ?", c.user).Scan(&sign, &text); err != nil {
@@ -445,13 +466,19 @@ func (s *Server) newIdentity(r *http.Request, c caller) (any, error) {
 			in.New, in.Box, in.Past, string(data), c.user); err != nil {
 			return err
 		}
+		if _, err := tx.Exec("DELETE FROM devices WHERE id = ? AND user = ?", in.Remove, c.user); err != nil {
+			return err
+		}
 		// Every device must be able to follow, or it is lost by surprise.
-		ids, err := rows(tx, scanString, "SELECT id FROM devices WHERE user = ? AND blocked = 0 AND id <> ?", c.user, c.device)
+		ids, err := rows(tx, scanString, "SELECT id FROM devices WHERE user = ? AND blocked = 0", c.user)
 		if err != nil {
 			return err
 		}
 		for _, id := range ids {
 			if len(in.Seeds[id]) == 0 {
+				if id == c.device {
+					continue
+				}
 				return fail(409, "devices-changed")
 			}
 			if _, err := tx.Exec("UPDATE devices SET seed = ? WHERE id = ?", in.Seeds[id], id); err != nil {
@@ -469,24 +496,8 @@ func (s *Server) newIdentity(r *http.Request, c caller) (any, error) {
 		_, err = tx.Exec("DELETE FROM links WHERE user = ?", c.user)
 		return err
 	})
-}
-
-func (s *Server) removeDevice(r *http.Request, c caller) (any, error) {
-	id := r.PathValue("device")
-	err := s.store.tx(r.Context(), func(tx *sql.Tx) error {
-		tag, err := tx.Exec("DELETE FROM devices WHERE id = ? AND user = ?", id, c.user)
-		if err != nil {
-			return err
-		}
-		if n, _ := tag.RowsAffected(); n == 0 {
-			return errNotFound
-		}
-		// A link the lost device made would let it back in.
-		_, err = tx.Exec("DELETE FROM links WHERE user = ? AND kind = 'device'", c.user)
-		return err
-	})
-	if err == nil {
-		s.hub.drop(func(p *peer) bool { return p.device == id })
+	if err == nil && in.Remove != "" {
+		s.hub.drop(func(p *peer) bool { return p.device == in.Remove })
 	}
 	return nil, err
 }

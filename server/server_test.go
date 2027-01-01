@@ -395,8 +395,60 @@ func TestPeople(t *testing.T) {
 	r.want(p.write(s, "e.md", "with the old key", 0), 409, "epoch")
 	r.ok(reader.call("DELETE", "/v1/spaces/"+s+"/members/"+reader.id, nil))
 	r.want(reader.call("GET", "/v1/spaces/"+s, nil), 404, "not-found")
+	r.want(p.call("PUT", "/v1/spaces/"+s+"/members/"+editor.id, map[string]any{"cert": p.cert(s, "editor", editor, nil, p.id, p.key)}), 404, "not-found")
+	r.want(editor.call("GET", "/v1/spaces/"+s, nil), 404, "not-found")
 	r.ok(p.call("DELETE", "/v1/spaces/"+s, nil))
 	r.want(p.call("GET", "/v1/spaces/"+s, nil), 404, "not-found")
+}
+
+func TestALinkOfOneWhoIsNoOwner(t *testing.T) {
+	r := newRig(t)
+	p, other, guest := r.owner(), r.person(), r.person()
+	s := p.makeSpace("library")
+	r.ok(p.invite(s, "owner", other))
+	pub, key, _ := ed25519.GenerateKey(nil)
+	via := &Via{Pub: pub, Role: "reader", Expires: 99}
+	via.Sig = signLines(other.key, "niman-invite-1", s, hex.EncodeToString(pub), "reader", "99")
+	code := randomBytes(32)
+	r.ok(other.call("POST", "/v1/links", map[string]any{"code": hashOf(code), "kind": "invite", "space": s, "role": "reader", "payload": []byte("x")}))
+	use := func(own sealedKey) answer {
+		return r.call("", "POST", "/v1/links/use", map[string]any{"code": code, "user": guest.user(), "device": device(),
+			"cert": guest.cert(s, "reader", guest, via, other.id, key), "key": own})
+	}
+	role := func(role string) {
+		r.ok(p.call("PUT", "/v1/spaces/"+s+"/members/"+other.id, map[string]any{"cert": p.cert(s, role, other, nil, p.id, p.key)}))
+	}
+	role("editor")
+	// That they were one is still said: others are in by their word.
+	for _, m := range list(r.ok(p.call("GET", "/v1/spaces/"+s, nil)), "members") {
+		m := m.(map[string]any)
+		past := m["past"].([]any)
+		if m["user"] == other.id && (len(past) != 1 || past[0].(map[string]any)["role"] != "owner") {
+			t.Fatalf("the past of an owner: %v", past)
+		}
+	}
+	r.want(use(guest.sealed(s, 1, guest.id)), 404, "link-gone")
+	role("owner")
+	// With a key that is not theirs nobody is let in, and the link stays good.
+	r.want(use(p.sealed(s, 1, guest.id)), 400, "bad-request")
+	guest.entered(r.ok(use(guest.sealed(s, 1, guest.id))))
+	if r.ok(guest.call("GET", "/v1/spaces/"+s, nil)).Body["key"] == nil {
+		t.Fatal("the key is not there")
+	}
+}
+
+func TestAFullLibraryStillDeletes(t *testing.T) {
+	r := newRig(t)
+	p := r.owner()
+	s := p.makeSpace("library")
+	e, inline := p.file(s, "a.md", strings.Repeat("x", 60_000), 0)
+	r.ok(p.commit(s, inline, e))
+	big, more := p.file(s, "b.md", strings.Repeat("y", 1<<20), 0)
+	r.ok(p.call("PUT", "/v1/spaces/"+s+"/objects/"+big.Objects[0], more[big.Objects[0]]))
+	r.ok(p.commit(s, nil, big))
+	r.server.store.setMeta("set.quota", "1")
+	r.want(p.write(s, "c.md", "no room", 0), 507, "full")
+	r.ok(p.commit(s, nil, p.gone(s, "b.md", 2)))
 }
 
 func TestDevicesRecoveryAndANewIdentity(t *testing.T) {
@@ -423,15 +475,18 @@ func TestDevicesRecoveryAndANewIdentity(t *testing.T) {
 	r.want(recover(wrong, box, challenge()), 404, "unknown-identity")
 
 	// The second is lost: out at once, and the identity it held is no good.
-	r.ok(p.call("DELETE", "/v1/devices/"+second.device, nil))
-	r.want(second.call("GET", "/v1/me", nil), 401, "unauthorized")
 	_, fresh, _ := ed25519.GenerateKey(nil)
 	newSign, newBox := []byte(fresh.Public().(ed25519.PublicKey)), randomBytes(32)
 	change := map[string]any{"old": p.sign(), "new": newSign, "box": newBox, "past": []byte("old seeds"),
-		"sig": signLines(p.key, "niman-succession-1", p.id, hex.EncodeToString(newSign), hex.EncodeToString(newBox))}
+		"sig": signLines(p.key, "niman-succession-1", p.id, hex.EncodeToString(newSign), hex.EncodeToString(newBox)), "remove": second.device}
 	r.want(p.call("POST", "/v1/me/identity", change), 409, "devices-changed")
-	change["seeds"] = map[string][]byte{third.device: []byte("the new one")}
+	r.ok(second.call("GET", "/v1/me", nil))
+	change["seeds"] = map[string][]byte{third.device: []byte("the new one"), p.device: []byte("the new one")}
 	r.ok(p.call("POST", "/v1/me/identity", change))
+	r.want(second.call("GET", "/v1/me", nil), 401, "unauthorized")
+	if me := r.ok(p.call("GET", "/v1/me", nil)); me.Body["seed"] == nil {
+		t.Fatal("an answer that is lost would lose the identity")
+	}
 	if me := r.ok(third.call("GET", "/v1/me", nil)); me.Body["seed"] == nil {
 		t.Fatal("the other device was not told")
 	}

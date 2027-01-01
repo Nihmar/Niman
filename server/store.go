@@ -102,6 +102,10 @@ CREATE TABLE plain(
 CREATE TABLE stats(
   day TEXT NOT NULL, name TEXT NOT NULL, value INTEGER NOT NULL,
   PRIMARY KEY(day, name)) WITHOUT ROWID;
+`, `
+-- The certificates a member had before: who they let in as an owner, and what
+-- they wrote as an editor, is good by those, whatever they are now.
+ALTER TABLE members ADD COLUMN past TEXT NOT NULL DEFAULT '[]';
 `}
 
 // openStore opens the data in dir, making it when it is not there.
@@ -174,6 +178,12 @@ func (s *Store) tx(ctx context.Context, f func(*sql.Tx) error) error {
 		return err
 	}
 	return tx.Commit()
+}
+
+// reading is a transaction that only reads, and sees the data as it is now
+// whatever is written meanwhile.
+func (s *Store) reading(ctx context.Context) (*sql.Tx, error) {
+	return s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
 }
 
 func (s *Store) meta(key, fallback string) string {

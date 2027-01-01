@@ -72,9 +72,9 @@ final class ServerKeys {
     final epoch = key['epoch']! as int;
     final sealed = bytesIn(key['sealed']);
     final by = roster.members[key['by']];
-    // From an owner, or from this person to themself: anyone else could hand
-    // out a key they know, and read all that follows.
-    if (by == null || (by.role != ServerRole.owner && by.user != user)) {
+    // From an owner, who may be one no more, or from this person to themself:
+    // anyone else could hand out a key they know, and read all that follows.
+    if (by == null || (!roster.owners.contains(by.user) && by.user != user)) {
       throw const ServerForged('a key');
     }
     final text = sealedKeyText(space, epoch, user, sealed);

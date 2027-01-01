@@ -17,8 +17,8 @@ import (
 	"golang.org/x/crypto/chacha20poly1305"
 )
 
-// The encrypted format, whose other half is lib/src/sync/server/crypto/ in
-// the app; testdata/format.json holds examples both sides read. What is here
+// The encrypted format, whose other half is lib/src/sync/server/server_format.dart
+// in the app; testdata/format.json holds examples both sides read. What is here
 // is what the server can do: check signatures, which need no secret, and open
 // a library whose owner gave it the key for a plain folder.
 

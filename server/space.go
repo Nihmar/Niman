@@ -61,7 +61,7 @@ func (s *Server) makeSpace(r *http.Request, c caller) (any, error) {
 			in.ID, in.Nonce, c.user, in.Kind, in.ID, s.store.now().Unix()); err != nil {
 			return err
 		}
-		if _, err := tx.Exec("INSERT INTO members VALUES(?, ?, 'owner', ?, NULL)", in.ID, c.user, string(in.Cert)); err != nil {
+		if _, err := tx.Exec("INSERT INTO members VALUES(?, ?, 'owner', ?, NULL, '[]')", in.ID, c.user, string(in.Cert)); err != nil {
 			return err
 		}
 		in.Key.Space, in.Key.Epoch = in.ID, 1
@@ -74,20 +74,31 @@ func (s *Server) space(r *http.Request, c caller, a access) (any, error) {
 	var nonce []byte
 	var creator, kind, hash string
 	var last int64
-	db := s.store.db
+	// Before the transaction: a second connection asked for within one could
+	// wait for ever.
+	plain := s.plain.name(a.space)
+	db, err := s.store.reading(r.Context())
+	if err != nil {
+		return nil, err
+	}
+	defer db.Rollback()
+	// Asked again here, for who may have changed it since.
+	if err := db.QueryRow("SELECT epoch FROM spaces WHERE id = ?", a.space).Scan(&a.epoch); err != nil {
+		return nil, err
+	}
 	if err := db.QueryRow("SELECT nonce, creator, kind, last, hash FROM spaces WHERE id = ?", a.space).Scan(&nonce, &creator, &kind, &last, &hash); err != nil {
 		return nil, err
 	}
 	members, err := rows(db, func(r *sql.Rows) (map[string]any, error) {
-		var user, role, cert, successions string
+		var user, role, cert, past, successions string
 		var removed sql.NullInt64
-		err := r.Scan(&user, &role, &cert, &removed, &successions)
-		m := map[string]any{"user": user, "role": role, "cert": json.RawMessage(cert), "successions": json.RawMessage(successions)}
+		err := r.Scan(&user, &role, &cert, &removed, &past, &successions)
+		m := map[string]any{"user": user, "role": role, "cert": json.RawMessage(cert), "past": json.RawMessage(past), "successions": json.RawMessage(successions)}
 		if removed.Valid {
 			m["removed"] = removed.Int64
 		}
 		return m, err
-	}, `SELECT m.user, m.role, m.cert, m.removed, u.successions FROM members m JOIN users u ON u.id = m.user
+	}, `SELECT m.user, m.role, m.cert, m.removed, m.past, u.successions FROM members m JOIN users u ON u.id = m.user
 		WHERE m.space = ?`, a.space)
 	if err != nil {
 		return nil, err
@@ -112,7 +123,7 @@ func (s *Server) space(r *http.Request, c caller, a access) (any, error) {
 	}
 	return map[string]any{"id": a.space, "nonce": nonce, "creator": creator, "kind": kind, "role": a.role,
 		"epoch": a.epoch, "last": last, "hash": hash, "members": members, "epochs": epochs, "key": key,
-		"plain": s.plain.name(a.space)}, nil
+		"plain": plain}, nil
 }
 
 func (s *Server) deleteSpace(r *http.Request, _ caller, a access) (any, error) {
@@ -122,7 +133,7 @@ func (s *Server) deleteSpace(r *http.Request, _ caller, a access) (any, error) {
 	if err := s.plain.stop(a.space); err != nil {
 		return nil, err
 	}
-	s.hub.members(a.space)
+	in := s.hub.who(a.space)
 	err := s.store.tx(r.Context(), func(tx *sql.Tx) error {
 		for _, q := range []string{
 			"DELETE FROM refs WHERE space = ?", "DELETE FROM objects WHERE space = ?",
@@ -136,27 +147,32 @@ func (s *Server) deleteSpace(r *http.Request, _ caller, a access) (any, error) {
 	if err != nil {
 		return nil, err
 	}
+	for user := range in {
+		in[user] = false
+	}
+	s.hub.changed(a.space, in)
 	return nil, os.RemoveAll(filepath.Join(s.store.dir, "objects", a.space))
 }
 
-// putOwnKey keeps the key a member received by invitation, sealed by them to
+// ownKey keeps the key a member received by invitation, sealed by them to
 // themself, so that their other devices find it.
-func (s *Server) putOwnKey(r *http.Request, c caller, a access) (any, error) {
-	k, err := read[sealedKey](r)
-	if err != nil {
-		return nil, err
+func ownKey(tx *sql.Tx, space, user string, k *sealedKey) error {
+	if k == nil {
+		return nil
 	}
-	return nil, s.store.tx(r.Context(), func(tx *sql.Tx) error {
-		sign, _, err := signKeys(tx, c.user, c.user)
-		if err != nil {
-			return err
-		}
-		if k.Epoch != a.epoch || !keySigned(a.space, k.Epoch, c.user, k.Sealed, k.Sig, sign) {
-			return errBad
-		}
-		k.Space = a.space
-		return putKey(tx, k, c.user, c.user)
-	})
+	sign, _, err := signKeys(tx, user, user)
+	if err != nil {
+		return err
+	}
+	var epoch int64
+	if err := tx.QueryRow("SELECT epoch FROM spaces WHERE id = ?", space).Scan(&epoch); err != nil {
+		return err
+	}
+	if k.Epoch != epoch || !keySigned(space, k.Epoch, user, k.Sealed, k.Sig, sign) {
+		return errBad
+	}
+	k.Space = space
+	return putKey(tx, *k, user, user)
 }
 
 // rekey gives a space a new key, sealed to those who stay. It is also how a
@@ -274,17 +290,14 @@ func (s *Server) setRole(r *http.Request, c caller, a access) (any, error) {
 			if err := putKey(tx, *in.Key, user, c.user); err != nil {
 				return err
 			}
-			if _, err := tx.Exec("INSERT OR REPLACE INTO members VALUES(?, ?, ?, ?, NULL)", a.space, user, cert.Role, string(in.Cert)); err != nil {
+		} else {
+			var is int
+			if err := tx.QueryRow("SELECT 1 FROM members WHERE space = ? AND user = ? AND removed IS NULL", a.space, user).Scan(&is); err != nil {
 				return err
 			}
-			return keepsOwner(tx, a.space)
 		}
-		tag, err := tx.Exec("UPDATE members SET role = ?, cert = ? WHERE space = ? AND user = ? AND removed IS NULL", cert.Role, string(in.Cert), a.space, user)
-		if err != nil {
+		if err := putMember(tx, a.space, user, cert.Role, in.Cert); err != nil {
 			return err
-		}
-		if n, _ := tag.RowsAffected(); n == 0 {
-			return errNotFound
 		}
 		return keepsOwner(tx, a.space)
 	})
@@ -292,6 +305,15 @@ func (s *Server) setRole(r *http.Request, c caller, a access) (any, error) {
 		s.hub.members(a.space)
 	}
 	return nil, err
+}
+
+// putMember lets user in, or gives them another role; the certificate they
+// had is kept.
+func putMember(tx *sql.Tx, space, user, role string, cert json.RawMessage) error {
+	_, err := tx.Exec(`INSERT INTO members VALUES(?, ?, ?, ?, NULL, '[]')
+		ON CONFLICT(space, user) DO UPDATE SET role = excluded.role, cert = excluded.cert, removed = NULL,
+		  past = json_insert(past, '$[#]', json(cert))`, space, user, role, string(cert))
+	return err
 }
 
 func keepsOwner(tx *sql.Tx, space string) error {

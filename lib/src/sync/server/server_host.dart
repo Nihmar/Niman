@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/sealed/device_folders.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/server/live_files.dart';
 import 'package:niman/src/sync/server/server_account.dart';
+import 'package:niman/src/sync/server/server_client.dart';
 import 'package:niman/src/sync/server/server_connection.dart';
 import 'package:niman/src/sync/server/server_failure.dart';
 import 'package:niman/src/sync/server/server_url.dart';
@@ -59,7 +61,7 @@ final class ServerHost {
   /// The connection for [destination], started now when there is none; throws
   /// a [ServerFailure] when this device has no account there.
   Future<ServerConnection> serve(SyncDestination destination) async {
-    await _starting?.then<void>((_) {}, onError: (Object _) {});
+    await _started();
     final place = serverPlace(destination.url)!;
     var open = _connection;
     if (open == null ||
@@ -84,9 +86,10 @@ final class ServerHost {
   }
 
   Future<ServerConnection> _start(Uri server, String space) async {
-    await drop();
-    final account = await accounts.read(server);
-    if (account == null) throw const ServerFailure(401, 'no-account');
+    await _end();
+    final known = await accounts.read(server);
+    if (known == null) throw const ServerFailure(401, 'no-account');
+    final account = await _followed(known);
     final connection = await ServerConnection.start(
       account,
       space,
@@ -99,14 +102,49 @@ final class ServerHost {
         // First-sync terms again, which delete nothing.
         await store.forgetItems(root);
       }
+      if (event is ServerNewKeys && identical(_connection, connection)) {
+        // The next run starts another, which reads them first.
+        await _end();
+      }
       if (!_events.isClosed) _events.add(event);
     });
     return _connection = connection;
   }
 
+  /// [account] with the keys another device of this person may have drawn.
+  Future<ServerAccount> _followed(ServerAccount account) async {
+    final client = ServerClient(account);
+    try {
+      await client.me();
+    } on Object catch (e) {
+      // Whatever it is stops the run too, which says it.
+      _log.debug('server: the keys are as they were: $e');
+    } finally {
+      client.close();
+    }
+    if (!identical(client.account, account)) {
+      await accounts.write(client.account);
+    }
+    return client.account;
+  }
+
+  static const _log = AppLogger(name: 'sync');
+
+  /// Completes once no connection is starting: one that is would be missed.
+  Future<void> _started() async {
+    while (_starting != null) {
+      await _starting?.then<void>((_) {}, onError: (Object _) {});
+    }
+  }
+
   /// Ends the connection there is; the next run starts another, with the
   /// account as it is stored by then.
   Future<void> drop() async {
+    await _started();
+    await _end();
+  }
+
+  Future<void> _end() async {
     final open = _connection;
     _connection = null;
     await open?.close();

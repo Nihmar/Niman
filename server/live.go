@@ -400,7 +400,10 @@ func (h *Hub) committed(space string, seq int64, device string) {
 
 // members tells those in a space, and those just out of it, that who is in
 // changed.
-func (h *Hub) members(space string) {
+func (h *Hub) members(space string) { h.changed(space, h.who(space)) }
+
+// who is or was in a space, and whether they still are.
+func (h *Hub) who(space string) map[string]bool {
 	in := map[string]bool{}
 	rows(h.server.store.db, func(r *sql.Rows) (any, error) {
 		var user string
@@ -409,6 +412,10 @@ func (h *Hub) members(space string) {
 		in[user] = is
 		return nil, err
 	}, "SELECT user, removed IS NULL FROM members WHERE space = ?", space)
+	return in
+}
+
+func (h *Hub) changed(space string, in map[string]bool) {
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	for p := range h.peers {
@@ -444,7 +451,6 @@ func (h *Hub) toMembers(space string, m message) {
 	}
 }
 
-// drop ends the connections that match.
 // makeRoom ends the oldest connection of a device that has as many as it may;
 // h.mu is held.
 func (h *Hub) makeRoom(device string) {
@@ -463,6 +469,7 @@ func (h *Hub) makeRoom(device string) {
 	}
 }
 
+// drop ends the connections that match.
 func (h *Hub) drop(match func(*peer) bool) {
 	h.mu.Lock()
 	defer h.mu.Unlock()

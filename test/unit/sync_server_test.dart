@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/attachments/attachment_queries.dart';
 import 'package:niman/src/db/attachments_table.dart';
 import 'package:niman/src/sync/server/outside_files.dart';
+import 'package:niman/src/sync/server/server_account.dart';
 import 'package:niman/src/sync/server/server_certificates.dart';
 import 'package:niman/src/sync/server/server_connection.dart';
 import 'package:niman/src/sync/server/server_dav.dart';
@@ -222,10 +223,14 @@ void main() {
         await device.connect(device.client.account, space);
       }
 
-      await b.client.me();
-      expect(b.client.account.seeds, a.client.account.seeds);
       await again(a);
-      await again(b);
+      // The other hears of the new keys by itself, whenever it syncs.
+      Future<ServerAccount?> kept() =>
+          ServerAccountStore(b.secrets).read(server.url);
+      while ((await kept())!.seeds.length < 2) {
+        await b.sync();
+      }
+      expect((await kept())!.seeds, a.client.account.seeds);
       a.write('a.md', 'two\n');
       final done = await a.sync();
       expect(done.failures, isEmpty, reason: '${done.abortDetail}');
@@ -241,7 +246,8 @@ void main() {
       );
       await c.sync();
       expect(c.read('a.md'), 'two\n');
-      expect((await c.client.me()).devices, hasLength(3));
+      final devices = (await c.client.me()).devices;
+      expect([for (final one in devices) one.label], ['test', 'test', 'test']);
     });
 
     test('a name XML has a use for, and a file cut short', () async {
@@ -358,6 +364,49 @@ void main() {
       a.write('a.md', 'after\n');
       final done = await a.sync();
       expect(done.clean, isTrue, reason: '$done ${done.abortDetail}');
+    });
+
+    test('an owner who is one no more: who they let in stays', () async {
+      final (a, space) = await first();
+      a.write('a.md', 'by Ada\n');
+      await a.sync();
+      final bob = await guest(a, space, ServerRole.owner);
+      bob.write('b.md', 'by Bob\n');
+      await bob.sync();
+      final carl = await device('carl');
+      final link = await bob.client.invite(space, ServerRole.editor);
+      await carl.connect(
+        await _entry.join(await _entry.open(link), name: 'Carl'),
+        space,
+      );
+      // Ada made the library, and let in the one who makes her a reader.
+      await bob.client.setRole(space, a.account.user, ServerRole.reader);
+      await carl.sync();
+      expect(carl.read('a.md'), 'by Ada\n');
+      carl.write('c.md', 'by Carl\n');
+      expect((await carl.sync()).clean, isTrue);
+      expect((await a.client.info(space)).role, ServerRole.reader);
+      await bob.client.setRole(space, a.account.user, ServerRole.owner);
+      await a.client.setRole(space, bob.account.user, ServerRole.reader);
+      await a.engine.servers.drop();
+      await bob.engine.servers.drop();
+      for (final one in [a, bob, carl]) {
+        await one.sync();
+        expect(one.files, ['a.md', 'b.md', 'c.md']);
+      }
+      expect(bob.connection.isReadOnly('b.md'), isTrue);
+
+      // Out, and back to read: what he wrote is still his.
+      await a.client.removePerson(space, bob.account.user);
+      final again = await a.client.invite(space, ServerRole.reader);
+      await _entry.join(
+        await _entry.open(again),
+        name: 'Bob',
+        known: bob.account,
+      );
+      final late = await guest(a, space, ServerRole.reader);
+      await late.sync();
+      expect(late.read('b.md'), 'by Bob\n');
     });
 
     test('a shared folder closed to one leaves them what they have', () async {

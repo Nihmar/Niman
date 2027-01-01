@@ -129,7 +129,7 @@ final class ServerSync extends ChangeNotifier {
           unawaited(_align());
         }
         notifyListeners();
-      case ServerWentBack() || ServerRefused():
+      case ServerWentBack() || ServerRefused() || ServerNewKeys():
         notifyListeners();
     }
   }
@@ -256,11 +256,11 @@ final class ServerSync extends ChangeNotifier {
     final account = on ?? await _account();
     final client = ServerClient(account);
     try {
-      final done = await action(client);
-      if (!identical(client.account, account)) await keep(client.account);
-      return done;
+      return await action(client);
     } finally {
       client.close();
+      // What failed after the keys changed did not change them back.
+      if (!identical(client.account, account)) await keep(client.account);
     }
   }
 

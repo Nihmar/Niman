@@ -32,6 +32,13 @@ final class ServerWentBack extends ServerEvent {
   const new();
 }
 
+/// Another device of the same person drew new keys, which the connection was
+/// not started with.
+final class ServerNewKeys extends ServerEvent {
+  /// It drew them.
+  const new();
+}
+
 /// The server no longer lets this device in.
 final class ServerRefused extends ServerEvent {
   /// It was refused.
@@ -208,6 +215,8 @@ final class ServerConnection {
         event = ServerChanged({...(data! as List<Object?>).cast<String>()});
       case 'reset':
         event = const ServerWentBack();
+      case 'sealed':
+        event = const ServerNewKeys();
       case 'unauthorized':
         event = const ServerRefused();
       case 'members':

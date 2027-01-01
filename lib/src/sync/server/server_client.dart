@@ -146,19 +146,24 @@ final class ServerClient {
     Map<String, Object?> json,
     ServerIdentity identity,
   ) async {
+    final sealed = bytesIn(json['label']);
     var label = '';
-    try {
-      final sealed = bytesIn(json['label']);
-      label = utf8.decode(
-        await ServerCipher.open(
-          sealed,
-          key: identity.personalKey(ServerCipher.epochOf(sealed)),
-          purpose: 'label',
-          context: '',
-        ),
-      );
-    } on ServerSealed {
-      // A device named with keys this one never had: it is shown without.
+    // A device that came in by the recovery code took the keys of that time
+    // for the first.
+    for (var epoch = identity.epoch; epoch > 0 && label.isEmpty; epoch--) {
+      try {
+        label = utf8.decode(
+          await ServerCipher.open(
+            sealed,
+            key: identity.personalKey(epoch),
+            purpose: 'label',
+            context: '',
+          ),
+        );
+      } on ServerSealed {
+        // Named with other keys, or with ones this device never had: it is
+        // then shown without.
+      }
     }
     return (
       id: json['id']! as String,
@@ -229,9 +234,9 @@ final class ServerClient {
 
   /// Takes the device [id] off the server, and draws new keys: it held the
   /// ones there were. [account] is then the one with the new keys, to be kept,
-  /// and the recovery code is another.
+  /// and the recovery code is another. The server does both or neither; should
+  /// its answer be lost, [me] finds the new keys.
   Future<void> removeDevice(String id) async {
-    await api.call('DELETE', 'devices/$id');
     final old = await person;
     final seeds = [...account.seeds, randomBytes(32)];
     final next = await ServerIdentity.of(seeds);
@@ -252,11 +257,12 @@ final class ServerClient {
       'me/identity',
       body: {
         ...change.toJson(),
+        'remove': id,
         'past': base64.encode(await next.sealPast()),
         'seeds': {
           for (final one in page['devices']! as List<Object?>)
             if (one! case {'id': final String device, 'box': final Object box}
-                when device != account.device)
+                when device != id)
               device: base64.encode(
                 await BoxKey.sealTo(
                   bytesIn(box),
@@ -436,10 +442,6 @@ final class ServerClient {
   /// Gives [user] another [role] in [space].
   Future<void> setRole(String space, String user, ServerRole role) async {
     final open = await opened(space);
-    if (user == account.user && role != ServerRole.owner) {
-      // Those this owner let in stay in by the word of another.
-      await _vouchAgain(open, {user});
-    }
     await _put(open.keys, open.roster.members[user]!, role);
   }
 
@@ -474,26 +476,10 @@ final class ServerClient {
     );
   }
 
-  /// Signs again for those let in by [leaving], who will not be owners.
-  Future<void> _vouchAgain(
-    ({ServerRoster roster, ServerKeys keys, Map<String, Object?> json}) open,
-    Set<String> leaving,
-  ) async {
-    for (final member in open.roster.present) {
-      if (leaving.contains(member.certificate.by) &&
-          !leaving.contains(member.user) &&
-          member.user != account.user) {
-        await _put(open.keys, member, member.role);
-      }
-    }
-  }
-
   /// Takes [user] out of [space], which gets a new key: what is written from
   /// now on is not for them, wherever they find it.
-  Future<void> removePerson(String space, String user) async {
-    await _vouchAgain(await opened(space), {user});
-    await _rekey(space, remove: {user});
-  }
+  Future<void> removePerson(String space, String user) =>
+      _rekey(space, remove: {user});
 
   Future<void> _rekey(String space, {Set<String> remove = const {}}) async {
     final open = await opened(space);

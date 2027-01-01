@@ -309,6 +309,39 @@ void main() {
       );
     });
 
+    test('those let in by someone who was an owner then', () async {
+      final me = await member(owner, ServerRole.owner, by: owner);
+      final was = await member(editor, ServerRole.owner, by: owner);
+      final they = await member(stranger, ServerRole.owner, by: editor);
+      final now = await member(editor, ServerRole.reader, by: stranger);
+      final roster = await check([
+        me,
+        they,
+        {
+          ...now,
+          'past': [was['cert']],
+        },
+      ]);
+      expect(roster.members[id(editor)]!.role, ServerRole.reader);
+      expect(roster.owners, {id(owner), id(editor), id(stranger)});
+      // Two who vouch for each other, and no owner for either.
+      final forged = throwsA(isA<ServerForged>());
+      await expectLater(check([me, they, now]), forged);
+      await expectLater(
+        check([
+          me,
+          they,
+          {
+            ...now,
+            'past': [
+              (await member(editor, ServerRole.owner, by: editor))['cert'],
+            ],
+          },
+        ]),
+        forged,
+      );
+    });
+
     test('someone with new keys is still who they were', () async {
       final next = await ServerIdentity.create();
       final user = id(owner);

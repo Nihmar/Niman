@@ -15,11 +15,15 @@ final class ServerMember {
     required this.certificate,
     required this.keys,
     required this.box,
+    this.past = const [],
     this.removedAt,
   });
 
   /// What was signed about them.
   final ServerCertificate certificate;
+
+  /// What was signed about them before, when they had another role.
+  final List<ServerCertificate> past;
 
   /// Every signing key they have had, oldest first.
   final List<Uint8List> keys;
@@ -52,7 +56,7 @@ final class ServerForged implements Exception {
 /// The people of a space whose certificates lead back to who made it.
 @immutable
 final class ServerRoster {
-  const new _(this.members);
+  const new _(this.members, this.owners);
 
   /// Checks the answer of the server about the space [space], made with
   /// [nonce] by [creator]. A member who cannot be traced to the creator
@@ -70,6 +74,10 @@ final class ServerRoster {
         json['cert']! as Map<String, Object?>,
       );
       if (cert.user != json['user']) throw const ServerForged('a member');
+      final past = [
+        for (final one in json['past'] as List<Object?>? ?? const [])
+          ServerCertificate.fromJson(one! as Map<String, Object?>),
+      ];
       final changes = [
         for (final one in json['successions'] as List<Object?>? ?? const [])
           ServerSuccession.fromJson(one! as Map<String, Object?>),
@@ -89,11 +97,15 @@ final class ServerRoster {
         }
         keys.add(change.sign);
       }
-      if (!keys.any((key) => toHex(key) == toHex(cert.sign))) {
-        throw const ServerForged("a member's key");
+      for (final one in [cert, ...past]) {
+        if (one.user != cert.user ||
+            !keys.any((key) => toHex(key) == toHex(one.sign))) {
+          throw const ServerForged("a member's key");
+        }
       }
       found[cert.user] = ServerMember(
         certificate: cert,
+        past: past,
         keys: List.unmodifiable(keys),
         box: changes.isEmpty ? cert.box : changes.last.box,
         removedAt: json['removed'] as int?,
@@ -104,37 +116,41 @@ final class ServerRoster {
         !first.keys.any((key) => spaceIdOf(key, nonce) == space)) {
       throw const ServerForged('who made the space');
     }
-    // From the creator outwards: each is vouched for by an owner who already
-    // is. An owner who stops being one has theirs signed again by another
-    // (`ServerPeople`), so the role asked of them is today's.
+    // From the creator outwards: each certificate is vouched for by someone who
+    // is an owner, or was one.
+    final owners = {creator};
     final trusted = <String>{};
+    final open = [
+      for (final member in found.values)
+        for (final cert in [member.certificate, ...member.past]) (member, cert),
+    ];
     for (var grew = true; grew;) {
       grew = false;
-      for (final member in found.values) {
-        final cert = member.certificate;
-        if (trusted.contains(member.user)) continue;
-        final by = found[cert.by];
-        if (by == null) continue;
-        final starts = member.user == creator && cert.by == creator;
-        if (!starts && !trusted.contains(by.user)) continue;
-        if (by.role != ServerRole.owner) {
-          throw ServerForged('${member.user}, let in by one who may not');
-        }
-        if (!await cert.vouchedFor(space, by.keys)) {
+      for (final one in [...open]) {
+        final (member, cert) = one;
+        if (!owners.contains(cert.by)) continue;
+        if (!await cert.vouchedFor(space, found[cert.by]!.keys)) {
           throw ServerForged('the certificate of ${member.user}');
         }
-        trusted.add(member.user);
+        open.remove(one);
+        if (identical(cert, member.certificate)) trusted.add(member.user);
+        if (cert.role == ServerRole.owner) owners.add(member.user);
         grew = true;
       }
     }
     if (trusted.length != found.length) {
       throw const ServerForged('a member nobody vouches for');
     }
-    return ServerRoster._(Map.unmodifiable(found));
+    return ServerRoster._(Map.unmodifiable(found), owners);
   }
 
   /// Everyone, those who left included, by name.
   final Map<String, ServerMember> members;
+
+  /// The members who are owners, or were: a certificate or a key they signed
+  /// then is good whatever they are now. The server is who takes none from
+  /// them since.
+  final Set<String> owners;
 
   /// Those who are in.
   Iterable<ServerMember> get present =>

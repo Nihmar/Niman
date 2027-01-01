@@ -409,12 +409,11 @@ final class ServerSpace {
     if (member == null) throw const ServerForged('a file by nobody');
     final cert = member.certificate;
     final out = member.removedAt;
-    // Someone made a reader wrote before that; someone invited as one never
-    // did.
+    // Someone made a reader, or invited again as one, wrote before that.
     final wrote =
         head.personal ||
         cert.role.writes ||
-        (cert.via == null && proof.at < cert.number);
+        (proof.at < cert.number && member.past.any((was) => was.role.writes));
     if (!wrote || (out != null && head.seq > out)) {
       throw const ServerForged('a file by one who may not write');
     }

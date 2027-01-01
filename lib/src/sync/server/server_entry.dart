@@ -17,7 +17,7 @@ import 'package:niman/src/sync/server/server_keys.dart';
 import 'package:niman/src/sync/server/server_link.dart';
 
 /// What a server says of itself to anyone.
-typedef ServerInfo = ({String version, bool needsSetup});
+typedef ServerInfo = ({String server, String version, bool needsSetup});
 
 /// What a link is for, before it is used.
 @immutable
@@ -83,6 +83,7 @@ final class ServerEntry {
       throw const ServerFailure(501, 'other-version');
     }
     return (
+      server: json['server']! as String,
       version: json['version'] as String? ?? '',
       needsSetup: json['setup'] == true,
     );
@@ -109,15 +110,17 @@ final class ServerEntry {
     'box': base64.encode(identity.box.public),
   };
 
-  Future<ServerAccount> _account(
+  // Asks nothing more: the token is told once, and would be lost with it.
+  static ServerAccount _account(
     ServerApi api,
+    String server,
     Map<String, Object?> answer,
     ServerIdentity identity,
     Uint8List box,
     String name,
-  ) async => ServerAccount(
+  ) => ServerAccount(
     url: api.url,
-    server: (await api.call('GET', 'info'))['server']! as String,
+    server: server,
     user: answer['user']! as String,
     device: answer['device']! as String,
     token: answer['token']! as String,
@@ -136,7 +139,7 @@ final class ServerEntry {
   }) async {
     final api = ServerApi(url, fingerprint: fingerprint);
     try {
-      await _info(api);
+      final (:server, version: _, needsSetup: _) = await _info(api);
       final identity = await ServerIdentity.create();
       final box = randomBytes(32);
       final answer = await api.call(
@@ -148,7 +151,7 @@ final class ServerEntry {
           'device': await _device(identity, box),
         },
       );
-      return await _account(api, answer, identity, box, name);
+      return _account(api, server, answer, identity, box, name);
     } finally {
       api.close();
     }
@@ -192,6 +195,7 @@ final class ServerEntry {
     );
     try {
       final payload = welcome.payload;
+      final server = known?.server ?? (await _info(api)).server;
       if (welcome.forDevice) {
         final identity = await ServerIdentity.of([
           for (final seed in payload['seeds']! as List<Object?>) bytesIn(seed),
@@ -205,7 +209,7 @@ final class ServerEntry {
             'device': await _device(identity, box),
           },
         );
-        return await _account(api, answer, identity, box, welcome.from);
+        return _account(api, server, answer, identity, box, welcome.from);
       }
       final identity = known == null
           ? await ServerIdentity.create()
@@ -237,34 +241,20 @@ final class ServerEntry {
         body: {
           'code': base64.encode(link.code),
           'cert': certificate.toJson(),
+          // For the person's other devices, sealed by them to them.
+          'key': await keys.sealFor(
+            user: user,
+            box: identity.box.public,
+            by: user,
+            signing: identity.signing,
+          ),
           if (known == null) ...{
             'user': _user(identity),
             'device': await _device(identity, box),
           },
         },
       );
-      final account = known ?? await _account(api, answer, identity, box, name);
-      // The key for the person's other devices, sealed by them to them.
-      final own = ServerApi(
-        account.url,
-        token: account.token,
-        fingerprint: account.fingerprint,
-      );
-      try {
-        await own.call(
-          'PUT',
-          'spaces/${welcome.space}/key',
-          body: await keys.sealFor(
-            user: user,
-            box: identity.box.public,
-            by: user,
-            signing: identity.signing,
-          ),
-        );
-      } finally {
-        own.close();
-      }
-      return account;
+      return known ?? _account(api, server, answer, identity, box, name);
     } finally {
       api.close();
     }
@@ -279,12 +269,11 @@ final class ServerEntry {
   }) async {
     final api = ServerApi(url, fingerprint: fingerprint);
     try {
-      await _info(api);
+      final (:server, version: _, needsSetup: _) = await _info(api);
       var identity = await ServerIdentity.of([seed]);
       final box = randomBytes(32);
       final device = await _device(identity, box);
       final nonce = (await api.call('GET', 'challenge'))['nonce']! as String;
-      final server = (await api.call('GET', 'info'))['server']! as String;
       final answer = await api.call(
         'POST',
         'recover',
@@ -317,8 +306,14 @@ final class ServerEntry {
       } finally {
         own.close();
       }
-      final account = await _account(api, answer, identity, box, name);
-      return account.copyWith(recoveryShown: true);
+      return _account(
+        api,
+        server,
+        answer,
+        identity,
+        box,
+        name,
+      ).copyWith(recoveryShown: true);
     } finally {
       api.close();
     }

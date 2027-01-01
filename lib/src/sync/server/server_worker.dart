@@ -163,10 +163,17 @@ final class ServerWorker {
       await _tree.openMounts();
       _say('role', _tree.root.role.name);
       _say('readonly', _readOnly());
-    } on Object {
+    } on Object catch (e) {
       _stale = true;
+      _sealed(e);
       rethrow;
     }
+  }
+
+  /// Says that the keys are not the ones held here, which is how this device
+  /// hears that another of the same person drew new ones.
+  void _sealed(Object error) {
+    if (error is ServerSealed) _say('sealed');
   }
 
   /// The places this member may only read: folders with a slash at the end,
@@ -333,6 +340,7 @@ final class ServerWorker {
         await space.readMembers();
       } on Object catch (e) {
         _log.warning('server: who is in $id: $e');
+        _sealed(e);
       }
     }
     // A mount may be open to this member now, or no longer.

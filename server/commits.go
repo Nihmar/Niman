@@ -74,10 +74,13 @@ func (s *Server) commit(r *http.Request, c caller, a access) (any, error) {
 			return err
 		}
 		// Asked again here, where nothing can change it: someone removed while
-		// this waited writes nothing.
-		var role string
-		if err := tx.QueryRow("SELECT role FROM members WHERE space = ? AND user = ? AND removed IS NULL", a.space, c.user).Scan(&role); err != nil {
+		// this waited writes nothing, nor does one who may now only read.
+		var now access
+		if err := tx.QueryRow("SELECT role FROM members WHERE space = ? AND user = ? AND removed IS NULL", a.space, c.user).Scan(&now.role); err != nil {
 			return errForbidden
+		}
+		if !now.writes() && slices.ContainsFunc(in.Entries, func(e Entry) bool { return e.Owner == "" }) {
+			return fail(403, "read-only")
 		}
 		if err := s.quota(tx, a.space, bytes); err != nil {
 			return err
@@ -96,7 +99,7 @@ func (s *Server) commit(r *http.Request, c caller, a access) (any, error) {
 			if made, ok := blobEpoch(e.Blob); !ok || (e.Owner == "" && made != epoch) {
 				return fail(409, "epoch")
 			}
-			head, size, gone, err := s.replace(tx, a.space, e, seq, at)
+			head, gone, err := s.replace(tx, a.space, e, seq, at)
 			if err != nil {
 				return err
 			}
@@ -104,7 +107,6 @@ func (s *Server) commit(r *http.Request, c caller, a access) (any, error) {
 			if head >= 0 {
 				moved = append(moved, map[string]any{"path": e.Path, "seq": head})
 			}
-			bytes += size
 		}
 		if len(moved) > 0 {
 			return &failure{status: 409, code: "stale", extra: map[string]any{"moved": moved}}
@@ -132,21 +134,21 @@ func (s *Server) commit(r *http.Request, c caller, a access) (any, error) {
 }
 
 // replace records one entry over the version it names. It answers the version
-// there is when that is another, or -1; the size of its objects; and those the
-// server does not have.
-func (s *Server) replace(tx *sql.Tx, space string, e *Entry, seq, at int64) (int64, int64, []string, error) {
+// there is when that is another, or -1, and the objects the server does not
+// have.
+func (s *Server) replace(tx *sql.Tx, space string, e *Entry, seq, at int64) (int64, []string, error) {
 	var head int64
 	var del bool
 	var owner string
 	err := tx.QueryRow("SELECT seq, del, owner FROM versions WHERE space = ? AND path = ? AND head = 1", space, e.Path).Scan(&head, &del, &owner)
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
-		return 0, 0, nil, err
+		return 0, nil, err
 	}
 	if head != 0 && owner != e.Owner {
-		return 0, 0, nil, errForbidden
+		return 0, nil, errForbidden
 	}
 	if e.Base != head && !(del && e.Base == 0) {
-		return head, 0, nil, nil
+		return head, nil, nil
 	}
 	var size int64
 	var missing []string
@@ -158,26 +160,27 @@ func (s *Server) replace(tx *sql.Tx, space string, e *Entry, seq, at int64) (int
 			continue
 		}
 		if err != nil {
-			return 0, 0, nil, err
+			return 0, nil, err
 		}
 		size += n
 		if _, err := tx.Exec("INSERT OR IGNORE INTO refs VALUES(?, ?, ?, ?)", hash, space, e.Path, seq); err != nil {
-			return 0, 0, nil, err
+			return 0, nil, err
 		}
 	}
 	if head != 0 {
 		if _, err := tx.Exec("UPDATE versions SET head = 0 WHERE space = ? AND path = ? AND seq = ?", space, e.Path, head); err != nil {
-			return 0, 0, nil, err
+			return 0, nil, err
 		}
 	}
 	_, err = tx.Exec("INSERT INTO versions VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 1)",
 		space, e.Path, seq, e.Base, e.Del, e.Blob, e.Sig, e.Owner, size, at)
-	return -1, 0, missing, err
+	return -1, missing, err
 }
 
 func (s *Server) quota(tx *sql.Tx, space string, more int64) error {
 	limit, _ := strconv.ParseInt(s.setting("quota"), 10, 64)
-	if limit <= 0 {
+	// What brings nothing, a deletion, is how a full library gets room again.
+	if limit <= 0 || more == 0 {
 		return nil
 	}
 	var used int64
@@ -195,14 +198,21 @@ func (s *Server) quota(tx *sql.Tx, space string, more int64) error {
 // the server went back in time.
 func (s *Server) changes(r *http.Request, c caller, a access) (any, error) {
 	after := number(r, "after")
+	// All of it as it was at one moment: a commit thinned between its line and
+	// its files would not match its digest.
+	tx, err := s.store.reading(r.Context())
+	if err != nil {
+		return nil, err
+	}
+	defer tx.Rollback()
 	var last int64
 	var head string
-	if err := s.store.db.QueryRow("SELECT last, hash FROM spaces WHERE id = ?", a.space).Scan(&last, &head); err != nil {
+	if err := tx.QueryRow("SELECT last, hash FROM spaces WHERE id = ?", a.space).Scan(&last, &head); err != nil {
 		return nil, err
 	}
 	known := a.space
 	if after > 0 {
-		err := s.store.db.QueryRow("SELECT hash FROM commits WHERE space = ? AND seq = ?", a.space, after).Scan(&known)
+		err := tx.QueryRow("SELECT hash FROM commits WHERE space = ? AND seq = ?", a.space, after).Scan(&known)
 		if err != nil && !errors.Is(err, sql.ErrNoRows) {
 			return nil, err
 		}
@@ -220,7 +230,7 @@ func (s *Server) changes(r *http.Request, c caller, a access) (any, error) {
 		Partial bool    `json:"partial,omitempty"`
 		Entries []Entry `json:"entries"`
 	}
-	commits, err := rows(s.store.db, func(r *sql.Rows) (*commit, error) {
+	commits, err := rows(tx, func(r *sql.Rows) (*commit, error) {
 		c := &commit{Entries: []Entry{}}
 		return c, r.Scan(&c.Seq, &c.Hash, &c.Digest, &c.User, &c.Device, &c.At, &c.Partial)
 	}, "SELECT seq, hash, digest, user, device, at, thinned FROM commits WHERE space = ? AND seq > ? ORDER BY seq LIMIT 500", a.space, after)
@@ -229,7 +239,7 @@ func (s *Server) changes(r *http.Request, c caller, a access) (any, error) {
 	}
 	total := 0
 	for i, m := range commits {
-		all, err := s.entries("space = ? AND seq = ? ORDER BY path", a.space, m.Seq)
+		all, err := rows(tx, scanEntry, "SELECT path, seq, base, del, blob, sig, owner FROM versions WHERE space = ? AND seq = ? ORDER BY path", a.space, m.Seq)
 		if err != nil {
 			return nil, err
 		}
@@ -247,12 +257,6 @@ func (s *Server) changes(r *http.Request, c caller, a access) (any, error) {
 		}
 	}
 	return map[string]any{"commits": commits, "last": last, "hash": head}, nil
-}
-
-// entries reads versions; the order within a commit is by path, which is the
-// order the digest is made in.
-func (s *Server) entries(where string, args ...any) ([]Entry, error) {
-	return rows(s.store.db, scanEntry, "SELECT path, seq, base, del, blob, sig, owner FROM versions WHERE "+where, args...)
 }
 
 func scanEntry(r *sql.Rows) (Entry, error) {
