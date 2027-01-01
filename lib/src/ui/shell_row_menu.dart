@@ -21,8 +21,10 @@ import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/menu_row.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/palette/command_features.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/reader_incognito.dart';
+import 'package:niman/src/ui/sheet_quick_actions.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// One entry of the tree-row menu.
@@ -79,35 +81,91 @@ Future<String?> showRowMenuSheet(
   Features features = const Features(),
   Rect? anchor,
 }) {
+  final groups = rowMenuGroups(
+    note,
+    isQuickNote: isQuickNote,
+    offersRecognize: offersRecognize,
+    offersSelect: offersSelect,
+    offersDeselect: offersDeselect,
+    offersProject: offersProject,
+    features: features,
+  );
+  // A phone's sheet has what it is opened for most over the rows, and Delete
+  // under them, in sight however long they are. A pointer's menu is the
+  // groups as they come.
+  final quick = pointerDense(Theme.of(context))
+      ? const <RowMenuEntry>[]
+      : _quickEntries(groups, note);
+  final rows = [
+    for (final group in groups.take(groups.length - 1))
+      [
+        for (final entry in group)
+          if (!quick.contains(entry)) entry,
+      ],
+  ].where((group) => group.isNotEmpty);
   return showActionSheet<String>(
     context,
     anchor: anchor,
-    items: (context) {
-      final theme = Theme.of(context);
-      return [
-        RowMenuHeader(note: note),
-        for (final (index, group) in rowMenuGroups(
-          note,
-          isQuickNote: isQuickNote,
-          offersRecognize: offersRecognize,
-          offersSelect: offersSelect,
-          offersDeselect: offersDeselect,
-          offersProject: offersProject,
-          features: features,
-        ).indexed) ...[
-          if (index > 0) const Divider(height: 1, indent: 16, endIndent: 16),
-          for (final entry in group)
-            ListTile(
-              key: entry.key,
-              leading: Icon(entry.icon),
-              title: Text(entry.label),
-              iconColor: entry.destructive ? theme.colorScheme.error : null,
-              textColor: entry.destructive ? theme.colorScheme.error : null,
-              onTap: () => Navigator.pop(context, entry.value),
-            ),
-        ],
-      ];
-    },
+    items: (context) => [
+      RowMenuHeader(note: note),
+      if (quick.isNotEmpty)
+        SheetQuickActions(
+          children: [
+            for (final entry in quick)
+              SheetQuickAction(
+                key: entry.key,
+                icon: entry.icon,
+                label: entry.label,
+                onTap: () => Navigator.pop(context, entry.value),
+              ),
+          ],
+        ),
+      for (final (index, group) in rows.indexed) ...[
+        if (index > 0) const _GroupDivider(),
+        for (final entry in group) _entryTile(context, entry),
+      ],
+    ],
+    footer: (context) => [
+      const _GroupDivider(),
+      for (final entry in groups.last) _entryTile(context, entry),
+    ],
+  );
+}
+
+/// The entries of [groups] a phone's sheet has over its rows: Select, the pin
+/// — a new note in a folder, a copy of a file with no pin — Rename and Move.
+List<RowMenuEntry> _quickEntries(List<List<RowMenuEntry>> groups, Note note) {
+  final entries = {
+    for (final group in groups)
+      for (final entry in group) entry.value: entry,
+  };
+  return [
+    ?entries[selectRowAction],
+    ?(note.isDir ? entries['note'] : entries['pin'] ?? entries['duplicate']),
+    ?entries['rename'],
+    ?entries['move'],
+  ];
+}
+
+/// The line between two groups of the sheet.
+final class _GroupDivider extends StatelessWidget {
+  const new();
+
+  @override
+  Widget build(BuildContext context) =>
+      const Divider(height: 1, indent: 16, endIndent: 16);
+}
+
+/// One entry of the sheet as a row, which answers with its action.
+Widget _entryTile(BuildContext context, RowMenuEntry entry) {
+  final error = entry.destructive ? Theme.of(context).colorScheme.error : null;
+  return ListTile(
+    key: entry.key,
+    leading: Icon(entry.icon),
+    title: Text(entry.label),
+    iconColor: error,
+    textColor: error,
+    onTap: () => Navigator.pop(context, entry.value),
   );
 }
 

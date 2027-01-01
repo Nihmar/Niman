@@ -63,14 +63,6 @@ void main() {
   Future<void> deleteRow(WidgetTester tester, String name) async {
     await tester.longPress(noteRow(name, offstage: true));
     await settle(tester);
-    await tester.scrollUntilVisible(
-      find.byKey(const Key('menu-delete')),
-      100,
-      scrollable: find.ancestor(
-        of: find.byKey(const Key('menu-delete')),
-        matching: find.byType(Scrollable),
-      ),
-    );
     await tester.tap(find.byKey(const Key('menu-delete')));
     await settle(tester);
   }
