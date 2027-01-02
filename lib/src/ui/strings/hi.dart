@@ -1488,6 +1488,14 @@ final class HindiStrings extends Strings {
   @override
   String get trayQuit => 'बंद करें';
   @override
+  String get keepOpenTitle => 'Niman को खुला रखें';
+  @override
+  String get keepOpenSubtitle =>
+      'एक स्थायी सूचना Android से कहती है कि वह Niman को बैकग्राउंड में '
+      'बंद न करे। इससे बैटरी थोड़ी ज़्यादा खर्च होती है।';
+  @override
+  String get keepOpenNotice => 'Niman खुला है';
+  @override
   String get closeToTrayTitle => 'ट्रे में बंद करें';
   @override
   String get closeToTraySubtitle =>

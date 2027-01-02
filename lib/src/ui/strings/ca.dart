@@ -1536,6 +1536,14 @@ final class CatalanStrings extends Strings {
   @override
   String get trayQuit => 'Surt';
   @override
+  String get keepOpenTitle => 'Mantén Niman obert';
+  @override
+  String get keepOpenSubtitle =>
+      'Una notificació fixa demana a Android que no tanqui Niman en segon '
+      'pla. Gasta una mica més de bateria.';
+  @override
+  String get keepOpenNotice => 'Niman és obert';
+  @override
   String get closeToTrayTitle => 'Tanca a l’àrea de notificació';
   @override
   String get closeToTraySubtitle =>

@@ -61,6 +61,15 @@ final class StoredAppPreferences implements AppPreferences {
   }
 
   @override
+  Future<bool> get keepOpen async => await (await _repo).keepOpen();
+
+  @override
+  Future<void> setKeepOpen({required bool enabled}) async {
+    _log.info('keep open: $enabled');
+    await (await _repo).setKeepOpen(enabled: enabled);
+  }
+
+  @override
   Future<PaperSize> get pdfPaper async =>
       PaperSize.fromName(await (await _repo).pdfPaper());
 

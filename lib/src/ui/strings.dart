@@ -818,6 +818,9 @@ final class AppStrings {
   static String get trayQuit => _s.trayQuit;
   static String get closeToTrayTitle => _s.closeToTrayTitle;
   static String get closeToTraySubtitle => _s.closeToTraySubtitle;
+  static String get keepOpenTitle => _s.keepOpenTitle;
+  static String get keepOpenSubtitle => _s.keepOpenSubtitle;
+  static String get keepOpenNotice => _s.keepOpenNotice;
   static String get shortcutNewTodo => _s.shortcutNewTodo;
   static String get shortcutNewNote => _s.shortcutNewNote;
   static String get shortcutNewList => _s.shortcutNewList;

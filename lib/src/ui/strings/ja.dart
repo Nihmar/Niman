@@ -1358,6 +1358,13 @@ final class JapaneseStrings extends Strings {
   @override
   String get trayQuit => '終了';
   @override
+  String get keepOpenTitle => 'Niman を開いたままにする';
+  @override
+  String get keepOpenSubtitle =>
+      '常駐の通知で、バックグラウンドの Niman を閉じないよう Android に求めます。電池の消費が少し増えます。';
+  @override
+  String get keepOpenNotice => 'Niman は開いています';
+  @override
   String get closeToTrayTitle => '閉じるとトレイに入れる';
   @override
   String get closeToTraySubtitle =>

@@ -33,6 +33,13 @@ abstract interface class AppPreferences {
   /// Sets (and persists) the close-to-tray choice.
   Future<void> setCloseToTray({required bool enabled});
 
+  /// Whether a fixed notification keeps Niman open in the background (default
+  /// off); Android only.
+  Future<bool> get keepOpen;
+
+  /// Sets (and persists) the keep-open choice.
+  Future<void> setKeepOpen({required bool enabled});
+
   /// The paper a PDF export is printed on (#1285), [PaperSize.a4] until
   /// another is picked; app-wide, as the printer is the machine's.
   Future<PaperSize> get pdfPaper;

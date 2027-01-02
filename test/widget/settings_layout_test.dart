@@ -3,6 +3,7 @@
 // choices is a row showing its current value, changed in a dialog.
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -214,6 +215,26 @@ void main() {
     expect(find.text(AppStrings.settingsSectionUpdates), findsOne);
     expect(find.text('${AppStrings.versionTitle} 1.2.3'), findsOne);
   });
+
+  testWidgets('Android can keep Niman open, and no other platform says so', (
+    tester,
+  ) async {
+    await pump(tester);
+    await openArea(tester, const Key('settings-area-general'));
+    final row = find.descendant(
+      of: find.byKey(SettingsKeys.keepOpen),
+      matching: find.byType(Switch),
+    );
+    if (defaultTargetPlatform != TargetPlatform.android) {
+      expect(row, findsNothing);
+      return;
+    }
+    expect(tester.widget<Switch>(row).value, isFalse, reason: 'as shipped');
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Switch>(row).value, isTrue);
+    expect(controller.keepOpenValue, isTrue);
+  }, variant: TargetPlatformVariant.all());
 
   testWidgets('no setting is a SegmentedButton any more', (tester) async {
     // The inline segmented blocks are what made the screen a wall: each

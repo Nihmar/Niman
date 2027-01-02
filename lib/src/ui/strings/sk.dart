@@ -1546,6 +1546,14 @@ final class SlovakStrings extends Strings {
   @override
   String get trayQuit => 'Ukončiť';
   @override
+  String get keepOpenTitle => 'Nechať Niman otvorený';
+  @override
+  String get keepOpenSubtitle =>
+      'Stále upozornenie žiada Android, aby Niman na pozadí nezatváral. '
+      'Spotrebuje to o niečo viac batérie.';
+  @override
+  String get keepOpenNotice => 'Niman je otvorený';
+  @override
   String get closeToTrayTitle => 'Zavrieť do oblasti upozornení';
   @override
   String get closeToTraySubtitle =>

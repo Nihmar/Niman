@@ -74,8 +74,8 @@ class WorkBridge(private val activity: Activity) : MethodChannel.MethodCallHandl
         }
     }
 
-    /** The service runs without the permission too, but nobody sees it. */
-    private fun askToNotify() {
+    /** A service runs without the permission too, but nobody sees it. */
+    fun askToNotify() {
         if (asked || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         asked = true
         val permission = Manifest.permission.POST_NOTIFICATIONS

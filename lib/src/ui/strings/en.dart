@@ -1508,6 +1508,14 @@ final class EnglishStrings extends Strings {
   @override
   String get trayQuit => 'Quit';
   @override
+  String get keepOpenTitle => 'Keep Niman open';
+  @override
+  String get keepOpenSubtitle =>
+      'A fixed notification asks Android not to close Niman in the '
+      'background. It uses a little more battery.';
+  @override
+  String get keepOpenNotice => 'Niman is open';
+  @override
   String get closeToTrayTitle => 'Close to the tray';
   @override
   String get closeToTraySubtitle =>

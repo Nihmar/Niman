@@ -407,8 +407,9 @@ The app's own settings are the same for every library of the device.
 ### General
 
 **Settings → General** holds the app's language, *Close to the tray* on Linux
-and Windows (default on: the window's × hides Niman and leaves it running), and
-the [updates](#updates), under a line that says the version installed.
+and Windows (default on: the window's × hides Niman and leaves it running),
+[*Keep Niman open*](platforms.md#android) on Android (default off), and the
+[updates](#updates), under a line that says the version installed.
 
 ### Help and info
 

@@ -687,6 +687,7 @@ final _everyRow = <Key>{
   SettingsKeys.weekStart,
   SettingsKeys.uiTextScale,
   SettingsKeys.closeToTray,
+  SettingsKeys.keepOpen,
   SettingsKeys.treeBoxes,
   SettingsKeys.holidays,
   SettingsKeys.holidayMotion,

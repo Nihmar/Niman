@@ -1341,6 +1341,12 @@ final class ChineseStrings extends Strings {
   @override
   String get trayQuit => '退出';
   @override
+  String get keepOpenTitle => '让 Niman 保持打开';
+  @override
+  String get keepOpenSubtitle => '一条常驻通知会请 Android 不要在后台关闭 Niman。会多用一点电量。';
+  @override
+  String get keepOpenNotice => 'Niman 已打开';
+  @override
   String get closeToTrayTitle => '关闭到托盘';
   @override
   String get closeToTraySubtitle => '窗口的 × 会隐藏 Niman 并让它继续运行，提醒仍会响。退出请用托盘菜单。';

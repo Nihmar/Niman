@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/close_to_tray.dart';
+import 'package:niman/src/ui/keep_open.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_rows.dart';
@@ -30,6 +31,7 @@ final class SettingsGeneralScreen extends StatefulWidget {
 final class _SettingsGeneralScreenState extends State<SettingsGeneralScreen> {
   AppLanguage _language = AppLanguage.system;
   bool _closeToTray = true;
+  bool _keepOpen = false;
 
   @override
   void initState() {
@@ -41,10 +43,12 @@ final class _SettingsGeneralScreenState extends State<SettingsGeneralScreen> {
     final settings = widget.controller.appSettings;
     final language = await settings.language;
     final closeToTray = await settings.closeToTray;
+    final keepOpen = await settings.keepOpen;
     if (!mounted) return;
     setState(() {
       _language = language;
       _closeToTray = closeToTray;
+      _keepOpen = keepOpen;
     });
   }
 
@@ -70,6 +74,8 @@ final class _SettingsGeneralScreenState extends State<SettingsGeneralScreen> {
     if (language == null) return;
     await widget.controller.appSettings.setLanguage(language);
     AppLanguages.choice = language;
+    // The notification speaks it too.
+    if (_keepOpen) unawaited(KeepOpen.apply(enabled: true));
     if (mounted) setState(() => _language = language);
   }
 
@@ -77,6 +83,12 @@ final class _SettingsGeneralScreenState extends State<SettingsGeneralScreen> {
     await widget.controller.appSettings.setCloseToTray(enabled: enabled);
     CloseToTray.enabled.value = enabled;
     if (mounted) setState(() => _closeToTray = enabled);
+  }
+
+  Future<void> _setKeepOpen({required bool enabled}) async {
+    await widget.controller.appSettings.setKeepOpen(enabled: enabled);
+    unawaited(KeepOpen.apply(enabled: enabled, ask: enabled));
+    if (mounted) setState(() => _keepOpen = enabled);
   }
 
   @override
@@ -107,6 +119,16 @@ final class _SettingsGeneralScreenState extends State<SettingsGeneralScreen> {
                 value: _closeToTray,
                 onChanged: (value) =>
                     unawaited(_setCloseToTray(enabled: value)),
+              ),
+            ),
+          if (KeepOpen.offered)
+            HighlightRow(
+              key: SettingsKeys.keepOpen,
+              child: SettingsSwitchRow(
+                title: AppStrings.keepOpenTitle,
+                description: AppStrings.keepOpenSubtitle,
+                value: _keepOpen,
+                onChanged: (value) => unawaited(_setKeepOpen(enabled: value)),
               ),
             ),
           SettingsUpdatesSection(controller: widget.controller),

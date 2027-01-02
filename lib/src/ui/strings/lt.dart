@@ -1548,6 +1548,14 @@ final class LithuanianStrings extends Strings {
   @override
   String get trayQuit => 'Baigti';
   @override
+  String get keepOpenTitle => 'Laikyti Niman atvertą';
+  @override
+  String get keepOpenSubtitle =>
+      'Nuolatinis pranešimas prašo „Android“ neužverti Niman fone. Tai '
+      'naudoja šiek tiek daugiau baterijos.';
+  @override
+  String get keepOpenNotice => 'Niman atverta';
+  @override
   String get closeToTrayTitle => 'Užverti į dėklą';
   @override
   String get closeToTraySubtitle =>

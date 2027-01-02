@@ -74,6 +74,21 @@ class $AppSettingsTable extends AppSettings
     ),
     defaultValue: const Constant(true),
   );
+  static const VerificationMeta _keepOpenMeta = const VerificationMeta(
+    'keepOpen',
+  );
+  @override
+  late final GeneratedColumn<bool> keepOpen = GeneratedColumn<bool>(
+    'keep_open',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("keep_open" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _lastUpdateCheckMsMeta = const VerificationMeta(
     'lastUpdateCheckMs',
   );
@@ -262,6 +277,7 @@ class $AppSettingsTable extends AppSettings
     debugLogsEnabled,
     autoUpdateEnabled,
     closeToTray,
+    keepOpen,
     lastUpdateCheckMs,
     language,
     themeBrightness,
@@ -327,6 +343,12 @@ class $AppSettingsTable extends AppSettings
           data['close_to_tray']!,
           _closeToTrayMeta,
         ),
+      );
+    }
+    if (data.containsKey('keep_open')) {
+      context.handle(
+        _keepOpenMeta,
+        keepOpen.isAcceptableOrUnknown(data['keep_open']!, _keepOpenMeta),
       );
     }
     if (data.containsKey('last_update_check_ms')) {
@@ -472,6 +494,10 @@ class $AppSettingsTable extends AppSettings
         DriftSqlType.bool,
         data['${effectivePrefix}close_to_tray'],
       )!,
+      keepOpen: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}keep_open'],
+      )!,
       lastUpdateCheckMs: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}last_update_check_ms'],
@@ -566,6 +592,10 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
   /// back. The tray's Quit, and the × with this off, quit for real.
   final bool closeToTray;
 
+  /// Whether a fixed notification keeps Niman open in the background, on
+  /// Android; off until asked for.
+  final bool keepOpen;
+
   /// Last update-check time, milliseconds since epoch; null until the
   /// first check runs (issue #81).
   final int? lastUpdateCheckMs;
@@ -651,6 +681,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     required this.debugLogsEnabled,
     required this.autoUpdateEnabled,
     required this.closeToTray,
+    required this.keepOpen,
     this.lastUpdateCheckMs,
     required this.language,
     required this.themeBrightness,
@@ -677,6 +708,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     map['debug_logs_enabled'] = Variable<bool>(debugLogsEnabled);
     map['auto_update_enabled'] = Variable<bool>(autoUpdateEnabled);
     map['close_to_tray'] = Variable<bool>(closeToTray);
+    map['keep_open'] = Variable<bool>(keepOpen);
     if (!nullToAbsent || lastUpdateCheckMs != null) {
       map['last_update_check_ms'] = Variable<int>(lastUpdateCheckMs);
     }
@@ -716,6 +748,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       debugLogsEnabled: Value(debugLogsEnabled),
       autoUpdateEnabled: Value(autoUpdateEnabled),
       closeToTray: Value(closeToTray),
+      keepOpen: Value(keepOpen),
       lastUpdateCheckMs: lastUpdateCheckMs == null && nullToAbsent
           ? const Value.absent()
           : Value(lastUpdateCheckMs),
@@ -757,6 +790,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       debugLogsEnabled: serializer.fromJson<bool>(json['debugLogsEnabled']),
       autoUpdateEnabled: serializer.fromJson<bool>(json['autoUpdateEnabled']),
       closeToTray: serializer.fromJson<bool>(json['closeToTray']),
+      keepOpen: serializer.fromJson<bool>(json['keepOpen']),
       lastUpdateCheckMs: serializer.fromJson<int?>(json['lastUpdateCheckMs']),
       language: serializer.fromJson<String>(json['language']),
       themeBrightness: serializer.fromJson<String>(json['themeBrightness']),
@@ -789,6 +823,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       'debugLogsEnabled': serializer.toJson<bool>(debugLogsEnabled),
       'autoUpdateEnabled': serializer.toJson<bool>(autoUpdateEnabled),
       'closeToTray': serializer.toJson<bool>(closeToTray),
+      'keepOpen': serializer.toJson<bool>(keepOpen),
       'lastUpdateCheckMs': serializer.toJson<int?>(lastUpdateCheckMs),
       'language': serializer.toJson<String>(language),
       'themeBrightness': serializer.toJson<String>(themeBrightness),
@@ -813,6 +848,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     bool? debugLogsEnabled,
     bool? autoUpdateEnabled,
     bool? closeToTray,
+    bool? keepOpen,
     Value<int?> lastUpdateCheckMs = const Value.absent(),
     String? language,
     String? themeBrightness,
@@ -834,6 +870,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     debugLogsEnabled: debugLogsEnabled ?? this.debugLogsEnabled,
     autoUpdateEnabled: autoUpdateEnabled ?? this.autoUpdateEnabled,
     closeToTray: closeToTray ?? this.closeToTray,
+    keepOpen: keepOpen ?? this.keepOpen,
     lastUpdateCheckMs: lastUpdateCheckMs.present
         ? lastUpdateCheckMs.value
         : this.lastUpdateCheckMs,
@@ -873,6 +910,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
       closeToTray: data.closeToTray.present
           ? data.closeToTray.value
           : this.closeToTray,
+      keepOpen: data.keepOpen.present ? data.keepOpen.value : this.keepOpen,
       lastUpdateCheckMs: data.lastUpdateCheckMs.present
           ? data.lastUpdateCheckMs.value
           : this.lastUpdateCheckMs,
@@ -915,6 +953,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           ..write('debugLogsEnabled: $debugLogsEnabled, ')
           ..write('autoUpdateEnabled: $autoUpdateEnabled, ')
           ..write('closeToTray: $closeToTray, ')
+          ..write('keepOpen: $keepOpen, ')
           ..write('lastUpdateCheckMs: $lastUpdateCheckMs, ')
           ..write('language: $language, ')
           ..write('themeBrightness: $themeBrightness, ')
@@ -935,12 +974,13 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     libraryPath,
     debugLogsEnabled,
     autoUpdateEnabled,
     closeToTray,
+    keepOpen,
     lastUpdateCheckMs,
     language,
     themeBrightness,
@@ -956,7 +996,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
     tourStep,
     tourOffer,
     pdfPaper,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -966,6 +1006,7 @@ class AppSetting extends DataClass implements Insertable<AppSetting> {
           other.debugLogsEnabled == this.debugLogsEnabled &&
           other.autoUpdateEnabled == this.autoUpdateEnabled &&
           other.closeToTray == this.closeToTray &&
+          other.keepOpen == this.keepOpen &&
           other.lastUpdateCheckMs == this.lastUpdateCheckMs &&
           other.language == this.language &&
           other.themeBrightness == this.themeBrightness &&
@@ -989,6 +1030,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
   final Value<bool> debugLogsEnabled;
   final Value<bool> autoUpdateEnabled;
   final Value<bool> closeToTray;
+  final Value<bool> keepOpen;
   final Value<int?> lastUpdateCheckMs;
   final Value<String> language;
   final Value<String> themeBrightness;
@@ -1010,6 +1052,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.debugLogsEnabled = const Value.absent(),
     this.autoUpdateEnabled = const Value.absent(),
     this.closeToTray = const Value.absent(),
+    this.keepOpen = const Value.absent(),
     this.lastUpdateCheckMs = const Value.absent(),
     this.language = const Value.absent(),
     this.themeBrightness = const Value.absent(),
@@ -1032,6 +1075,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     this.debugLogsEnabled = const Value.absent(),
     this.autoUpdateEnabled = const Value.absent(),
     this.closeToTray = const Value.absent(),
+    this.keepOpen = const Value.absent(),
     this.lastUpdateCheckMs = const Value.absent(),
     this.language = const Value.absent(),
     this.themeBrightness = const Value.absent(),
@@ -1054,6 +1098,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Expression<bool>? debugLogsEnabled,
     Expression<bool>? autoUpdateEnabled,
     Expression<bool>? closeToTray,
+    Expression<bool>? keepOpen,
     Expression<int>? lastUpdateCheckMs,
     Expression<String>? language,
     Expression<String>? themeBrightness,
@@ -1076,6 +1121,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       if (debugLogsEnabled != null) 'debug_logs_enabled': debugLogsEnabled,
       if (autoUpdateEnabled != null) 'auto_update_enabled': autoUpdateEnabled,
       if (closeToTray != null) 'close_to_tray': closeToTray,
+      if (keepOpen != null) 'keep_open': keepOpen,
       if (lastUpdateCheckMs != null) 'last_update_check_ms': lastUpdateCheckMs,
       if (language != null) 'language': language,
       if (themeBrightness != null) 'theme_brightness': themeBrightness,
@@ -1102,6 +1148,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     Value<bool>? debugLogsEnabled,
     Value<bool>? autoUpdateEnabled,
     Value<bool>? closeToTray,
+    Value<bool>? keepOpen,
     Value<int?>? lastUpdateCheckMs,
     Value<String>? language,
     Value<String>? themeBrightness,
@@ -1124,6 +1171,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
       debugLogsEnabled: debugLogsEnabled ?? this.debugLogsEnabled,
       autoUpdateEnabled: autoUpdateEnabled ?? this.autoUpdateEnabled,
       closeToTray: closeToTray ?? this.closeToTray,
+      keepOpen: keepOpen ?? this.keepOpen,
       lastUpdateCheckMs: lastUpdateCheckMs ?? this.lastUpdateCheckMs,
       language: language ?? this.language,
       themeBrightness: themeBrightness ?? this.themeBrightness,
@@ -1160,6 +1208,9 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
     }
     if (closeToTray.present) {
       map['close_to_tray'] = Variable<bool>(closeToTray.value);
+    }
+    if (keepOpen.present) {
+      map['keep_open'] = Variable<bool>(keepOpen.value);
     }
     if (lastUpdateCheckMs.present) {
       map['last_update_check_ms'] = Variable<int>(lastUpdateCheckMs.value);
@@ -1221,6 +1272,7 @@ class AppSettingsCompanion extends UpdateCompanion<AppSetting> {
           ..write('debugLogsEnabled: $debugLogsEnabled, ')
           ..write('autoUpdateEnabled: $autoUpdateEnabled, ')
           ..write('closeToTray: $closeToTray, ')
+          ..write('keepOpen: $keepOpen, ')
           ..write('lastUpdateCheckMs: $lastUpdateCheckMs, ')
           ..write('language: $language, ')
           ..write('themeBrightness: $themeBrightness, ')
@@ -5562,6 +5614,7 @@ typedef $$AppSettingsTableCreateCompanionBuilder =
       Value<bool> debugLogsEnabled,
       Value<bool> autoUpdateEnabled,
       Value<bool> closeToTray,
+      Value<bool> keepOpen,
       Value<int?> lastUpdateCheckMs,
       Value<String> language,
       Value<String> themeBrightness,
@@ -5585,6 +5638,7 @@ typedef $$AppSettingsTableUpdateCompanionBuilder =
       Value<bool> debugLogsEnabled,
       Value<bool> autoUpdateEnabled,
       Value<bool> closeToTray,
+      Value<bool> keepOpen,
       Value<int?> lastUpdateCheckMs,
       Value<String> language,
       Value<String> themeBrightness,
@@ -5633,6 +5687,11 @@ class $$AppSettingsTableFilterComposer
 
   ColumnFilters<bool> get closeToTray => $composableBuilder(
     column: $table.closeToTray,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get keepOpen => $composableBuilder(
+    column: $table.keepOpen,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -5746,6 +5805,11 @@ class $$AppSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get keepOpen => $composableBuilder(
+    column: $table.keepOpen,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get lastUpdateCheckMs => $composableBuilder(
     column: $table.lastUpdateCheckMs,
     builder: (column) => ColumnOrderings(column),
@@ -5854,6 +5918,9 @@ class $$AppSettingsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<bool> get keepOpen =>
+      $composableBuilder(column: $table.keepOpen, builder: (column) => column);
+
   GeneratedColumn<int> get lastUpdateCheckMs => $composableBuilder(
     column: $table.lastUpdateCheckMs,
     builder: (column) => column,
@@ -5952,6 +6019,7 @@ class $$AppSettingsTableTableManager
                 Value<bool> debugLogsEnabled = const Value.absent(),
                 Value<bool> autoUpdateEnabled = const Value.absent(),
                 Value<bool> closeToTray = const Value.absent(),
+                Value<bool> keepOpen = const Value.absent(),
                 Value<int?> lastUpdateCheckMs = const Value.absent(),
                 Value<String> language = const Value.absent(),
                 Value<String> themeBrightness = const Value.absent(),
@@ -5973,6 +6041,7 @@ class $$AppSettingsTableTableManager
                 debugLogsEnabled: debugLogsEnabled,
                 autoUpdateEnabled: autoUpdateEnabled,
                 closeToTray: closeToTray,
+                keepOpen: keepOpen,
                 lastUpdateCheckMs: lastUpdateCheckMs,
                 language: language,
                 themeBrightness: themeBrightness,
@@ -5996,6 +6065,7 @@ class $$AppSettingsTableTableManager
                 Value<bool> debugLogsEnabled = const Value.absent(),
                 Value<bool> autoUpdateEnabled = const Value.absent(),
                 Value<bool> closeToTray = const Value.absent(),
+                Value<bool> keepOpen = const Value.absent(),
                 Value<int?> lastUpdateCheckMs = const Value.absent(),
                 Value<String> language = const Value.absent(),
                 Value<String> themeBrightness = const Value.absent(),
@@ -6017,6 +6087,7 @@ class $$AppSettingsTableTableManager
                 debugLogsEnabled: debugLogsEnabled,
                 autoUpdateEnabled: autoUpdateEnabled,
                 closeToTray: closeToTray,
+                keepOpen: keepOpen,
                 lastUpdateCheckMs: lastUpdateCheckMs,
                 language: language,
                 themeBrightness: themeBrightness,

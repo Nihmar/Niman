@@ -50,6 +50,11 @@ class AppSettings extends Table {
   BoolColumn get closeToTray =>
       boolean().named('close_to_tray').withDefault(const Constant(true))();
 
+  /// Whether a fixed notification keeps Niman open in the background, on
+  /// Android; off until asked for.
+  BoolColumn get keepOpen =>
+      boolean().named('keep_open').withDefault(const Constant(false))();
+
   /// Last update-check time, milliseconds since epoch; null until the
   /// first check runs (issue #81).
   IntColumn get lastUpdateCheckMs =>
@@ -459,7 +464,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 36;
+  int get schemaVersion => 37;
 
   /// The index that makes a custom theme's name unique without regard to
   /// case, and the name it answers to (issue #269).
@@ -819,14 +824,10 @@ class AppDatabase extends _$AppDatabase {
           // one with them.
           await m.createTable(syncPendingDownloads);
         }
-        if (from < 34 &&
-            !(await _columnsOf('app_settings')).contains('pdf_paper')) {
+        if (from < 34) {
           // The PDF export's paper (#1285): A4, as every export was printed
           // on before there was a choice.
-          await m.database.customStatement(
-            'ALTER TABLE app_settings ADD COLUMN pdf_paper '
-            "TEXT NOT NULL DEFAULT 'a4'",
-          );
+          await _addSetting('pdf_paper', "TEXT NOT NULL DEFAULT 'a4'");
         }
         if (from < 35 && !await _hasTable('sync_folders')) {
           // What a full sync listed of each remote folder (#1492), so an
@@ -834,11 +835,15 @@ class AppDatabase extends _$AppDatabase {
           // v22 the sync tables were just made, this one with them.
           await m.createTable(syncFolders);
         }
-        if (from < 36 &&
-            !(await _columnsOf('app_settings')).contains('holidays')) {
+        if (from < 36) {
           // The holiday decorations' choices: null, all as shipped.
-          await m.database.customStatement(
-            'ALTER TABLE app_settings ADD COLUMN holidays TEXT',
+          await _addSetting('holidays', 'TEXT');
+        }
+        if (from < 37) {
+          // Keep Niman open: off, as shipped.
+          await _addSetting(
+            'keep_open',
+            'INTEGER NOT NULL DEFAULT 0 CHECK (keep_open IN (0, 1))',
           );
         }
         // The whole chain is in the file now, with the number that says so
@@ -958,6 +963,13 @@ class AppDatabase extends _$AppDatabase {
   Future<Set<String>> _columnsOf(String table) async {
     final rows = await customSelect('PRAGMA table_info($table)').get();
     return <String>{for (final row in rows) row.read<String>('name')};
+  }
+
+  /// Adds the column [name] to `app_settings`, unless the file has it: a
+  /// database two builds shared may.
+  Future<void> _addSetting(String name, String type) async {
+    if ((await _columnsOf('app_settings')).contains(name)) return;
+    await customStatement('ALTER TABLE app_settings ADD COLUMN $name $type');
   }
 
   /// The unique index on a custom theme's name, for both the database

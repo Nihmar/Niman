@@ -1532,6 +1532,14 @@ final class BulgarianStrings extends Strings {
   @override
   String get trayQuit => 'Изход';
   @override
+  String get keepOpenTitle => 'Задържане на Niman отворен';
+  @override
+  String get keepOpenSubtitle =>
+      'Постоянно известие моли Android да не затваря Niman във фонов '
+      'режим. Използва малко повече батерия.';
+  @override
+  String get keepOpenNotice => 'Niman е отворен';
+  @override
   String get closeToTrayTitle => 'Затваряне в областта за известия';
   @override
   String get closeToTraySubtitle =>

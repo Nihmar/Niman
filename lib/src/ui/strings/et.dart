@@ -1503,6 +1503,14 @@ final class EstonianStrings extends Strings {
   @override
   String get trayQuit => 'Välju';
   @override
+  String get keepOpenTitle => 'Hoia Niman avatuna';
+  @override
+  String get keepOpenSubtitle =>
+      'Püsiv teavitus palub Androidil Nimanit taustal mitte sulgeda. See '
+      'kulutab veidi rohkem akut.';
+  @override
+  String get keepOpenNotice => 'Niman on avatud';
+  @override
   String get closeToTrayTitle => 'Sule teavitusalale';
   @override
   String get closeToTraySubtitle =>

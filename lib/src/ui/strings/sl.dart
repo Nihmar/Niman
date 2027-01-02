@@ -1532,6 +1532,14 @@ final class SlovenianStrings extends Strings {
   @override
   String get trayQuit => 'Končaj';
   @override
+  String get keepOpenTitle => 'Ohrani Niman odprt';
+  @override
+  String get keepOpenSubtitle =>
+      'Stalno obvestilo prosi Android, naj Nimana v ozadju ne zapre. '
+      'Porabi nekoliko več baterije.';
+  @override
+  String get keepOpenNotice => 'Niman je odprt';
+  @override
   String get closeToTrayTitle => 'Zapri v vrstico z obvestili';
   @override
   String get closeToTraySubtitle =>

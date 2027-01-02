@@ -1535,6 +1535,14 @@ final class MacedonianStrings extends Strings {
   @override
   String get trayQuit => 'Излези';
   @override
+  String get keepOpenTitle => 'Држи го Niman отворен';
+  @override
+  String get keepOpenSubtitle =>
+      'Постојано известување бара од Android да не го затвора Niman во '
+      'заднина. Троши малку повеќе батерија.';
+  @override
+  String get keepOpenNotice => 'Niman е отворен';
+  @override
   String get closeToTrayTitle => 'Затвори во лентата со известувања';
   @override
   String get closeToTraySubtitle =>

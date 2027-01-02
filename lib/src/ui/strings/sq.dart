@@ -1519,6 +1519,14 @@ final class AlbanianStrings extends Strings {
   @override
   String get trayQuit => 'Dil';
   @override
+  String get keepOpenTitle => 'Mbaje Niman hapur';
+  @override
+  String get keepOpenSubtitle =>
+      'Një njoftim i përhershëm i kërkon Android-it të mos e mbyllë Niman '
+      'në sfond. Përdor pak më shumë bateri.';
+  @override
+  String get keepOpenNotice => 'Niman është i hapur';
+  @override
   String get closeToTrayTitle => 'Mbyll në zonën e njoftimeve';
   @override
   String get closeToTraySubtitle =>

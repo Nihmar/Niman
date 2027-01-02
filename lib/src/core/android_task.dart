@@ -37,3 +37,27 @@ Future<void> moveTaskToBack() async {
     // An engine without the activity's channels: there is nothing to move.
   }
 }
+
+/// Keeps the app's process with a fixed notification that says [notice], of
+/// the category named [channel]; with a null [notice], stops. With [ask] the
+/// user is asked for the permission to show notifications. False where the
+/// system refused it, and elsewhere than Android.
+Future<bool> keepTaskOpen(
+  String? notice, {
+  required String channel,
+  bool ask = false,
+}) async {
+  if (!Platform.isAndroid) return false;
+  try {
+    return await _channel.invokeMethod<bool>('keepOpen', {
+          'notice': notice,
+          'channel': channel,
+          'ask': ask,
+        }) ??
+        false;
+  } on PlatformException {
+    return false;
+  } on MissingPluginException {
+    return false;
+  }
+}

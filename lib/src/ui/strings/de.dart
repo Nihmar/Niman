@@ -1559,6 +1559,14 @@ final class GermanStrings extends Strings {
   @override
   String get trayQuit => 'Beenden';
   @override
+  String get keepOpenTitle => 'Niman geöffnet halten';
+  @override
+  String get keepOpenSubtitle =>
+      'Eine feste Benachrichtigung bittet Android, Niman im Hintergrund '
+      'nicht zu schließen. Das braucht etwas mehr Akku.';
+  @override
+  String get keepOpenNotice => 'Niman ist geöffnet';
+  @override
   String get closeToTrayTitle => 'In den Infobereich schließen';
   @override
   String get closeToTraySubtitle =>

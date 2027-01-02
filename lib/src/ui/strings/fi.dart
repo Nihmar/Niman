@@ -1518,6 +1518,14 @@ final class FinnishStrings extends Strings {
   @override
   String get trayQuit => 'Lopeta';
   @override
+  String get keepOpenTitle => 'Pidä Niman auki';
+  @override
+  String get keepOpenSubtitle =>
+      'Kiinteä ilmoitus pyytää Androidia olemaan sulkematta Nimania '
+      'taustalla. Se kuluttaa hieman enemmän akkua.';
+  @override
+  String get keepOpenNotice => 'Niman on auki';
+  @override
   String get closeToTrayTitle => 'Sulje ilmoitusalueelle';
   @override
   String get closeToTraySubtitle =>

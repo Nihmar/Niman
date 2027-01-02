@@ -1574,6 +1574,14 @@ final class UkrainianStrings extends Strings {
   @override
   String get trayQuit => 'Вийти';
   @override
+  String get keepOpenTitle => 'Тримати Niman відкритим';
+  @override
+  String get keepOpenSubtitle =>
+      'Постійне сповіщення просить Android не закривати Niman у фоновому '
+      'режимі. Це витрачає трохи більше заряду.';
+  @override
+  String get keepOpenNotice => 'Niman відкрито';
+  @override
   String get closeToTrayTitle => 'Закривати в область повідомлень';
   @override
   String get closeToTraySubtitle =>

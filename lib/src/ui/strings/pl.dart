@@ -1590,6 +1590,14 @@ final class PolishStrings extends Strings {
   @override
   String get trayQuit => 'Zakończ';
   @override
+  String get keepOpenTitle => 'Nie zamykaj Nimana';
+  @override
+  String get keepOpenSubtitle =>
+      'Stałe powiadomienie prosi Androida, by nie zamykał Nimana w tle. '
+      'Zużywa to trochę więcej baterii.';
+  @override
+  String get keepOpenNotice => 'Niman jest otwarty';
+  @override
   String get closeToTrayTitle => 'Zamknij do zasobnika';
   @override
   String get closeToTraySubtitle =>

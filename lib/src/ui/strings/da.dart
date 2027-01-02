@@ -1515,6 +1515,14 @@ final class DanishStrings extends Strings {
   @override
   String get trayQuit => 'Afslut';
   @override
+  String get keepOpenTitle => 'Hold Niman åben';
+  @override
+  String get keepOpenSubtitle =>
+      'En fast notifikation beder Android om ikke at lukke Niman i '
+      'baggrunden. Det bruger lidt mere batteri.';
+  @override
+  String get keepOpenNotice => 'Niman er åben';
+  @override
   String get closeToTrayTitle => 'Luk til bakken';
   @override
   String get closeToTraySubtitle =>

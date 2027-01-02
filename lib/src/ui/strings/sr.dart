@@ -1571,6 +1571,14 @@ final class SerbianStrings extends Strings {
   @override
   String get trayQuit => 'Изађи';
   @override
+  String get keepOpenTitle => 'Држи Niman отвореним';
+  @override
+  String get keepOpenSubtitle =>
+      'Стално обавештење тражи од Android-а да не затвара Niman у '
+      'позадини. Троши мало више батерије.';
+  @override
+  String get keepOpenNotice => 'Niman је отворен';
+  @override
   String get closeToTrayTitle => 'Затвори у траку обавештења';
   @override
   String get closeToTraySubtitle =>
