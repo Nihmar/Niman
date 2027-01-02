@@ -6,6 +6,16 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.6.6] - 2027-01-02
+
+For the phones that close Niman while you are elsewhere.
+
+**Projects are still under heavy development:** how they work may change in
+future updates.
+
+### Added
+- **Android** (#1691): **Keep Niman open**, in *Settings → General*, off until you turn it on. A fixed notification asks Android not to close Niman in the background. It uses a little more battery, the sync still waits for Niman to be on screen, and a phone with a strict battery manager may close it all the same: the debug log says why.
+
 ## [0.6.5] - 2027-01-02
 
 Less to wait for when Niman starts, and a new task one tap away.
