@@ -6,6 +6,41 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.6.8] - 2027-01-02
+
+The books you have twice, and a desktop made for the pointer.
+
+**Duplicates**, in Books, lists the books your library has more than once:
+identical files, and the ones that look like one book by their identifier or by
+their title and author, in different formats too. You choose which to keep, and
+the others go to the trash.
+
+On Linux, Windows and macOS, menus, dialogs and pickers are sized for the
+pointer. Phones and tablets keep what they had.
+
+**Projects are still under heavy development:** how they work may change in
+future updates.
+
+### Added
+- **Books** (#1696): **Duplicates**, under the read states; on a phone it is the last chip of their row. **Keep one** asks first, and says what cannot pass to the book you keep. Links, notes, highlights and tasks follow it, and one **Undo** brings everything back. It needs the library's trash on.
+- **Books** (#1696): **Not duplicates** takes a group off the list, here and on the devices you sync with.
+
+### Changed
+- **Attachments** (#1696): **Keep one** is quicker in a library with many saved web pages, where it could take minutes on a phone.
+- **Desktop** (#1695): dialogs are panels and buttons are rectangles, as in the Settings window, and a new event opens beside its button.
+- **Desktop** (#1695): the right-click menu in Notes puts opening first and shows the keys, with **New** and **Copy** as submenus on a file.
+- **Desktop** (#1695): **Move** shows the tree of the folders, opened where the file is.
+- **Desktop** (#1695): a bar under the note has the words, links, tasks and the saved state, and the switch **Source**, **WYSIWYG** and **Read**, which replaces the eye.
+- **Desktop** (#1695): an empty pane lists what you can open with its keys, and the recent notes. A kanban board in a narrow pane keeps its columns side by side.
+- **Settings** (#1695): on a computer, a value picked from a list is a drop-down field.
+
+### Fixed
+- **Settings** (#1694): `Esc` with a drop-down open closes the drop-down, not the whole window.
+- **Editor** (#1694): in a table, the cells after a formula stay in their columns.
+- **Journal** (#1694): the time of an event stays on one line.
+- **Home** (#1694): the *Today's journal* tile shows the text of the entry, not its Markdown.
+- **Notes** (#1694): *Pin to home widget* is offered on Android alone, the only platform that has it.
+
 ## [0.6.7] - 2027-01-02
 
 A debug log that says how quick Niman feels.
