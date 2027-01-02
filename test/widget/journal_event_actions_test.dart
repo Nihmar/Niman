@@ -656,7 +656,9 @@ void main() {
       expect(find.textContaining('19 October'), findsWidgets);
       // This and following may change the rule.
       expect(
-        tester.widget<TextButton>(key('calendar-event-dialog-repeat')).onPressed,
+        tester
+            .widget<TextButton>(key('calendar-event-dialog-repeat'))
+            .onPressed,
         isNotNull,
       );
 

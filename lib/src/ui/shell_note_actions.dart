@@ -592,20 +592,18 @@ final class ShellNoteActions {
     );
   }
 
-  /// The view controls in [pane]'s status row (T-PP-22): for the note
+  /// The eye in [pane]'s status row (T-PP-22): for the note
   /// that pane shows, so each pane's eye says what its own tab does. A
   /// tablet has them at the note's top instead ([modeToggleFor], #1266).
-  List<Widget> statusActionsFor(int pane) {
-    if (thumbDense(Theme.of(context()))) return const [];
+  PreviewToggleAction? previewToggleFor(int pane) {
+    if (thumbDense(Theme.of(context()))) return null;
     final mode = _modeOf(pane);
-    if (mode == null) return const [];
-    return [
-      PreviewToggleAction(
-        previewVisible: mode.preview,
-        onToggle: mode.toggle,
-        compact: true,
-      ),
-    ];
+    if (mode == null) return null;
+    return PreviewToggleAction(
+      previewVisible: mode.preview,
+      onToggle: mode.toggle,
+      compact: true,
+    );
   }
 
   /// [pane]'s **Edit | Read** pair at the top of its note, on a tablet

@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view_chrome.dart';
 import 'package:niman/src/ui/rail/rail_metrics.dart';
+import 'package:niman/src/ui/shell_preview_actions.dart';
 import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/workspace/workspace_tab.dart';
 
@@ -38,7 +39,7 @@ NoteStatusRow _status() => NoteStatusRow(
   canSwitchEditorKind: true,
   wordCount: 1234,
   statusText: 'Saved',
-  statusActions: const [Icon(Icons.visibility), Icon(Icons.view_column)],
+  previewToggle: PreviewToggleAction(previewVisible: false, onToggle: () {}),
   onOutline: (_) async {},
   onFind: () {},
   onSpellCheck: () async {},
@@ -91,6 +92,66 @@ void main() {
     await tester.pumpAndSettle();
     final saved = tester.getRect(find.text('Saved'));
     expect(saved.right, greaterThan(700));
+  });
+
+  testWidgets("a pointer's row is a thin bar: what the note is at the left, "
+      'its ways to show at the right, in one click each', (tester) async {
+    final calls = <String>[];
+    Widget bar({required bool preview, required bool wysiwyg}) => MaterialApp(
+      theme: ThemeData(platform: TargetPlatform.linux),
+      home: Scaffold(
+        body: Align(
+          alignment: Alignment.topLeft,
+          child: NoteStatusRow(
+            loading: false,
+            showPreview: preview,
+            showWysiwyg: wysiwyg,
+            showSpellCheck: false,
+            canSwitchEditorKind: true,
+            wordCount: 12,
+            statusText: 'Saved',
+            previewToggle: PreviewToggleAction(
+              previewVisible: preview,
+              onToggle: () => calls.add('preview'),
+            ),
+            onOutline: (_) async {},
+            onFind: () {},
+            onSpellCheck: () async {},
+            onToggleEditorKind: () => calls.add('kind'),
+          ),
+        ),
+      ),
+    );
+    Finder mode(String id) => find.byKey(Key('note-mode-$id'));
+    await tester.pumpWidget(bar(preview: false, wysiwyg: false));
+    final row = find.byKey(const Key('status-row'));
+    expect(tester.getSize(row).height, lessThanOrEqualTo(30));
+    expect(tester.getRect(find.text('Saved')).right, lessThan(200));
+    expect(
+      tester.getRect(mode('read')).right,
+      greaterThan(tester.getSize(row).width - 20),
+    );
+    // The one on is no switch.
+    await tester.tap(mode('source'));
+    expect(calls, isEmpty);
+    await tester.tap(mode('live'));
+    expect(calls, ['kind']);
+
+    // From the read view to the editor that was not the note's: both.
+    calls.clear();
+    final live = tester.getRect(mode('live'));
+    await tester.pumpWidget(bar(preview: true, wysiwyg: false));
+    expect(tester.getTopLeft(mode('live')).dy, live.top);
+    expect(
+      tester.getTopLeft(mode('live')).dx,
+      moreOrLessEquals(live.left, epsilon: 2),
+      reason: 'the word that is on is a little heavier, and that is all',
+    );
+    await tester.tap(mode('live'));
+    expect(calls, ['kind', 'preview']);
+    calls.clear();
+    await tester.tap(mode('source'));
+    expect(calls, ['preview']);
   });
 
   testWidgets('with the tree hidden, the first tab keeps off the toggle '

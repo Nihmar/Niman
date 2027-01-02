@@ -104,12 +104,12 @@ void main() {
     await settle(tester);
   }
 
-  testWidgets('after the preview’s eye, the keys still work', (tester) async {
+  testWidgets('after Read, the keys still work', (tester) async {
     await openShell(tester);
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
 
-    await tester.tap(find.byKey(const Key('editor-preview-toggle')));
+    await tester.tap(find.byKey(const Key('note-mode-read')));
     await settle(tester);
     await ctrl(tester, LogicalKeyboardKey.keyB);
     expect(noteTree(), findsNothing);

@@ -22,6 +22,7 @@ import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/reader_contents/reader_column.dart';
 import 'package:niman/src/ui/shelf/rewrite/open_book_rewrite.dart';
+import 'package:niman/src/ui/shell_preview_actions.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_handle.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_pane.dart';
@@ -41,7 +42,7 @@ final class ShellDetailPane extends StatelessWidget {
     required this.onEditorKindChanged,
     required this.kindMode,
     required this.onNoteKindChanged,
-    required this.statusActions,
+    required this.previewToggle,
     required this.launcher,
     this.fileActions = const [],
     this.onHistory,
@@ -196,7 +197,7 @@ final class ShellDetailPane extends StatelessWidget {
   final ValueChanged<NoteViewHandle>? onInsertTemplate;
 
   /// The view controls forwarded into the note's status row (T-PP-22).
-  final List<Widget> statusActions;
+  final PreviewToggleAction? previewToggle;
 
   /// Zen mode (#69): the notes without their chrome.
   final bool zen;
@@ -385,7 +386,7 @@ final class ShellDetailPane extends StatelessWidget {
     onPasteAsMarkdown: onPasteAsMarkdown,
     onMoveToTasks: onMoveToTasks,
     onInsertTemplate: onInsertTemplate,
-    statusActions: statusActions,
+    previewToggle: previewToggle,
     reloadToken: reloadToken,
   );
 }

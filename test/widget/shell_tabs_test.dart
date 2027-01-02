@@ -264,7 +264,7 @@ void main() {
     await tester.tap(noteRow('alpha.md'));
     await settle(tester);
     await middleClick(tester, noteRow('beta.md'));
-    await tester.tap(find.byKey(const Key('editor-preview-toggle')));
+    await tester.tap(find.byKey(const Key('note-mode-read')));
     await settle(tester);
     NoteView shown() => tester.widget<NoteView>(find.byType(NoteView));
     expect(shown().showPreview, isTrue);

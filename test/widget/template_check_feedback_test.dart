@@ -238,7 +238,6 @@ void main() {
           canSwitchEditorKind: false,
           wordCount: 12,
           statusText: 'Saved',
-          statusActions: const <Widget>[],
           templateProblems: problems,
           onOutline: (_) async {},
           onFind: () {},

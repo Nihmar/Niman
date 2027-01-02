@@ -1,4 +1,4 @@
-// #1081: each pane's preview toggle (the eye in its status row) is decided
+// #1081: each pane's preview toggle (Read in its status bar) is decided
 // by its own note, not by the note of the pane that has the focus.
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -16,7 +16,7 @@ import '../fakes/fake_window_controller.dart';
 import '../fakes/shell_harness.dart';
 
 void main() {
-  testWidgets('a pane with a PDF beside it keeps its own eye', (tester) async {
+  testWidgets('a pane with a PDF beside it keeps its own Read', (tester) async {
     final controller = FakeLibrarySession();
     final filePicker = useFakeFilePicker();
     setSurfaceSize(tester, const Size(1400, 900));
@@ -50,7 +50,7 @@ void main() {
     expect(controller.workspace.isSplit, isTrue);
     expect(controller.workspace.activePath, 'doc.pdf');
 
-    // The note's pane keeps its eye; the PDF's has none.
-    expect(find.byKey(const Key('editor-preview-toggle')), findsOne);
+    // The note's pane keeps its Read; the PDF's has none.
+    expect(find.byKey(const Key('note-mode-read')), findsOne);
   }, variant: desktopDensity);
 }
