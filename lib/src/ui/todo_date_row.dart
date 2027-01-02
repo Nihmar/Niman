@@ -52,6 +52,7 @@ final class TodoDateRow extends StatelessWidget {
       icon: icon,
       // With nothing set, the words say which date it is that is missing.
       label: value == null ? null : label,
+      fieldLabel: label,
       value: value ?? empty,
       buttonKey: pickKey,
       onPressed: onPick,

@@ -14,12 +14,11 @@ import 'package:niman/src/ui/os_pickers.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_date_panel.dart';
 
-/// The row, and the calendar under it when it is open in place.
+/// The row; the form shows the calendar it opens in place.
 final class CalendarEventDay extends StatelessWidget {
   /// A row showing [day]; a day picked is answered through [onPicked].
   const new({
     required this.day,
-    required this.open,
     required this.onToggle,
     required this.onPicked,
     super.key,
@@ -27,9 +26,6 @@ final class CalendarEventDay extends StatelessWidget {
 
   /// The day the event is written on.
   final DateTime day;
-
-  /// Whether the calendar is open under the row.
-  final bool open;
 
   /// Called to open the calendar in place, or close it.
   final VoidCallback onToggle;
@@ -39,23 +35,12 @@ final class CalendarEventDay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        FormValueRow(
-          icon: Icons.event_outlined,
-          label: AppStrings.calendarEventDay,
-          value: journalDayLabel(day),
-          buttonKey: const Key('calendar-event-day'),
-          onPressed: () => _tap(context),
-        ),
-        if (open)
-          TodoDatePanel(
-            key: const Key('calendar-event-day-panel'),
-            initial: day,
-            onPicked: onPicked,
-          ),
-      ],
+    return FormValueRow(
+      icon: Icons.event_outlined,
+      label: AppStrings.calendarEventDay,
+      value: journalDayLabel(day),
+      buttonKey: const Key('calendar-event-day'),
+      onPressed: () => _tap(context),
     );
   }
 

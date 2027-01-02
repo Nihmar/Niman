@@ -226,6 +226,83 @@ void main() {
       expect(find.byKey(const Key('journal-page-add-task')), findsNothing);
     });
 
+    group('with a pointer', () {
+      final linux = TargetPlatformVariant.only(TargetPlatform.linux);
+      Finder key(String name) => find.byKey(Key(name));
+
+      JournalSources writing(List<String> written) => JournalSources(
+        eventsOn: calendarFile().eventsFor,
+        onAddEvent: (day, event) => written.add(event.text),
+        onEditEvent: (entry, event, scope) => written.add(event.text),
+        onDeleteEvent: (entry, scope) {},
+      );
+
+      testWidgets('Add event opens under its button, ready to type, and Enter '
+          'writes it', (tester) async {
+        final written = <String>[];
+        await pump(tester, from: writing(written));
+        final button = tester.getRect(key('journal-page-add-event'));
+        await tester.tap(key('journal-page-add-event'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(BottomSheet), findsNothing);
+        final panel = tester.getRect(key('form-popover'));
+        expect(panel.top, greaterThan(button.bottom));
+        expect(panel.right, moreOrLessEquals(button.right, epsilon: 1));
+        final field = tester.widget<EditableText>(
+          find.descendant(
+            of: key('calendar-event-text'),
+            matching: find.byType(EditableText),
+          ),
+        );
+        expect(field.focusNode.hasFocus, isTrue);
+        // The day, its two times and the rest are fields beside each other.
+        expect(
+          tester.getCenter(key('calendar-event-start')).dy,
+          moreOrLessEquals(
+            tester.getCenter(key('calendar-event-day')).dy,
+            epsilon: 4,
+          ),
+        );
+
+        await tester.enterText(key('calendar-event-text'), 'dentist');
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pumpAndSettle();
+        expect(written, ['dentist']);
+        expect(key('form-popover'), findsNothing);
+      }, variant: linux);
+
+      testWidgets('the panel stays in the window while its calendar is open, '
+          'and Esc closes it', (tester) async {
+        await pump(tester, from: writing([]));
+        await tester.tap(key('journal-page-add-event'));
+        await tester.pumpAndSettle();
+        await tester.tap(key('calendar-event-day'));
+        await tester.pumpAndSettle();
+        expect(key('calendar-event-day-panel'), findsOneWidget);
+        final window = Offset.zero & tester.view.physicalSize;
+        final panel = tester.getRect(key('form-popover'));
+        expect(window.expandToInclude(panel), window);
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        expect(key('form-popover'), findsNothing);
+      }, variant: linux);
+
+      testWidgets('an event opens its menu at the row, not a sheet', (
+        tester,
+      ) async {
+        await pump(tester, from: writing([]));
+        await tester.tap(find.textContaining('call with Marta'));
+        await tester.pumpAndSettle();
+        expect(find.byType(BottomSheet), findsNothing);
+        expect(key('journal-event-menu'), findsOneWidget);
+        await tester.tap(key('journal-event-edit'));
+        await tester.pumpAndSettle();
+        expect(key('form-popover'), findsOneWidget);
+      }, variant: linux);
+    });
+
     testWidgets('what a day holds is worked out when the day or the tasks '
         'change, not on a build', (tester) async {
       await pump(tester);

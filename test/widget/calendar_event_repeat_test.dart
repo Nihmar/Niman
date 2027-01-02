@@ -68,7 +68,11 @@ void main() {
   }
 
   bool enabled(WidgetTester tester, Finder button) =>
-      tester.widget<TextButton>(button).onPressed != null;
+      switch (tester.widget(button)) {
+        final TextButton row => row.onPressed != null,
+        final InkWell field => field.onTap != null,
+        final other => throw StateError('not a control: $other'),
+      };
 
   testWidgets('a new event repeats never, and its end waits for a rule', (
     tester,

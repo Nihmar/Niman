@@ -13,6 +13,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/menu_row.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 
 /// One value a [MenuChoiceButton] offers, and what it reads as.
@@ -98,13 +99,18 @@ final class MenuChoiceButton<T> extends StatelessWidget {
         final decoration? => InputDecorator(
           decoration: decoration.copyWith(
             suffixIcon: const Icon(Icons.arrow_drop_down),
+            suffixIconConstraints: pointerDense(theme)
+                ? const BoxConstraints(minWidth: 32, minHeight: 32)
+                : null,
           ),
           isEmpty: label == null,
           child: Text(
             label ?? '',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodyLarge,
+            style: pointerDense(theme)
+                ? theme.textTheme.bodyMedium
+                : theme.textTheme.bodyLarge,
           ),
         ),
         // As tall as one of the menu's rows: a thumb's target on a phone, a

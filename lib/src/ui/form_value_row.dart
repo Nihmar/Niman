@@ -3,8 +3,12 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/form_pair.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 
-/// The row; a press anywhere on it opens the picker.
+/// The row; a press anywhere on it opens the picker. Where a pointer is it
+/// is one of the form's fields instead: the label on its border, the value in
+/// it.
 final class FormValueRow extends StatelessWidget {
   /// The row saying [label] and [value]. With no [label] the value says what
   /// it is by itself (*No due date*) and starts the row.
@@ -13,6 +17,7 @@ final class FormValueRow extends StatelessWidget {
     required this.value,
     required this.onPressed,
     this.label,
+    this.fieldLabel,
     this.buttonKey,
     this.error = false,
     this.trailing,
@@ -24,6 +29,9 @@ final class FormValueRow extends StatelessWidget {
 
   /// What the row sets, or null.
   final String? label;
+
+  /// The field's label where the row has none, or null for [label].
+  final String? fieldLabel;
 
   /// The value set.
   final String value;
@@ -45,6 +53,7 @@ final class FormValueRow extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final label = this.label;
+    if (pointerDense(theme)) return _field(theme);
     final text = Text(
       value,
       textAlign: label == null ? TextAlign.start : TextAlign.end,
@@ -83,6 +92,51 @@ final class FormValueRow extends StatelessWidget {
         ),
         ?trailing,
       ],
+    );
+  }
+
+  Widget _field(ThemeData theme) {
+    final scheme = theme.colorScheme;
+    final enabled = onPressed != null;
+    return Semantics(
+      button: true,
+      enabled: enabled,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          key: buttonKey,
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(4),
+          child: InputDecorator(
+            decoration: formFieldFrame(
+              label: fieldLabel ?? label,
+              enabled: enabled,
+              error: error,
+              suffix:
+                  trailing ??
+                  Icon(
+                    icon,
+                    size: 18,
+                    color: enabled
+                        ? scheme.onSurfaceVariant
+                        : theme.disabledColor,
+                  ),
+            ),
+            child: Text(
+              value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: error
+                    ? scheme.error
+                    : enabled
+                    ? scheme.onSurface
+                    : theme.disabledColor,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -4,8 +4,8 @@
 /// already use a tap away, a reminder by lead time, and the line exactly
 /// as it will be written — the writer's own answer, so the preview can
 /// never promise something the file would not hold. It is inline in the
-/// dock's journal pane on a window and a sheet on a phone: a dialog does
-/// not go over a calendar (#712).
+/// dock's journal pane, a panel beside its button in a window's page and a
+/// sheet on a phone: a dialog does not go over a calendar (#712).
 ///
 /// A Day row (#1191) moves the event to another day — an added event is
 /// written there, an edited one leaves its line for that day's. What moves
@@ -31,11 +31,26 @@ import 'package:niman/src/ui/calendar_event_preview.dart';
 import 'package:niman/src/ui/calendar_event_repeat.dart';
 import 'package:niman/src/ui/calendar_event_times.dart';
 import 'package:niman/src/ui/event_repeat_presets.dart';
+import 'package:niman/src/ui/form_pair.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/todo_date_panel.dart';
 
 /// The lead times the reminder offers, in minutes before the event.
 const List<int> calendarReminderLeads = [5, 10, 15, 30, 60];
+
+/// What the Add event form is drawn on.
+enum CalendarFormPlace {
+  /// A card among the day's, in the dock.
+  card,
+
+  /// A panel over a window's page, which is its surface.
+  panel,
+
+  /// A phone's sheet, which is its surface.
+  sheet,
+}
 
 /// The form: fill it and Add writes the event ([draft] given, it edits
 /// one instead).
@@ -55,7 +70,7 @@ final class CalendarEventForm extends StatefulWidget {
     required this.onSave,
     this.draft,
     this.scope,
-    this.sheet = false,
+    this.place = CalendarFormPlace.card,
     super.key,
   });
 
@@ -81,9 +96,8 @@ final class CalendarEventForm extends StatefulWidget {
   /// does not repeat.
   final CalendarOccurrenceScope? scope;
 
-  /// Whether the form is a phone's sheet, which is its surface; elsewhere it
-  /// is a card among the day's.
-  final bool sheet;
+  /// What the form is drawn on.
+  final CalendarFormPlace place;
 
   @override
   State<CalendarEventForm> createState() => _CalendarEventFormState();
@@ -252,6 +266,7 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final pointer = pointerDense(theme);
     final draft = _draft();
     final suggestions = _suggestionsFor();
     final save = FilledButton(
@@ -261,15 +276,18 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
         widget.draft == null ? AppStrings.calendarAdd : AppStrings.todoSave,
       ),
     );
-    final sheet = widget.sheet;
+    final sheet = widget.place == CalendarFormPlace.sheet;
+    final card = widget.place == CalendarFormPlace.card;
     return Material(
       key: const Key('calendar-event-form'),
-      color: sheet ? Colors.transparent : scheme.surfaceContainerHighest,
+      color: card ? scheme.surfaceContainerHighest : Colors.transparent,
       borderRadius: BorderRadius.circular(12),
       child: Padding(
-        padding: sheet
-            ? const EdgeInsets.fromLTRB(4, 0, 4, 4)
-            : const EdgeInsets.fromLTRB(12, 10, 12, 6),
+        padding: switch (widget.place) {
+          CalendarFormPlace.sheet => const EdgeInsets.fromLTRB(4, 0, 4, 4),
+          CalendarFormPlace.panel => EdgeInsets.zero,
+          CalendarFormPlace.card => const EdgeInsets.fromLTRB(12, 10, 12, 6),
+        },
         child: Column(
           // Wrapped, not filled: on a phone the form rides in a bottom
           // sheet, whose loose height it would otherwise take in full and
@@ -284,9 +302,14 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
                     widget.draft == null
                         ? AppStrings.calendarNewEvent
                         : AppStrings.todoEditAction,
-                    style: sheet
-                        ? theme.textTheme.titleLarge
-                        : theme.textTheme.titleSmall,
+                    style: switch (widget.place) {
+                      CalendarFormPlace.sheet => theme.textTheme.titleLarge,
+                      CalendarFormPlace.panel =>
+                        theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      CalendarFormPlace.card => theme.textTheme.titleSmall,
+                    },
                   ),
                 ),
                 if (sheet) save,
@@ -298,6 +321,8 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
               key: const Key('calendar-event-text'),
               controller: _text,
               focusNode: _textFocus,
+              // A phone's keyboard would cover the rest of the form.
+              autofocus: widget.place == CalendarFormPlace.panel,
               textInputAction: TextInputAction.done,
               onChanged: (_) => setState(() {}),
               onSubmitted: (_) => _save(),
@@ -306,25 +331,38 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
                 labelText: AppStrings.captureTitleField,
               ),
             ),
-            CalendarEventDay(
-              day: _day,
-              open: _dayOpen,
-              onToggle: () => setState(() => _dayOpen = !_dayOpen),
-              onPicked: _moveDay,
+            FormPair(
+              firstFlex: 4,
+              secondFlex: 5,
+              first: CalendarEventDay(
+                day: _day,
+                onToggle: () => setState(() => _dayOpen = !_dayOpen),
+                onPicked: _moveDay,
+              ),
+              belowFirst: !_dayOpen
+                  ? null
+                  : TodoDatePanel(
+                      key: const Key('calendar-event-day-panel'),
+                      initial: _day,
+                      onPicked: _moveDay,
+                    ),
+              second: Padding(
+                padding: EdgeInsets.only(top: pointer ? 0 : 6),
+                child: CalendarEventTimes(
+                  start: _start,
+                  end: _end,
+                  onStart: (start) => setState(() {
+                    _start = start;
+                    if (start == null) _remind = false;
+                  }),
+                  onEnd: (end) => setState(() => _end = end),
+                ),
+              ),
             ),
-            const SizedBox(height: 6),
-            CalendarEventTimes(
-              start: _start,
-              end: _end,
-              onStart: (start) => setState(() {
-                _start = start;
-                if (start == null) _remind = false;
-              }),
-              onEnd: (end) => setState(() => _end = end),
-            ),
-            const SizedBox(height: 6),
+            SizedBox(height: pointer ? 12 : 6),
             Wrap(
               spacing: 6,
+              runSpacing: pointer ? 6 : 0,
               children: [
                 for (final token in suggestions)
                   ActionChip(
@@ -356,51 +394,45 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
               onUntil: (until) => setState(() => _until = until),
               onToggleCustom: _toggleCustom,
             ),
-            Row(
-              children: [
-                Icon(
-                  Icons.alarm_outlined,
-                  size: 20,
-                  color: scheme.onSurfaceVariant,
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Text(
-                    AppStrings.calendarRemindMe,
-                    style: theme.textTheme.labelLarge,
+            if (pointer)
+              _remindField()
+            else
+              Row(
+                children: [
+                  Icon(
+                    Icons.alarm_outlined,
+                    size: 20,
+                    color: scheme.onSurfaceVariant,
                   ),
-                ),
-                if (_remind && _fittingLead != null)
-                  MenuChoiceButton<int>(
-                    key: const Key('calendar-event-lead'),
-                    value: _fittingLead!,
-                    options: [
-                      // The event's own lead too, when it is not one of
-                      // the offered ones: editing must not quietly move a
-                      // reminder that was set elsewhere. A lead that would
-                      // land on the day before is not offered.
-                      for (final lead in {
-                        ...calendarReminderLeads.where(
-                          (lead) => lead <= _start!,
-                        ),
-                        _fittingLead!,
-                      })
-                        (lead, AppStrings.calendarRemindBefore(lead)),
-                    ],
-                    onChanged: (lead) => setState(() => _lead = lead),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Text(
+                      AppStrings.calendarRemindMe,
+                      style: theme.textTheme.labelLarge,
+                    ),
                   ),
-                AppSwitch(
-                  key: const Key('calendar-event-remind'),
-                  value: _remind && _fittingLead != null,
-                  onChanged: _fittingLead == null
-                      ? null
-                      : (value) => setState(() => _remind = value),
-                ),
-              ],
-            ),
+                  if (_remind && _fittingLead != null)
+                    MenuChoiceButton<int>(
+                      key: const Key('calendar-event-lead'),
+                      value: _fittingLead!,
+                      options: [
+                        for (final lead in _leads(_fittingLead!))
+                          (lead, AppStrings.calendarRemindBefore(lead)),
+                      ],
+                      onChanged: (lead) => setState(() => _lead = lead),
+                    ),
+                  AppSwitch(
+                    key: const Key('calendar-event-remind'),
+                    value: _remind && _fittingLead != null,
+                    onChanged: _fittingLead == null
+                        ? null
+                        : (value) => setState(() => _remind = value),
+                  ),
+                ],
+              ),
             if (draft != null &&
                 (draft.text.isNotEmpty || draft.startMinutes != null)) ...[
-              const SizedBox(height: 4),
+              SizedBox(height: pointer ? 12 : 4),
               Text(
                 AppStrings.calendarLinePreview,
                 style: theme.textTheme.labelSmall?.copyWith(
@@ -414,6 +446,7 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
                 body: calendarEventAsText(draft),
               ),
             ],
+            if (pointer) const SizedBox(height: 12),
             if (!sheet)
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -423,7 +456,7 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
                     onPressed: widget.onCancel,
                     child: Text(AppStrings.actionCancel),
                   ),
-                  const SizedBox(width: 4),
+                  SizedBox(width: pointer ? 8 : 4),
                   save,
                 ],
               ),
@@ -432,6 +465,38 @@ final class _CalendarEventFormState extends State<CalendarEventForm> {
       ),
     );
   }
+
+  /// The reminder as one field, where a pointer picks it from a menu: none,
+  /// or how long before.
+  Widget _remindField() {
+    final fitting = _fittingLead;
+    return FormPair(
+      first: MenuChoiceButton<int?>(
+        key: const Key('calendar-event-lead'),
+        value: _remind ? fitting : null,
+        decoration: formFieldFrame(label: AppStrings.calendarRemindMe),
+        options: [
+          (null, AppStrings.todoNoReminder),
+          if (fitting != null)
+            for (final lead in _leads(fitting))
+              (lead, AppStrings.calendarRemindBefore(lead)),
+        ],
+        onChanged: (lead) => setState(() {
+          _remind = lead != null;
+          if (lead != null) _lead = lead;
+        }),
+      ),
+      second: const SizedBox.shrink(),
+    );
+  }
+
+  /// The leads offered: the event's own too, when it is not one of the usual
+  /// ones ([fitting]), for editing must not quietly move a reminder that was
+  /// set elsewhere. A lead that would land on the day before is not offered.
+  Set<int> _leads(int fitting) => {
+    ...calendarReminderLeads.where((lead) => lead <= _start!),
+    fitting,
+  };
 
   void _save() {
     final draft = _draft();

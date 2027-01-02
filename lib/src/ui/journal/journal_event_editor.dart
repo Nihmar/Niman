@@ -1,5 +1,6 @@
 /// The journal's Add event form, and its edit form (#730): inline in the
-/// dock, where the calendar is; in a sheet on a phone.
+/// dock, where the calendar is; in a panel in a window's page, in a sheet on
+/// a phone.
 library;
 
 import 'package:flutter/material.dart';
@@ -25,7 +26,7 @@ final class JournalEventEditor extends StatelessWidget {
     this.calendarFile,
     this.onAddEvent,
     this.onEditEvent,
-    this.sheet = false,
+    this.place = CalendarFormPlace.card,
     super.key,
   });
 
@@ -62,8 +63,8 @@ final class JournalEventEditor extends StatelessWidget {
   /// the dock.
   final VoidCallback onClose;
 
-  /// Whether the form is in a phone's sheet.
-  final bool sheet;
+  /// What the form is drawn on.
+  final CalendarFormPlace place;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +84,7 @@ final class JournalEventEditor extends StatelessWidget {
       knownTokens: knownTokens,
       draft: editing == null ? null : calendarDraftOf(editing.event),
       scope: scope,
-      sheet: sheet,
+      place: place,
       preview: _previewLine,
       onCancel: onClose,
       onSave: (draft) {

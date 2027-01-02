@@ -13,6 +13,8 @@ import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/calendar/calendar_writer.dart';
 import 'package:niman/src/calendar/parser.dart';
 import 'package:niman/src/core/theme_tokens.dart';
+import 'package:niman/src/ui/calendar_event_form.dart';
+import 'package:niman/src/ui/form_popover.dart';
 import 'package:niman/src/ui/journal/journal_calendar.dart';
 import 'package:niman/src/ui/journal/journal_controller.dart';
 import 'package:niman/src/ui/journal/journal_day_card.dart';
@@ -367,7 +369,13 @@ final class _JournalBrowserState extends State<JournalBrowser> {
             // go over the very thing the day was picked on (#712).
             if (_addingEvent case final day?) ...[
               const SizedBox(height: 12),
-              _eventForm(context, day, _editingEvent, _editingScope),
+              _eventForm(
+                context,
+                day,
+                _editingEvent,
+                _editingScope,
+                CalendarFormPlace.card,
+              ),
             ],
           ],
           if (widget.eventsOn case final eventsOn?)
@@ -388,10 +396,12 @@ final class _JournalBrowserState extends State<JournalBrowser> {
                   // file); a window goes straight to the file, which is where
                   // it is edited (#730).
                   onTapEvent: widget.large && _sheetOffered
-                      ? (entry) => unawaited(
+                      ? (entry, _) => unawaited(
                           _eventRunner.showSheet(this.context, entry),
                         )
-                      : widget.onOpenEvent,
+                      : widget.onOpenEvent == null
+                      ? null
+                      : (entry, _) => widget.onOpenEvent!(entry),
                   // The dock has no sheet: its events have a menu (#1191).
                   onEventMenu: widget.large || !_offered.any
                       ? null
@@ -526,22 +536,14 @@ final class _JournalBrowserState extends State<JournalBrowser> {
       return;
     }
     unawaited(
-      showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        // The sheet's head never goes under the status bar, and a
-        // keyboard that leaves no room scrolls the form instead of
-        // pushing it off the screen.
-        useSafeArea: true,
-        builder: (sheet) => Padding(
-          padding: EdgeInsets.only(
-            left: 12,
-            right: 12,
-            bottom: MediaQuery.viewInsetsOf(sheet).bottom + 12,
-          ),
-          child: SingleChildScrollView(
-            child: _eventForm(sheet, day, editing, scope),
-          ),
+      showFormPopover<void>(
+        context,
+        builder: (context, {required sheet}) => _eventForm(
+          context,
+          day,
+          editing,
+          scope,
+          sheet ? CalendarFormPlace.sheet : CalendarFormPlace.panel,
         ),
       ),
     );
@@ -561,9 +563,10 @@ final class _JournalBrowserState extends State<JournalBrowser> {
     DateTime day,
     CalendarEntryEvent? editing,
     CalendarOccurrenceScope? scope,
+    CalendarFormPlace place,
   ) {
     return JournalEventEditor(
-      sheet: widget.large,
+      place: place,
       day: day,
       editing: editing,
       scope: scope,
