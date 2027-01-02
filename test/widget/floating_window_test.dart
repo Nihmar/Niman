@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/floating_window.dart';
+import 'package:niman/src/ui/settings_rows.dart';
 
 import '../fakes/shell_harness.dart';
 
@@ -65,6 +66,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('inner'), findsNothing);
     expect(find.text('push'), findsOne, reason: 'back to the first page');
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.byKey(window), findsNothing);
+  });
+
+  testWidgets('Esc closes a menu opened in a page with a navigator of its '
+      'own, and not the window', (tester) async {
+    setSurfaceSize(tester, const Size(1400, 1000));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(visualDensity: VisualDensity.compact),
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showFloatingWindow(
+              context,
+              title: 'Window',
+              panelKey: window,
+              // As a Settings area is shown (`SettingsSectionPane`).
+              builder: (context) => Navigator(
+                onGenerateInitialRoutes: (_, _) => [
+                  MaterialPageRoute<void>(
+                    builder: (context) => SettingsValueRow(
+                      title: 'Language',
+                      value: 'English',
+                      onTap: () => showSettingsChoice<String>(
+                        context,
+                        title: 'Language',
+                        dialogKey: const Key('choices'),
+                        current: 'English',
+                        options: const [
+                          SettingsOption('English', 'English'),
+                          SettingsOption('Italiano', 'Italiano'),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Language'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('choices')), findsOne);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('choices')), findsNothing);
+    expect(find.byKey(window), findsOne);
 
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
