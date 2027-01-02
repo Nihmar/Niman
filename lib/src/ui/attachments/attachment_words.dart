@@ -47,6 +47,7 @@ String attachmentStay(MergeStay why) => switch (why) {
   MergeStay.linkNotRewritten => AppStrings.attachmentStayLink,
   MergeStay.stillNamed => AppStrings.attachmentStayNamed,
   MergeStay.changed => AppStrings.attachmentStayChanged,
+  MergeStay.unsaved => AppStrings.epubRewriteUnsaved,
   MergeStay.notTrashed || MergeStay.trashOff => AppStrings.attachmentStayFile,
 };
 

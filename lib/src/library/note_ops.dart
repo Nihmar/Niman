@@ -736,6 +736,7 @@ final class NoteOps implements NoteOperations {
     StillNamed? stillNamed,
     LinkRewriteProgress? onProgress,
     bool forGood = false,
+    bool evenIfDifferent = false,
   }) => _merges.keep(
     group,
     kept,
@@ -743,6 +744,7 @@ final class NoteOps implements NoteOperations {
     stillNamed: stillNamed,
     onProgress: onProgress,
     forGood: forGood,
+    evenIfDifferent: evenIfDifferent,
   );
 
   @override

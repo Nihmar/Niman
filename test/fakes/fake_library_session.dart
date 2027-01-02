@@ -2339,6 +2339,7 @@ final class FakeLibrarySession
     StillNamed? stillNamed,
     LinkRewriteProgress? onProgress,
     bool forGood = false,
+    bool evenIfDifferent = false,
   }) async {
     final paths = [for (final file in group.files) file.path];
     merges.add((paths, kept));

@@ -709,6 +709,64 @@ void main() {
     });
   });
 
+  group('the same book in two files that differ', () {
+    Future<MergeReport> keep(String copy, String kept) async =>
+        await ops.mergeDuplicates(
+          await groupOf([copy, kept]),
+          kept,
+          evenIfDifferent: true,
+        );
+
+    test('stays, unless it was asked for', () async {
+      await seed({'a.epub': 'one', 'b.epub': 'another'});
+      final report = await ops.mergeDuplicates(
+        await groupOf(['a.epub', 'b.epub']),
+        'b.epub',
+      );
+      expect(report.stayed, {'a.epub': MergeStay.changed});
+      expect(file('a.epub').existsSync(), isTrue);
+    });
+
+    test('goes: its links and its place are of the one kept, and come '
+        'back', () async {
+      await seed({
+        'a.epub': 'one',
+        'b.epub': 'another',
+        'n.md': '---\nannotates: "[[a.epub]]"\n---\n[[a.epub#page=3|x]]\n',
+      });
+      final places = ReadingPositions(root.path);
+      await places.write('a.epub', const PdfLocation(page: 3));
+      final report = await keep('a.epub', 'b.epub');
+      expect(report.trashed, ['a.epub']);
+      expect(
+        await file('n.md').readAsString(),
+        '---\nannotates: "[[b.epub]]"\n---\n[[b.epub#page=3|x]]\n',
+      );
+      expect(await places.read('b.epub'), const PdfLocation(page: 3));
+      await report.undo();
+      expect(await file('a.epub').readAsString(), 'one');
+      expect(
+        await file('n.md').readAsString(),
+        contains('[[a.epub#page=3|x]]'),
+      );
+      expect(await places.read('a.epub'), const PdfLocation(page: 3));
+      expect(await places.read('b.epub'), isNull);
+    });
+
+    test('a place says nothing of a book of another kind, and comes back with '
+        'its own', () async {
+      await seed({'a.pdf': 'one', 'b.epub': 'another'});
+      final places = ReadingPositions(root.path);
+      await places.write('a.pdf', const PdfLocation(page: 3));
+      final report = await keep('a.pdf', 'b.epub');
+      expect(report.trashed, ['a.pdf']);
+      expect(await places.read('b.epub'), isNull);
+      await places.removed(['a.pdf']);
+      await report.undo();
+      expect(await places.read('a.pdf'), const PdfLocation(page: 3));
+    });
+  });
+
   group('an undo', () {
     test('leaves a note edited since as it is, and says so', () async {
       await seed({
