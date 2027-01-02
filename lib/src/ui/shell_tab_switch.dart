@@ -278,7 +278,7 @@ final class ShellTabSwitch {
       return;
     }
     selection.close();
-    logNextFrame('shell', 'note close first frame');
+    logFrames('shell', () => 'note close');
   }
 
   /// A tap on the rail or the bottom bar.
@@ -395,12 +395,9 @@ final class ShellTabSwitch {
     }
     // Time-to-visible of the switch itself: the 'tap tab' line above is the
     // input, this is when the first new frame actually painted (with the
-    // navigation-bar selection animation the user said lags on Search).
-    logNextFrame('shell', 'tab ${tab.name} first frame');
-    // #48: the frames after that first one, attributed to this switch. The
-    // shared slow-frame log flushes in batches, so a switch could never be
-    // told apart from the one before it.
-    FrameProbe.watch('shell', 'tab ${tab.name} frames');
+    // navigation-bar selection animation the user said lags on Search), and
+    // what the frames after it cost, attributed to this switch (#48).
+    logFrames('shell', () => 'tab ${tab.name}');
     // T-TS-09 marker: brackets the fade so a slow frame can be attributed
     // to the switch itself (before it) or to what settles after it. Only
     // the latest switch reports: a rapid double-tap's stale marker would

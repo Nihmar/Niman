@@ -275,6 +275,16 @@ system ended the last three processes, how they stood and what they weighed
 (`lib/src/core/exit_log.dart`): what to read when a phone closes Niman in the
 background.
 
+Every build also times what is done in it (`logFrames`, in
+`lib/src/core/frame_log.dart`): switching places, opening and closing a note,
+the search's results, the read pane, and every sheet, dialog, menu and page
+(`lib/src/core/route_times.dart`, lines tagged `[ui]`). A line says how long
+after the action its first frame was on screen, with what that frame took to
+build and to raster, then how many frames followed in the first 600 ms, how
+many took over 16 ms and the worst of them. A sheet or a dialog is named by its
+key or its class, never by a text on it. The few menus Flutter anchors to
+their button (`MenuAnchor`) are no route, and are not timed.
+
 ## The desktop testing build
 
 On Windows and Linux both builds are one `niman` executable under one

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/route_times.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_navigation.dart';
 
@@ -46,6 +47,7 @@ final class SettingsSectionPane extends StatelessWidget {
         final highlight = navigation.highlight;
         return Navigator(
           key: ValueKey(('settings-section', area.id, navigation.token)),
+          observers: [RouteTimes()],
           onGenerateInitialRoutes: (navigator, _) => [
             MaterialPageRoute<void>(
               builder: (context) => area.build(highlight),

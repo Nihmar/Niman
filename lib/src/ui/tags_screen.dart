@@ -175,7 +175,7 @@ final class _TagsScreenState extends State<TagsScreen> {
       _counts = counts;
     });
     _requested();
-    logNextFrame('tags.ui', 'tag list first frame');
+    logFrames('tags.ui', () => 'tag list');
   }
 
   Future<void> _openTag(String tag) async {
