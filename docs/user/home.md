@@ -32,7 +32,7 @@ the tiles use the width.
 - **Actions** — buttons that run something the app already does, with
   what it needs set in advance (see [actions](#actions)).
 - **Today's journal** — the first lines of today's [journal](journal.md)
-  entry; a tap opens it. With no entry yet, *Write today's entry* makes
+  entry, as plain text; a tap opens it. With no entry yet, *Write today's entry* makes
   it.
 - **Tasks due** — the open tasks of `todo.txt`, due soonest first, in the
   order the Todo place and the home-screen widget use. Check one off right
