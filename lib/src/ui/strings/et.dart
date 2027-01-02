@@ -8510,6 +8510,41 @@ final class EstonianStrings extends Strings {
       'Prügikast on välja lülitatud: siin kustutatud raamatut ei saaks '
       'taastada';
   @override
+  String get shelfSameFile => 'Identsed failid';
+  @override
+  String get shelfSameIdentifier => 'Sama identifikaator';
+  @override
+  String get shelfSameTitle => 'Sama pealkiri ja autor';
+  @override
+  String get shelfNotDuplicates => 'Pole duplikaadid';
+  @override
+  String get shelfDuplicatesAgain => 'Näita jälle duplikaatidena';
+  @override
+  String get shelfDuplicatesNone => 'Ükski raamat ei kordu';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Raamatuid, mida Niman pole veel uurinud: $count. Neid võib '
+      'lisanduda.';
+  @override
+  String get shelfKeepTitle => 'Kas jätta alles ainult see raamat?';
+  @override
+  String get shelfKeepStays => 'Jääb teeki';
+  @override
+  String get shelfKeepFollows =>
+      'Teiste lingid, märkmed ja esiletõsted lähevad üle alles '
+      'jäetavale raamatule.';
+  @override
+  String get shelfKeepDiffers =>
+      'Failid pole identsed: esiletõsted ja järjehoidjad võivad '
+      'avaneda teises kohas.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Koht, kuhu jõudsid raamatus „$path“, ei säili.';
+  @override
+  String get shelfKeepNotes =>
+      'Mitmel neist raamatutest on oma märge: kõik jäävad alles, kuid '
+      'tärne ja arvustust näidatakse ainult ühest.';
+  @override
   String get shelfOpenPlace => 'Ava koht';
   @override
   String get shelfSearch => 'Otsi raamatutest';

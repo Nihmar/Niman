@@ -8641,6 +8641,41 @@ final class SerbianStrings extends Strings {
   String get shelfTrashOff =>
       'Кош је искључен: књига обрисана овде не би могла да се врати';
   @override
+  String get shelfSameFile => 'Идентичне датотеке';
+  @override
+  String get shelfSameIdentifier => 'Исти идентификатор';
+  @override
+  String get shelfSameTitle => 'Исти наслов и аутор';
+  @override
+  String get shelfNotDuplicates => 'Нису дупликати';
+  @override
+  String get shelfDuplicatesAgain => 'Поново прикажи као дупликате';
+  @override
+  String get shelfDuplicatesNone => 'Ниједна књига се не понавља';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Књиге које Niman још треба да прегледа: $count. Могле би се '
+      'појавити и друге.';
+  @override
+  String get shelfKeepTitle => 'Задржати само ову књигу?';
+  @override
+  String get shelfKeepStays => 'Остаје у библиотеци';
+  @override
+  String get shelfKeepFollows =>
+      'Везе, белешке и истакнути делови осталих прелазе на књигу коју '
+      'задржите.';
+  @override
+  String get shelfKeepDiffers =>
+      'Датотеке нису идентичне: истакнути делови и обележивачи могли '
+      'би се отворити на другом месту.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Место читања у „$path“ се не чува.';
+  @override
+  String get shelfKeepNotes =>
+      'Више ових књига има своју белешку: све остају, али ће се '
+      'звездице и рецензија приказивати само из једне.';
+  @override
   String get shelfOpenPlace => 'Отвори место';
   @override
   String get shelfSearch => 'Претрага књига';

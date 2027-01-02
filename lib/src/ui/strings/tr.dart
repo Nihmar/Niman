@@ -8521,6 +8521,41 @@ final class TurkishStrings extends Strings {
   String get shelfTrashOff =>
       'Çöp kutusu kapalı: buradan silinen bir kitap geri getirilemez';
   @override
+  String get shelfSameFile => 'Aynı dosyalar';
+  @override
+  String get shelfSameIdentifier => 'Aynı tanımlayıcı';
+  @override
+  String get shelfSameTitle => 'Aynı başlık ve yazar';
+  @override
+  String get shelfNotDuplicates => 'Yinelenen değil';
+  @override
+  String get shelfDuplicatesAgain => 'Yeniden yinelenen olarak göster';
+  @override
+  String get shelfDuplicatesNone => 'Yinelenen kitap yok';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Niman’ın henüz incelemediği kitaplar: $count. Başkaları da '
+      'çıkabilir.';
+  @override
+  String get shelfKeepTitle => 'Yalnızca bu kitap tutulsun mu?';
+  @override
+  String get shelfKeepStays => 'Kütüphanede kalır';
+  @override
+  String get shelfKeepFollows =>
+      'Diğerlerinin bağlantıları, notları ve vurguları tuttuğunuz '
+      'kitaba geçer.';
+  @override
+  String get shelfKeepDiffers =>
+      'Dosyalar aynı değil: vurgular ve yer imleri başka bir noktada '
+      'açılabilir.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      '“$path” içinde kaldığınız yer saklanmaz.';
+  @override
+  String get shelfKeepNotes =>
+      'Bu kitapların birden fazlasının kendi notu var: hepsi kalır, '
+      'ancak yıldızlar ve inceleme yalnızca birinden gösterilir.';
+  @override
   String get shelfOpenPlace => 'Yeri aç';
   @override
   String get shelfSearch => 'Kitaplarda ara';

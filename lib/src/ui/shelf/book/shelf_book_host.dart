@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/attachments/duplicates/duplicate_group.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
@@ -15,6 +16,7 @@ final class ShelfBookHost {
     this.readIncognito,
     this.unsaved,
     this.delete,
+    this.keepOne,
     this.saveFile,
     this.pickFolder,
   });
@@ -33,6 +35,15 @@ final class ShelfBookHost {
   /// Moves the files at library-relative paths to the trash, as the tree
   /// does: what is open of them is closed, and one Undo brings them back.
   final Future<void> Function(BuildContext context, List<String> paths)? delete;
+
+  /// Keeps the file at a library-relative path of a group in the place of the
+  /// others, which go to the trash once what named them names it.
+  final Future<void> Function(
+    BuildContext context,
+    DuplicateGroup group,
+    String kept,
+  )?
+  keepOne;
 
   /// The system's save dialog; the app's own when null.
   final SaveExportFile? saveFile;

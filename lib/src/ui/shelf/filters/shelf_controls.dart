@@ -26,6 +26,7 @@ final class ShelfControls {
     required this.catalogsOn,
     required this.authors,
     required this.series,
+    this.onDuplicates,
   });
 
   /// The filters now.
@@ -60,6 +61,10 @@ final class ShelfControls {
 
   /// The series of the library's books.
   final ShelfNameLoader series;
+
+  /// Opens the books that are there twice, from the end of the read states;
+  /// null where the column beside the page does.
+  final VoidCallback? onDuplicates;
 
   /// Whether the origin control shows: a book can come from a catalog; one
   /// already chosen stays, so that it can be taken off.

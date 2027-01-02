@@ -8498,6 +8498,41 @@ final class HindiStrings extends Strings {
   String get shelfTrashOff =>
       'ट्रैश बंद है: यहाँ हटाई गई पुस्तक वापस नहीं लाई जा सकेगी';
   @override
+  String get shelfSameFile => 'एक जैसी फ़ाइलें';
+  @override
+  String get shelfSameIdentifier => 'एक ही पहचानकर्ता';
+  @override
+  String get shelfSameTitle => 'एक ही शीर्षक और लेखक';
+  @override
+  String get shelfNotDuplicates => 'डुप्लिकेट नहीं हैं';
+  @override
+  String get shelfDuplicatesAgain => 'फिर से डुप्लिकेट के रूप में दिखाएँ';
+  @override
+  String get shelfDuplicatesNone => 'कोई पुस्तक दो बार नहीं है';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'वे पुस्तकें जिन्हें Niman ने अभी नहीं जाँचा है: $count। और भी '
+      'मिल सकती हैं।';
+  @override
+  String get shelfKeepTitle => 'केवल यही पुस्तक रखें?';
+  @override
+  String get shelfKeepStays => 'लाइब्रेरी में रहेगी';
+  @override
+  String get shelfKeepFollows =>
+      'बाकी पुस्तकों के लिंक, नोट्स और हाइलाइट आपकी रखी हुई पुस्तक से '
+      'जुड़ जाएँगे।';
+  @override
+  String get shelfKeepDiffers =>
+      'फ़ाइलें एक जैसी नहीं हैं: हाइलाइट और बुकमार्क किसी दूसरी जगह '
+      'खुल सकते हैं।';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      '“$path” में आप जहाँ थे, वह जगह नहीं रखी जाएगी।';
+  @override
+  String get shelfKeepNotes =>
+      'इनमें से एक से ज़्यादा पुस्तकों का अपना नोट है: सभी नोट बने '
+      'रहेंगे, लेकिन सितारे और समीक्षा केवल एक नोट से दिखेंगे।';
+  @override
   String get shelfOpenPlace => 'स्थान खोलें';
   @override
   String get shelfSearch => 'किताबों में खोजें';

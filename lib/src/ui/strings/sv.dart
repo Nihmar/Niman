@@ -8655,6 +8655,40 @@ final class SwedishStrings extends Strings {
       'Papperskorgen är avstängd: en bok som tas bort här skulle inte gå att '
       'få tillbaka';
   @override
+  String get shelfSameFile => 'Identiska filer';
+  @override
+  String get shelfSameIdentifier => 'Samma identifierare';
+  @override
+  String get shelfSameTitle => 'Samma titel och författare';
+  @override
+  String get shelfNotDuplicates => 'Inte dubbletter';
+  @override
+  String get shelfDuplicatesAgain => 'Visa som dubbletter igen';
+  @override
+  String get shelfDuplicatesNone => 'Ingen bok finns två gånger';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Böcker som Niman ännu inte har gått igenom: $count. Fler kan '
+      'dyka upp.';
+  @override
+  String get shelfKeepTitle => 'Behålla bara den här boken?';
+  @override
+  String get shelfKeepStays => 'Stannar i biblioteket';
+  @override
+  String get shelfKeepFollows =>
+      'De andras länkar, anteckningar och markeringar går över till '
+      'boken du behåller.';
+  @override
+  String get shelfKeepDiffers =>
+      'Filerna är inte identiska: markeringar och bokmärken kan '
+      'öppnas på ett annat ställe.';
+  @override
+  String shelfKeepPlaceLost(String path) => 'Var du var i ”$path” sparas inte.';
+  @override
+  String get shelfKeepNotes =>
+      'Flera av dessa böcker har en egen anteckning: alla finns kvar, '
+      'men stjärnorna och recensionen visas bara från en av dem.';
+  @override
   String get shelfOpenPlace => 'Öppna stället';
   @override
   String get shelfSearch => 'Sök i böckerna';

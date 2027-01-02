@@ -8708,6 +8708,41 @@ final class LithuanianStrings extends Strings {
   String get shelfTrashOff =>
       'Šiukšlinė išjungta: čia ištrintos knygos nebūtų galima susigrąžinti';
   @override
+  String get shelfSameFile => 'Vienodi failai';
+  @override
+  String get shelfSameIdentifier => 'Tas pats identifikatorius';
+  @override
+  String get shelfSameTitle => 'Ta pati antraštė ir autorius';
+  @override
+  String get shelfNotDuplicates => 'Ne dublikatai';
+  @override
+  String get shelfDuplicatesAgain => 'Vėl rodyti kaip dublikatus';
+  @override
+  String get shelfDuplicatesNone => 'Nė viena knyga nesikartoja';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Knygų, kurių Niman dar neperžiūrėjo: $count. Gali atsirasti ir '
+      'daugiau.';
+  @override
+  String get shelfKeepTitle => 'Palikti tik šią knygą?';
+  @override
+  String get shelfKeepStays => 'Lieka bibliotekoje';
+  @override
+  String get shelfKeepFollows =>
+      'Kitų knygų nuorodos, užrašai ir paryškinimai pereina '
+      'paliekamai knygai.';
+  @override
+  String get shelfKeepDiffers =>
+      'Failai nėra vienodi: paryškinimai ir žymės gali atsidaryti '
+      'kitoje vietoje.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Vieta, kurioje buvote knygoje „$path“, neišsaugoma.';
+  @override
+  String get shelfKeepNotes =>
+      'Kelios iš šių knygų turi savo užrašą: visi išlieka, bet '
+      'žvaigždutės ir atsiliepimas bus rodomi tik iš vieno.';
+  @override
   String get shelfOpenPlace => 'Atverti vietą';
   @override
   String get shelfSearch => 'Ieškoti knygose';

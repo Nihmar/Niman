@@ -8607,6 +8607,41 @@ final class CzechStrings extends Strings {
   String get shelfTrashOff =>
       'Koš je vypnutý: knihu smazanou zde by nešlo vrátit';
   @override
+  String get shelfSameFile => 'Totožné soubory';
+  @override
+  String get shelfSameIdentifier => 'Stejný identifikátor';
+  @override
+  String get shelfSameTitle => 'Stejný název a autor';
+  @override
+  String get shelfNotDuplicates => 'Nejsou to duplikáty';
+  @override
+  String get shelfDuplicatesAgain => 'Znovu zobrazit jako duplikáty';
+  @override
+  String get shelfDuplicatesNone => 'Žádná kniha tu není dvakrát';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Knihy, které Niman ještě musí projít: $count. Mohou se objevit '
+      'další.';
+  @override
+  String get shelfKeepTitle => 'Ponechat jen tuto knihu?';
+  @override
+  String get shelfKeepStays => 'Zůstává v knihovně';
+  @override
+  String get shelfKeepFollows =>
+      'Odkazy, poznámky a zvýraznění ostatních přejdou na knihu, '
+      'kterou ponecháš.';
+  @override
+  String get shelfKeepDiffers =>
+      'Soubory nejsou totožné: zvýraznění a záložky se mohou otevřít '
+      'na jiném místě.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Místo, kde čtení skončilo v „$path“, se nezachová.';
+  @override
+  String get shelfKeepNotes =>
+      'Více z těchto knih má vlastní poznámku: všechny zůstanou, ale '
+      'hvězdičky a recenze se zobrazí jen z jedné.';
+  @override
   String get shelfOpenPlace => 'Otevřít místo';
   @override
   String get shelfSearch => 'Hledat v knihách';

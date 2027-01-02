@@ -8694,6 +8694,41 @@ final class UkrainianStrings extends Strings {
   String get shelfTrashOff =>
       'Кошик вимкнено: видалену тут книгу не вдалося б повернути';
   @override
+  String get shelfSameFile => 'Однакові файли';
+  @override
+  String get shelfSameIdentifier => 'Той самий ідентифікатор';
+  @override
+  String get shelfSameTitle => 'Ті самі назва й автор';
+  @override
+  String get shelfNotDuplicates => 'Не дублікати';
+  @override
+  String get shelfDuplicatesAgain => 'Знову показувати як дублікати';
+  @override
+  String get shelfDuplicatesNone => 'Жодна книга не повторюється';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Книги, які Niman ще має переглянути: $count. Можуть знайтися '
+      'інші.';
+  @override
+  String get shelfKeepTitle => 'Залишити лише цю книгу?';
+  @override
+  String get shelfKeepStays => 'Залишається в бібліотеці';
+  @override
+  String get shelfKeepFollows =>
+      'Посилання, нотатки й виділення інших переходять до книги, яку '
+      'ви залишаєте.';
+  @override
+  String get shelfKeepDiffers =>
+      'Файли не однакові: виділення й закладки можуть відкритися в '
+      'іншому місці.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Місце, де ви зупинилися в «$path», не зберігається.';
+  @override
+  String get shelfKeepNotes =>
+      'Кілька з цих книг мають власну нотатку: усі вони залишаться, '
+      'але зірки й відгук показуватимуться лише з однієї.';
+  @override
   String get shelfOpenPlace => 'Відкрити місце';
   @override
   String get shelfSearch => 'Пошук по книгах';

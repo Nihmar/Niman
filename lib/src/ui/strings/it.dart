@@ -8704,6 +8704,42 @@ final class ItalianStrings extends Strings {
       'Il cestino è disattivato: un libro eliminato da qui non si potrebbe '
       'recuperare';
   @override
+  String get shelfSameFile => 'File identici';
+  @override
+  String get shelfSameIdentifier => 'Stesso identificativo';
+  @override
+  String get shelfSameTitle => 'Stesso titolo e autore';
+  @override
+  String get shelfNotDuplicates => 'Non sono duplicati';
+  @override
+  String get shelfDuplicatesAgain => 'Mostra di nuovo come duplicati';
+  @override
+  String get shelfDuplicatesNone => 'Nessun libro è presente due volte';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Libri che Niman deve ancora esaminare: $count. Potrebbero '
+      'emergerne altri.';
+  @override
+  String get shelfKeepTitle => 'Tenere solo questo libro?';
+  @override
+  String get shelfKeepStays => 'Resta nella libreria';
+  @override
+  String get shelfKeepFollows =>
+      'I collegamenti, le note e le evidenziazioni degli altri '
+      'passano al libro che tieni.';
+  @override
+  String get shelfKeepDiffers =>
+      'I file non sono identici: evidenziazioni e segnalibri '
+      'potrebbero aprirsi in un altro punto.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Il punto a cui eri in «$path» non viene conservato.';
+  @override
+  String get shelfKeepNotes =>
+      'Più di uno di questi libri ha una nota propria: restano tutte, '
+      'ma le stelle e la recensione mostrate saranno quelle di una '
+      'sola.';
+  @override
   String get shelfOpenPlace => 'Apri il punto';
   @override
   String get shelfSearch => 'Cerca tra i libri';

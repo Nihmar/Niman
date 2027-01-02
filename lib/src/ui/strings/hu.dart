@@ -8633,6 +8633,41 @@ final class HungarianStrings extends Strings {
   String get shelfTrashOff =>
       'A kuka ki van kapcsolva: az itt törölt könyvet nem lehetne visszahozni';
   @override
+  String get shelfSameFile => 'Azonos fájlok';
+  @override
+  String get shelfSameIdentifier => 'Azonos azonosító';
+  @override
+  String get shelfSameTitle => 'Azonos cím és szerző';
+  @override
+  String get shelfNotDuplicates => 'Nem duplikátumok';
+  @override
+  String get shelfDuplicatesAgain => 'Újra duplikátumként mutatás';
+  @override
+  String get shelfDuplicatesNone => 'Egyetlen könyv sincs meg kétszer';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Könyvek, amelyeket a Niman még nem nézett át: $count. '
+      'Továbbiak is előkerülhetnek.';
+  @override
+  String get shelfKeepTitle => 'Csak ez a könyv maradjon?';
+  @override
+  String get shelfKeepStays => 'A könyvtárban marad';
+  @override
+  String get shelfKeepFollows =>
+      'A többi hivatkozásai, jegyzetei és kiemelései átkerülnek a '
+      'megtartott könyvhöz.';
+  @override
+  String get shelfKeepDiffers =>
+      'A fájlok nem azonosak: a kiemelések és a könyvjelzők máshol '
+      'nyílhatnak meg.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'A(z) „$path” olvasási helye nem marad meg.';
+  @override
+  String get shelfKeepNotes =>
+      'E könyvek közül többnek is van saját jegyzete: mind megmarad, '
+      'de a csillagok és a vélemény csak az egyikből jelenik meg.';
+  @override
   String get shelfOpenPlace => 'Hely megnyitása';
   @override
   String get shelfSearch => 'Keresés a könyvek között';

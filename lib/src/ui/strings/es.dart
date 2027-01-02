@@ -8721,6 +8721,42 @@ final class SpanishStrings extends Strings {
       'La papelera está desactivada: un libro eliminado aquí no se podría '
       'recuperar';
   @override
+  String get shelfSameFile => 'Archivos idénticos';
+  @override
+  String get shelfSameIdentifier => 'Mismo identificador';
+  @override
+  String get shelfSameTitle => 'Mismo título y autor';
+  @override
+  String get shelfNotDuplicates => 'No son duplicados';
+  @override
+  String get shelfDuplicatesAgain => 'Volver a mostrar como duplicados';
+  @override
+  String get shelfDuplicatesNone => 'Ningún libro está repetido';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Libros que Niman aún debe examinar: $count. Podrían aparecer '
+      'otros.';
+  @override
+  String get shelfKeepTitle => '¿Conservar solo este libro?';
+  @override
+  String get shelfKeepStays => 'Se queda en la biblioteca';
+  @override
+  String get shelfKeepFollows =>
+      'Los enlaces, las notas y los resaltados de los demás pasan al '
+      'libro que conservas.';
+  @override
+  String get shelfKeepDiffers =>
+      'Los archivos no son idénticos: los resaltados y los marcadores '
+      'podrían abrirse en otro punto.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'El punto por el que ibas en «$path» no se conserva.';
+  @override
+  String get shelfKeepNotes =>
+      'Más de uno de estos libros tiene su propia nota: todas se '
+      'conservan, pero las estrellas y la reseña se mostrarán solo de '
+      'una.';
+  @override
   String get shelfOpenPlace => 'Abrir el lugar';
   @override
   String get shelfSearch => 'Buscar en los libros';

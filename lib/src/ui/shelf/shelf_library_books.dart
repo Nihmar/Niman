@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/shelf/covers/cover_request.dart';
+import 'package:niman/src/shelf/duplicates/book_duplicates.dart';
 import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
 import 'package:niman/src/shelf/library_shelf.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
@@ -38,6 +39,14 @@ final class ShelfLibraryBooks extends ChangeNotifier {
     if (shelf == null) return null;
     await shelf.want();
     return shelf.grid;
+  }
+
+  /// What finds the books that are there twice, as [grid] answers.
+  Future<BookDuplicatesSource?> duplicates() async {
+    final shelf = _shelf;
+    if (shelf == null) return null;
+    await shelf.want();
+    return shelf.duplicates;
   }
 
   /// Asks for the cover of [book].

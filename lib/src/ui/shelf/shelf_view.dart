@@ -10,11 +10,12 @@ import 'package:niman/src/ui/shelf/shelf_place.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 
 /// The Shelf's page (#1523): the library's books under their header, or the
-/// catalog the column opened, or a book's own page (#1524).
+/// catalog the column opened, or a book's own page (#1524), or the books that
+/// are there twice.
 ///
 /// On a wide window it is a page in the pane, and its column — **All**,
-/// **Reading**, **Unread**, **Read**, **Catalogs** and each catalog, **Add
-/// catalog** — is in the left island, as every place has its own
+/// **Reading**, **Unread**, **Read**, **Duplicates**, **Catalogs** and each
+/// catalog, **Add catalog** — is in the left island, as every place has its own
 /// (`ShelfColumn`). On a phone, and on a tablet held upright, the library's
 /// page is the whole tab, with a **Catalogs** button in its header; the
 /// column of a tablet lies over the page. A book's page stands where the
@@ -73,6 +74,7 @@ final class ShelfView extends StatelessWidget {
           catalogsOn: place.catalogs.enabled,
           columnBeside: columnBeside,
           onCatalogs: columnBeside ? null : place.openCatalogs,
+          onDuplicates: columnBeside ? null : place.openDuplicates,
           authors: place.authors,
           series: place.series,
           back: place.back,
@@ -90,7 +92,9 @@ final class ShelfView extends StatelessWidget {
       return KeyedSubtree(
         key: const Key('shelf-view'),
         child: catalog == null
-            ? (ShelfShape.inPane(context) ? place.bookPage() : null) ??
+            ? (ShelfShape.inPane(context)
+                      ? place.bookPage() ?? place.duplicatesPage()
+                      : null) ??
                   ShelfSelectionArea(
                     actions: place.bookActions,
                     back: place.back,

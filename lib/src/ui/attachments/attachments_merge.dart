@@ -16,7 +16,12 @@ import 'package:niman/src/ui/strings.dart';
 final class AttachmentsMerge {
   /// Merges over the shell's [rows]; [unused] finds what names a copy by
   /// something that is no link, null where nothing can.
-  const new({required this.rows, required this.unused});
+  const new({required this.rows, required this.unused}) : _ofBooks = false;
+
+  /// Merges the same book in several files, identical or not, over the
+  /// shell's [rows]. As when a book is deleted from the Books, the folders are
+  /// not walked first and nothing goes for good.
+  const new ofBooks({required this.rows}) : unused = null, _ofBooks = true;
 
   /// What is done to one file of the tree.
   final ShellRowActions rows;
@@ -24,19 +29,22 @@ final class AttachmentsMerge {
   /// What looks for a name in the texts.
   final UnusedFiles? unused;
 
+  final bool _ofBooks;
+
   /// Keeps the file at [kept] of [group] in the place of the others.
   /// [onProgress] hears how many notes have been gone through.
   Future<void> run(
     BuildContext context,
     DuplicateGroup group,
     String kept, {
-    required void Function(int done, int total) onProgress,
+    void Function(int done, int total)? onProgress,
   }) async {
     final ops = rows.controller.ops;
     if (ops == null) return;
     final trash = await ops.trashEnabled;
     if (!context.mounted) return;
     if (!trash) {
+      if (_ofBooks) return;
       final sure = await askAttachmentsDeletion(
         context,
         count: group.files.length - 1,
@@ -49,7 +57,7 @@ final class AttachmentsMerge {
     await rows.guard(() async {
       // A link another program wrote is to follow too, whether or not the
       // watch told of it.
-      await rows.controller.rescanNow();
+      if (!_ofBooks) await rows.controller.rescanNow();
       report = await ops.mergeDuplicates(
         group,
         kept,
@@ -60,6 +68,7 @@ final class AttachmentsMerge {
         },
         onProgress: onProgress,
         forGood: !trash,
+        evenIfDifferent: _ofBooks,
       );
       report!.trashed.forEach(rows.onDeleted);
       if (report!.rewritten.isNotEmpty) rows.onLinksRewritten?.call();

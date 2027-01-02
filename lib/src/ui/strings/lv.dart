@@ -8574,6 +8574,41 @@ final class LatvianStrings extends Strings {
   String get shelfTrashOff =>
       'Konteiners ir izslēgts: šeit izdzēstu grāmatu nevarētu atgūt';
   @override
+  String get shelfSameFile => 'Identiski faili';
+  @override
+  String get shelfSameIdentifier => 'Tas pats identifikators';
+  @override
+  String get shelfSameTitle => 'Tas pats nosaukums un autors';
+  @override
+  String get shelfNotDuplicates => 'Nav dublikāti';
+  @override
+  String get shelfDuplicatesAgain => 'Atkal rādīt kā dublikātus';
+  @override
+  String get shelfDuplicatesNone => 'Neviena grāmata neatkārtojas';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Grāmatas, kuras Niman vēl jāpārbauda: $count. Var atrasties '
+      'vēl citas.';
+  @override
+  String get shelfKeepTitle => 'Paturēt tikai šo grāmatu?';
+  @override
+  String get shelfKeepStays => 'Paliek bibliotēkā';
+  @override
+  String get shelfKeepFollows =>
+      'Pārējo saites, piezīmes un izcēlumi pāriet uz grāmatu, kuru '
+      'paturi.';
+  @override
+  String get shelfKeepDiffers =>
+      'Faili nav identiski: izcēlumi un grāmatzīmes var atvērties '
+      'citā vietā.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Vieta, kur biji grāmatā „$path”, netiek saglabāta.';
+  @override
+  String get shelfKeepNotes =>
+      'Vairākām no šīm grāmatām ir sava piezīme: visas paliek, bet '
+      'zvaigznes un atsauksme tiks rādītas tikai no vienas.';
+  @override
   String get shelfOpenPlace => 'Atvērt vietu';
   @override
   String get shelfSearch => 'Meklēt grāmatās';

@@ -8737,6 +8737,42 @@ final class DutchStrings extends Strings {
       'De prullenbak staat uit: een hier verwijderd boek zou niet terug te '
       'halen zijn';
   @override
+  String get shelfSameFile => 'Identieke bestanden';
+  @override
+  String get shelfSameIdentifier => 'Zelfde identificatie';
+  @override
+  String get shelfSameTitle => 'Zelfde titel en auteur';
+  @override
+  String get shelfNotDuplicates => 'Geen duplicaten';
+  @override
+  String get shelfDuplicatesAgain => 'Weer als duplicaten tonen';
+  @override
+  String get shelfDuplicatesNone => 'Geen enkel boek is dubbel';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Boeken die Niman nog moet bekijken: $count. Er kunnen er meer '
+      'opduiken.';
+  @override
+  String get shelfKeepTitle => 'Alleen dit boek houden?';
+  @override
+  String get shelfKeepStays => 'Blijft in de bibliotheek';
+  @override
+  String get shelfKeepFollows =>
+      'De links, notities en markeringen van de andere gaan over op '
+      'het boek dat je houdt.';
+  @override
+  String get shelfKeepDiffers =>
+      'De bestanden zijn niet identiek: markeringen en bladwijzers '
+      'kunnen op een andere plek openen.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Waar je was in ‘$path’ wordt niet bewaard.';
+  @override
+  String get shelfKeepNotes =>
+      'Meer dan één van deze boeken heeft een eigen notitie: ze '
+      'blijven allemaal, maar de sterren en de recensie worden van '
+      'slechts één getoond.';
+  @override
   String get shelfOpenPlace => 'Plek openen';
   @override
   String get shelfSearch => 'In de boeken zoeken';

@@ -8614,6 +8614,41 @@ final class IcelandicStrings extends Strings {
   String get shelfTrashOff =>
       'Korpur er óvirkur: ekki væri hægt að endurheimta bók sem er eytt hér';
   @override
+  String get shelfSameFile => 'Eins skrár';
+  @override
+  String get shelfSameIdentifier => 'Sama auðkenni';
+  @override
+  String get shelfSameTitle => 'Sami titill og höfundur';
+  @override
+  String get shelfNotDuplicates => 'Ekki tvítök';
+  @override
+  String get shelfDuplicatesAgain => 'Sýna aftur sem tvítök';
+  @override
+  String get shelfDuplicatesNone => 'Engin bók er til tvisvar';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Bækur sem Niman á eftir að skoða: $count. Fleiri gætu komið í '
+      'ljós.';
+  @override
+  String get shelfKeepTitle => 'Halda aðeins þessari bók?';
+  @override
+  String get shelfKeepStays => 'Verður áfram í safninu';
+  @override
+  String get shelfKeepFollows =>
+      'Tenglar, minnisblöð og áherslur hinna færast yfir á bókina sem '
+      'þú heldur.';
+  @override
+  String get shelfKeepDiffers =>
+      'Skrárnar eru ekki eins: áherslur og bókamerki gætu opnast á '
+      'öðrum stað.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Staðurinn þar sem þú varst í „$path“ geymist ekki.';
+  @override
+  String get shelfKeepNotes =>
+      'Fleiri en ein þessara bóka á sitt eigið minnisblað: þau '
+      'haldast öll, en stjörnur og umsögn birtast aðeins úr einu.';
+  @override
   String get shelfOpenPlace => 'Opna staðinn';
   @override
   String get shelfSearch => 'Leita í bókunum';

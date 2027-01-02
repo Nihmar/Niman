@@ -35,6 +35,8 @@ import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
 import 'package:niman/src/ui/shelf/cover/set_cover_flow.dart';
 import 'package:niman/src/ui/shelf/details/edit_details_flow.dart';
+import 'package:niman/src/ui/shelf/duplicates/shelf_duplicates.dart';
+import 'package:niman/src/ui/shelf/duplicates/shelf_duplicates_page.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/library_catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/online_comic_screen.dart';
@@ -62,9 +64,9 @@ final class ShelfPlace extends ChangeNotifier {
   /// browsing: the feeds, the answers about downloads and the thumbnails.
   /// Left out, the library's own engine answers (`LibraryCatalogDownloads`,
   /// its thumbnails); a test hands in fakes. [grid] answers for the library's
-  /// books, the library's own when null, [back] is where the shell offers the
-  /// system's Back to the Shelf first, and [host] what a library book's page
-  /// needs of the shell.
+  /// books and [twice] for its duplicates, the library's own when null,
+  /// [back] is where the shell offers the system's Back to the Shelf first,
+  /// and [host] what a library book's page needs of the shell.
   new({
     required this.session,
     required this.openFile,
@@ -75,6 +77,7 @@ final class ShelfPlace extends ChangeNotifier {
     CatalogDownloadsFactory? downloads,
     CatalogThumbnailBuilder? thumbnail,
     ShelfGridSourceFn? grid,
+    BookDuplicatesSourceFn? twice,
     this.back,
     this.host,
   }) {
@@ -83,6 +86,17 @@ final class ShelfPlace extends ChangeNotifier {
     books = ShelfLibraryBooks(session);
     _source = grid ?? books.grid;
     this.grid = ShelfGridController(source: _source, changed: books);
+    duplicates = ShelfDuplicates(
+      source: twice ?? books.duplicates,
+      changed: books,
+      trash: () async => await session.ops?.trashEnabled ?? false,
+      keep: switch (host?.keepOne) {
+        final keep? => (group, kept) async {
+          if (mounted()) await keep(context(), group.files, kept);
+        },
+        null => null,
+      },
+    );
     this.downloads = (downloads ?? _engine)(catalogs, _open, _readOnline);
     this.thumbnail = thumbnail ?? thumbnailsFrom(_thumbnailOf);
     pages = ShelfBookPages(
@@ -175,6 +189,9 @@ final class ShelfPlace extends ChangeNotifier {
   /// The books of the grid, under the filter and the order chosen.
   late final ShelfGridController grid;
 
+  /// The books that are there twice.
+  late final ShelfDuplicates duplicates;
+
   /// The books of the grid selected together.
   late final ShelfSelection selection;
 
@@ -196,6 +213,7 @@ final class ShelfPlace extends ChangeNotifier {
   late final ShelfGridSourceFn _source;
   String? _selected;
   ShelfBook? _book;
+  bool _twice = false;
   bool _disposed = false;
 
   /// The catalog on screen: the one the column picked, while the library has
@@ -206,13 +224,19 @@ final class ShelfPlace extends ChangeNotifier {
   /// The library book whose page stands in the pane, if one does.
   ShelfBook? get book => _book;
 
-  /// Whether a book's page or a catalog's stands in the grid's place.
-  bool get inside => _book != null || openCatalog != null;
+  /// Whether the duplicates stand in the grid's place, a book's page over them
+  /// or not.
+  bool get showsDuplicates => _twice;
+
+  /// Whether a book's page, a catalog's or the duplicates stand in the grid's
+  /// place.
+  bool get inside => _book != null || openCatalog != null || _twice;
 
   /// Whether the page shows exactly [state] and nothing else — all the books
   /// for null — and no catalog: the column's row for it is the selected one.
   bool showsState(ShelfReadState? state) =>
       openCatalog == null &&
+      !_twice &&
       grid.filter ==
           (state == null ? ShelfFilter.none : ShelfFilter(state: state));
 
@@ -225,6 +249,7 @@ final class ShelfPlace extends ChangeNotifier {
   void showState(ShelfReadState? state) {
     _selected = null;
     _book = null;
+    _twice = false;
     grid.filter = state == null ? ShelfFilter.none : ShelfFilter(state: state);
     _notify();
   }
@@ -243,6 +268,7 @@ final class ShelfPlace extends ChangeNotifier {
     selection.end();
     _selected = id;
     _book = null;
+    _twice = false;
     _notify();
   }
 
@@ -336,6 +362,54 @@ final class ShelfPlace extends ChangeNotifier {
     null => null,
   };
 
+  /// The **Duplicates**: in the pane, or over the shell.
+  void openDuplicates() {
+    if (_disposed || !mounted()) return;
+    selection.end();
+    final context = this.context();
+    if (ShelfShape.inPane(context)) {
+      _selected = null;
+      _book = null;
+      _twice = true;
+      return _notify();
+    }
+    unawaited(
+      routes.push(
+        context,
+        ShelfPageRoute(
+          builder: (context) => _duplicatesPage(
+            pushed: true,
+            onClose: () => closeShelfPage(context),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The page of the duplicates opened in the pane, if it is.
+  Widget? duplicatesPage() => _twice
+      ? _duplicatesPage(
+          pushed: false,
+          onClose: () {
+            _twice = false;
+            _notify();
+          },
+        )
+      : null;
+
+  Widget _duplicatesPage({
+    required bool pushed,
+    required VoidCallback onClose,
+  }) => ShelfDuplicatesPage(
+    duplicates: duplicates,
+    onBook: openBook,
+    onClose: onClose,
+    pushed: pushed,
+    covers: books.cover,
+    origin: originOf,
+    back: pushed ? null : back,
+  );
+
   /// Shows the books of the author called [name] in the grid: those the index
   /// files under that name, or, where it spells the name another way, those
   /// that have its words.
@@ -346,6 +420,7 @@ final class ShelfPlace extends ChangeNotifier {
     routes.closeAll();
     _selected = null;
     _book = null;
+    _twice = false;
     grid.filter = author == null
         ? ShelfFilter(text: name)
         : ShelfFilter(author: author);
@@ -439,6 +514,7 @@ final class ShelfPlace extends ChangeNotifier {
     bookActions.dispose();
     selection.dispose();
     grid.dispose();
+    duplicates.dispose();
     books.dispose();
     if (downloads case final ChangeNotifier notifier) notifier.dispose();
     catalogs.dispose();

@@ -571,6 +571,7 @@ void main() {
       WidgetTester tester,
       Size size, {
       List<String> notes = const ['alpha.md', 'beta.md'],
+      bool twice = false,
     }) async {
       driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
       setSurfaceSize(tester, size);
@@ -578,28 +579,31 @@ void main() {
       addTearDown(() => dir.deleteSync(recursive: true));
       final db = IndexDatabase(NativeDatabase.memory());
       addTearDown(() => tester.runAsync(db.close));
-      final book = writeTestEpub(
-        p.join(dir.path, 'Zeno.epub'),
-        chapters: [(path: 'c1.xhtml', body: '<p>Text.</p>')],
-        title: 'Zeno',
-        metadata: '<dc:creator>Italo Svevo</dc:creator>',
-      ).statSync();
-      await tester.runAsync(
-        () => db
-            .into(db.notes)
-            .insert(
-              NotesCompanion.insert(
-                path: 'Zeno.epub',
-                parent: 0,
-                name: 'Zeno.epub',
-                nameKey: nameSortKey('Zeno.epub'),
-                isDir: false,
-                size: book.size,
-                modified: book.modified,
-                created: book.modified,
+      final names = ['Zeno.epub', if (twice) 'Zeno again.epub'];
+      for (final name in names) {
+        final book = writeTestEpub(
+          p.join(dir.path, name),
+          chapters: [(path: 'c1.xhtml', body: '<p>Text.</p>')],
+          title: 'Zeno',
+          metadata: '<dc:creator>Italo Svevo</dc:creator>',
+        ).statSync();
+        await tester.runAsync(
+          () => db
+              .into(db.notes)
+              .insert(
+                NotesCompanion.insert(
+                  path: name,
+                  parent: 0,
+                  name: name,
+                  nameKey: nameSortKey(name),
+                  isDir: false,
+                  size: book.size,
+                  modified: book.modified,
+                  created: book.modified,
+                ),
               ),
-            ),
-      );
+        );
+      }
       final shelf = controller.shelf = LibraryShelf(
         root: dir.path,
         db: db,
@@ -625,7 +629,9 @@ void main() {
       for (final name in ['alpha', 'beta']) {
         await controller.createNote(parentPath: '', name: name);
       }
-      await controller.seedFile('Zeno.epub');
+      for (final name in names) {
+        await controller.seedFile(name);
+      }
       await settle(tester);
       for (final name in notes) {
         await tester.tap(noteRow(name));
@@ -691,6 +697,25 @@ void main() {
         expect(note(), 'alpha.md');
       }, variant: desktopDensity);
     }
+
+    testWidgets('a book that is there twice is kept once, by the library '
+        'itself', (tester) async {
+      await boot(tester, const Size(1400, 900), notes: const [], twice: true);
+      await tester.tap(find.byKey(const Key('rail-shelf')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('shelf-column-duplicates')));
+      final keep = find.byKey(const Key('book-duplicates-keep-Zeno.epub'));
+      await until(tester, () => keep.evaluate().isNotEmpty);
+      await tester.tap(keep);
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('keep-book-confirm')));
+      await until(tester, () => controller.merges.isNotEmpty);
+      await settle(tester);
+      final (paths, kept) = controller.merges.single;
+      expect(paths.toSet(), {'Zeno.epub', 'Zeno again.epub'});
+      expect(kept, 'Zeno.epub');
+      expect(find.text(AppStrings.attachmentsTrashed(1)), findsOne);
+    }, variant: desktopDensity);
 
     testWidgets("the title bar's arrow is there for a book's page with no note "
         'to go back to', (tester) async {

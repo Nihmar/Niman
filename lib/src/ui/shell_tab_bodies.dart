@@ -15,6 +15,7 @@ import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachments/attachments_host.dart';
+import 'package:niman/src/ui/attachments/attachments_merge.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart';
 import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/home/action_runner.dart';
@@ -342,6 +343,9 @@ final class ShellTabBodies {
       delete: (context, paths) => paths.length == 1
           ? treeMenus.rows.delete(context, paths.single)
           : marked.delete(context, paths),
+      keepOne: (context, group, kept) =>
+          AttachmentsMerge.ofBooks(rows: treeMenus.rows)
+              .run(context, group, kept),
       saveFile: seams.saveExportFile,
       pickFolder: seams.pickExportFolder,
     ),

@@ -8582,6 +8582,41 @@ final class NorwegianStrings extends Strings {
   String get shelfTrashOff =>
       'Papirkorgen er av: en bok slettet her kunne ikke hentes tilbake';
   @override
+  String get shelfSameFile => 'Identiske filer';
+  @override
+  String get shelfSameIdentifier => 'Samme identifikator';
+  @override
+  String get shelfSameTitle => 'Samme tittel og forfatter';
+  @override
+  String get shelfNotDuplicates => 'Ikke duplikater';
+  @override
+  String get shelfDuplicatesAgain => 'Vis som duplikater igjen';
+  @override
+  String get shelfDuplicatesNone => 'Ingen bok finnes to ganger';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Bøker Niman ennå ikke har sett på: $count. Flere kan dukke '
+      'opp.';
+  @override
+  String get shelfKeepTitle => 'Beholde bare denne boken?';
+  @override
+  String get shelfKeepStays => 'Blir i biblioteket';
+  @override
+  String get shelfKeepFollows =>
+      'Lenkene, notatene og uthevingene til de andre går over til '
+      'boken du beholder.';
+  @override
+  String get shelfKeepDiffers =>
+      'Filene er ikke identiske: uthevinger og bokmerker kan åpnes et '
+      'annet sted.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Stedet du var kommet til i «$path», tas ikke vare på.';
+  @override
+  String get shelfKeepNotes =>
+      'Flere av disse bøkene har sitt eget notat: alle beholdes, men '
+      'stjernene og anmeldelsen vises bare fra ett av dem.';
+  @override
   String get shelfOpenPlace => 'Åpne stedet';
   @override
   String get shelfSearch => 'Søk i bøkene';

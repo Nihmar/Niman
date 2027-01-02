@@ -8793,6 +8793,42 @@ final class GermanStrings extends Strings {
       'Der Papierkorb ist aus: Ein hier gelöschtes Buch ließe sich nicht '
       'zurückholen';
   @override
+  String get shelfSameFile => 'Identische Dateien';
+  @override
+  String get shelfSameIdentifier => 'Gleiche Kennung';
+  @override
+  String get shelfSameTitle => 'Gleicher Titel und Autor';
+  @override
+  String get shelfNotDuplicates => 'Keine Duplikate';
+  @override
+  String get shelfDuplicatesAgain => 'Wieder als Duplikate anzeigen';
+  @override
+  String get shelfDuplicatesNone => 'Kein Buch ist doppelt vorhanden';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Bücher, die Niman noch prüfen muss: $count. Es können weitere '
+      'Duplikate auftauchen.';
+  @override
+  String get shelfKeepTitle => 'Nur dieses Buch behalten?';
+  @override
+  String get shelfKeepStays => 'Bleibt in der Bibliothek';
+  @override
+  String get shelfKeepFollows =>
+      'Die Links, Notizen und Markierungen der anderen gehen auf das '
+      'behaltene Buch über.';
+  @override
+  String get shelfKeepDiffers =>
+      'Die Dateien sind nicht identisch: Markierungen und Lesezeichen '
+      'können sich an einer anderen Stelle öffnen.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Die Lesestelle in „$path“ bleibt nicht erhalten.';
+  @override
+  String get shelfKeepNotes =>
+      'Mehrere dieser Bücher haben eine eigene Notiz: Alle bleiben '
+      'erhalten, aber Sterne und Rezension werden nur aus einer '
+      'angezeigt.';
+  @override
   String get shelfOpenPlace => 'Stelle öffnen';
   @override
   String get shelfSearch => 'In den Büchern suchen';

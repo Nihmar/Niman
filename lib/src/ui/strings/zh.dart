@@ -7775,6 +7775,33 @@ final class ChineseStrings extends Strings {
   @override
   String get shelfTrashOff => '回收站已关闭：在此删除的书将无法找回';
   @override
+  String get shelfSameFile => '相同的文件';
+  @override
+  String get shelfSameIdentifier => '标识符相同';
+  @override
+  String get shelfSameTitle => '书名和作者相同';
+  @override
+  String get shelfNotDuplicates => '不是重复';
+  @override
+  String get shelfDuplicatesAgain => '重新显示为重复';
+  @override
+  String get shelfDuplicatesNone => '没有重复的图书';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Niman 尚未检查的图书：$count。之后可能还会发现其他重复。';
+  @override
+  String get shelfKeepTitle => '只保留这本书？';
+  @override
+  String get shelfKeepStays => '留在资料库中';
+  @override
+  String get shelfKeepFollows => '其他图书的链接、笔记和高亮会转到你保留的图书。';
+  @override
+  String get shelfKeepDiffers => '这些文件并不相同：高亮和书签可能会在别的位置打开。';
+  @override
+  String shelfKeepPlaceLost(String path) => '“$path”的阅读位置不会保留。';
+  @override
+  String get shelfKeepNotes => '这些图书中有多本各有自己的笔记：笔记都会保留，但显示的星级和书评只来自其中一条。';
+  @override
   String get shelfOpenPlace => '打开该处';
   @override
   String get shelfSearch => '搜索书籍';

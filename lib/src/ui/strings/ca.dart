@@ -8731,6 +8731,42 @@ final class CatalanStrings extends Strings {
       'La paperera està desactivada: un llibre eliminat aquí no es podria '
       'recuperar';
   @override
+  String get shelfSameFile => 'Fitxers idèntics';
+  @override
+  String get shelfSameIdentifier => 'Mateix identificador';
+  @override
+  String get shelfSameTitle => 'Mateix títol i autor';
+  @override
+  String get shelfNotDuplicates => 'No són duplicats';
+  @override
+  String get shelfDuplicatesAgain => 'Torna a mostrar com a duplicats';
+  @override
+  String get shelfDuplicatesNone => 'Cap llibre no està repetit';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Llibres que Niman encara ha d’examinar: $count. En podrien '
+      'aparèixer d’altres.';
+  @override
+  String get shelfKeepTitle => 'Vols conservar només aquest llibre?';
+  @override
+  String get shelfKeepStays => 'Es queda a la biblioteca';
+  @override
+  String get shelfKeepFollows =>
+      'Els enllaços, les notes i els ressaltats dels altres passen al '
+      'llibre que conserves.';
+  @override
+  String get shelfKeepDiffers =>
+      'Els fitxers no són idèntics: els ressaltats i els marcadors es '
+      'podrien obrir en un altre punt.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'El punt on eres a «$path» no es conserva.';
+  @override
+  String get shelfKeepNotes =>
+      'Més d’un d’aquests llibres té una nota pròpia: totes es '
+      'conserven, però les estrelles i la ressenya es mostraran d’una '
+      'de sola.';
+  @override
   String get shelfOpenPlace => 'Obre el lloc';
   @override
   String get shelfSearch => 'Cerca entre els llibres';
