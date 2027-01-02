@@ -6,6 +6,20 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.6.9] - 2027-01-02
+
+A quicker **Keep one**, and a notification that does not keep you waiting.
+
+**Projects are still under heavy development:** how they work may change in
+future updates.
+
+### Changed
+- **Attachments** (#1697): **Keep one** is quicker for a file whose name is made of common words, where it could still take half a minute on a phone.
+- **Debug log** (#1698): on Android, it says whether the **Keep Niman open** notification came up, and what may hide it.
+
+### Fixed
+- **Android** (#1698): the **Keep Niman open** notification asks to be shown as soon as Niman starts. Android could hold it back for ten seconds, and Niman opened again after a force stop seemed to have none.
+
 ## [0.6.8] - 2027-01-02
 
 The books you have twice, and a desktop made for the pointer.
