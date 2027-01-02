@@ -84,7 +84,7 @@ Future<T?> showFormPopover<T>(
   );
 }
 
-/// Under the anchor with the ends aligned, pushed back inside the window
+/// Under the anchor with the starts aligned, pushed back inside the window
 /// where there is no room; in the middle without one.
 final class _BesideAnchor extends SingleChildLayoutDelegate {
   const new(this.anchor, this.direction);
@@ -111,8 +111,8 @@ final class _BesideAnchor extends SingleChildLayoutDelegate {
     final anchor = this.anchor;
     if (anchor == null) return size.center(-child.center(Offset.zero));
     final x = direction == TextDirection.ltr
-        ? anchor.right - child.width
-        : anchor.left;
+        ? anchor.left
+        : anchor.right - child.width;
     return Offset(
       x.clamp(_margin, size.width - _margin - child.width),
       (anchor.bottom + _gap).clamp(

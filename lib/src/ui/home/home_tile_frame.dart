@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 
 /// One tile's card.
 final class HomeTileFrame extends StatelessWidget {
@@ -81,9 +82,22 @@ final class HomeTileFrame extends StatelessWidget {
   }
 }
 
-/// The look of a button on a tile: tonal, its icon in the accent.
+/// The look of a button on a tile: tonal, its icon in the accent, and an
+/// outline alone where a pointer is.
 ButtonStyle homeTileButtonStyle(BuildContext context) {
-  final scheme = Theme.of(context).colorScheme;
+  final theme = Theme.of(context);
+  final scheme = theme.colorScheme;
+  // A pointer's has a line and no fill: the tile is what is looked at.
+  if (pointerDense(theme)) {
+    return FilledButton.styleFrom(
+      backgroundColor: Colors.transparent,
+      foregroundColor: scheme.primary,
+      iconColor: scheme.primary,
+      elevation: 0,
+      shadowColor: Colors.transparent,
+      side: BorderSide(color: scheme.outlineVariant),
+    );
+  }
   return FilledButton.styleFrom(
     backgroundColor: scheme.secondaryContainer,
     foregroundColor: scheme.onSecondaryContainer,

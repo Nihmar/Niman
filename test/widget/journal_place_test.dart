@@ -139,6 +139,23 @@ void main() {
       expect(find.byKey(const Key('journal-page-today')), findsNothing);
     });
 
+    testWidgets("a pointer's entry is a row, and its actions stand by their "
+        'headings', (tester) async {
+      await pump(tester);
+      final row = find.byKey(const Key('journal-page-open'));
+      expect(
+        tester.getSize(row).width,
+        JournalDayPage.readingWidth,
+        reason: 'a click anywhere on it opens it',
+      );
+      final heading = tester.getRect(find.text(AppStrings.journalEvents));
+      final add = tester.getRect(
+        find.byKey(const Key('journal-page-add-event')),
+      );
+      expect(add.left - heading.right, lessThan(16));
+      expect(find.byType(FilledButton), findsNothing);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+
     testWidgets('an entry shows its first words and Open; a day with none '
         'says so, with Write', (tester) async {
       await pump(tester);
@@ -248,7 +265,7 @@ void main() {
         expect(find.byType(BottomSheet), findsNothing);
         final panel = tester.getRect(key('form-popover'));
         expect(panel.top, greaterThan(button.bottom));
-        expect(panel.right, moreOrLessEquals(button.right, epsilon: 1));
+        expect(panel.left, moreOrLessEquals(button.left, epsilon: 1));
         final field = tester.widget<EditableText>(
           find.descendant(
             of: key('calendar-event-text'),

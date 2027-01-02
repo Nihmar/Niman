@@ -1,8 +1,10 @@
 /// One section of the journal's day page: its heading, with its action at
-/// the right, and what it holds under them.
+/// the right, or right after it where a pointer is, and what it holds under
+/// them.
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 
 /// A heading line as tall with its action as without, so a section whose
 /// action comes and goes with the library's features keeps its place.
@@ -26,6 +28,12 @@ final class JournalDaySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final name = Text(
+      title,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -34,16 +42,13 @@ final class JournalDaySection extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: headingHeight),
           child: Row(
             children: [
-              Expanded(
-                child: Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
+              // A pointer's action is part of the line it belongs to, not at
+              // the far end of the page.
+              if (pointerDense(theme)) ...[
+                Flexible(child: name),
+                const SizedBox(width: 8),
+              ] else
+                Expanded(child: name),
               ?action,
             ],
           ),
@@ -55,7 +60,7 @@ final class JournalDaySection extends StatelessWidget {
 }
 
 /// The small button a section's heading carries: an outline icon and a
-/// word, in the tonal fill.
+/// word, in the tonal fill under a thumb and with none for a pointer.
 final class JournalSectionButton extends StatelessWidget {
   /// A button with [icon] and [label].
   const new({
@@ -75,13 +80,19 @@ final class JournalSectionButton extends StatelessWidget {
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) => FilledButton.tonalIcon(
-    onPressed: onPressed,
-    icon: Icon(icon, size: 18),
-    label: Text(label),
-    style: FilledButton.styleFrom(
-      visualDensity: VisualDensity.compact,
-      shape: const StadiumBorder(),
-    ),
-  );
+  Widget build(BuildContext context) => pointerDense(Theme.of(context))
+      ? TextButton.icon(
+          onPressed: onPressed,
+          icon: Icon(icon, size: 16),
+          label: Text(label),
+        )
+      : FilledButton.tonalIcon(
+          onPressed: onPressed,
+          icon: Icon(icon, size: 18),
+          label: Text(label),
+          style: FilledButton.styleFrom(
+            visualDensity: VisualDensity.compact,
+            shape: const StadiumBorder(),
+          ),
+        );
 }

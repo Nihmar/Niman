@@ -7,6 +7,7 @@ import 'package:niman/src/flashcards/deck_summary.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
 import 'package:niman/src/ui/home/home_tile_room.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The decks to study today.
@@ -94,6 +95,7 @@ final class StudyTile extends StatelessWidget {
               ],
             ),
             foot: _studyButton(
+              context,
               first,
               named: homeTileHolds(context, box.maxWidth, 180),
             ),
@@ -104,12 +106,19 @@ final class StudyTile extends StatelessWidget {
   }
 
   /// Study on [deck]: its cards and its name, or its cards alone.
-  Widget _studyButton(DeckSummary deck, {required bool named}) {
+  Widget _studyButton(
+    BuildContext context,
+    DeckSummary deck, {
+    required bool named,
+  }) {
     final name =
         '${AppStrings.flashcardsStudyCount(deck.toStudy)} · '
         '${deck.name}';
     final button = FilledButton.tonalIcon(
       key: const Key('home-study-first'),
+      style: pointerDense(Theme.of(context))
+          ? homeTileButtonStyle(context)
+          : null,
       onPressed: () => host.study([deck.path], deck.name),
       icon: const Icon(Icons.play_arrow_outlined),
       label: named

@@ -218,9 +218,7 @@ void main() {
       expect(key('calendar-event-form'), findsOne);
       expect(find.textContaining('12 October'), findsWidgets);
       expect(
-        tester
-            .widget<TextButton>(key('calendar-event-dialog-repeat'))
-            .onPressed,
+        tester.widget<InkWell>(key('calendar-event-dialog-repeat')).onTap,
         isNull,
       );
       final preview = tester.widget<Text>(
@@ -364,10 +362,10 @@ void main() {
             of: key('calendar-event-day'),
             matching: find.byType(Text),
           ),
-          // The row's name, then the day.
+          // The row's name and the day.
         )
-        .last
-        .data!;
+        .map((text) => text.data)
+        .join(' ');
 
     Future<void> endOn(WidgetTester tester, int day) async {
       await tester.tap(key('calendar-event-ends'));
@@ -475,7 +473,7 @@ void main() {
       // Nothing to ask: there is one of it.
       expect(key('journal-event-scope'), findsNothing);
       expect(
-        tester.widget<TextButton>(key('calendar-event-day')).onPressed,
+        tester.widget<InkWell>(key('calendar-event-day')).onTap,
         isNotNull,
       );
 
@@ -562,7 +560,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        tester.widget<TextButton>(key('calendar-event-day')).onPressed,
+        tester.widget<InkWell>(key('calendar-event-day')).onTap,
         isNotNull,
       );
       await pickDay(tester, 14, phone: false);
@@ -658,9 +656,7 @@ void main() {
       expect(find.textContaining('19 October'), findsWidgets);
       // This and following may change the rule.
       expect(
-        tester
-            .widget<TextButton>(key('calendar-event-dialog-repeat'))
-            .onPressed,
+        tester.widget<TextButton>(key('calendar-event-dialog-repeat')).onPressed,
         isNotNull,
       );
 
