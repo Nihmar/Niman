@@ -85,6 +85,18 @@ void main() {
     expect(report.partial, isFalse);
   });
 
+  test('books are files like any other, in whatever folder', () async {
+    await write('Books/Ann/Dune.epub', filled(300, 1));
+    await write('Downloads/dune (1).epub', filled(300, 1));
+    await scan();
+    expect(
+      [for (final paths in pathsOf(await finder.find())) paths.toSet()],
+      [
+        {'Books/Ann/Dune.epub', 'Downloads/dune (1).epub'},
+      ],
+    );
+  });
+
   test('the most used is proposed, then the oldest, then the shortest '
       'path', () async {
     await write('used.png', filled(50, 1), age: 1);
