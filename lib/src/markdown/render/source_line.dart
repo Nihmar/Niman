@@ -276,7 +276,8 @@ final class SourceLine extends StatelessWidget {
   }
 
   /// The line as [spot] says to draw it, rebuilt when a formula the line
-  /// waits for is typeset.
+  /// waits for is typeset. A table's row waits for its whole table's: a formula
+  /// in another row is as wide as the column they share.
   Widget _listeningToFormulas() {
     Widget line() => CaretSpotBuilder(
       spot: spot,
@@ -286,7 +287,10 @@ final class SourceLine extends StatelessWidget {
     final cache = mathCache;
     if (!hideMarkers ||
         cache == null ||
-        !styled.tokens.any((token) => token.kind == TokenKind.mathInline)) {
+        (tableRow == null &&
+            !styled.tokens.any(
+              (token) => token.kind == TokenKind.mathInline,
+            ))) {
       return line();
     }
     // A new widget each time: the same instance handed back is one the

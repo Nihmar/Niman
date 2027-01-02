@@ -140,6 +140,7 @@ abstract final class LiveTableLayout {
           final wrapped = LiveTableWrap.wrappedRow(
             lines[row],
             by,
+            rows[row].rooms,
             cells[row],
             fitted,
             edges,

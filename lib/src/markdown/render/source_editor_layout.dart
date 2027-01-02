@@ -120,6 +120,7 @@ final class SourceEditorLayout {
     scaler: () => metrics.scaler,
     ambient: () => metrics.ambient,
     widthOf: _widthOf,
+    mathCache: () => editor.services.mathCache,
   );
 
   /// Where the lines are drawn, in the scroll view's coordinates, and which

@@ -4,7 +4,9 @@ library;
 
 import 'package:flutter/painting.dart';
 import 'package:niman/src/editor/highlighting.dart';
+import 'package:niman/src/markdown/render/live_inline_math.dart';
 import 'package:niman/src/markdown/render/live_table_counts.dart';
+import 'package:niman/src/markdown/render/live_table_row.dart';
 import 'package:niman/src/markdown/render/live_table_row_work.dart';
 import 'package:niman/src/markdown/render/table_measure.dart';
 
@@ -12,10 +14,12 @@ import 'package:niman/src/markdown/render/table_measure.dart';
 abstract final class LiveTableSpans {
   /// How wide `[start, end)` of [text] is drawn, its marks left out, the
   /// rest in its tokens' styles over [style]; and how many characters of
-  /// marks it has, and how many of them come before its first glyph.
+  /// marks it has, and how many of them come before its first glyph. A formula
+  /// is as wide as its room in [rooms], and not as its source.
   static LiveTableMeasured measure(
     String text,
     List<Token> tokens,
+    List<LiveTableRoom> rooms,
     int start,
     int end,
     TextStyle style,
@@ -27,6 +31,7 @@ abstract final class LiveTableSpans {
     final spans = LiveTableSpans.spans(
       text,
       tokens,
+      rooms,
       start,
       end,
       hiddenAtRest,
@@ -34,20 +39,18 @@ abstract final class LiveTableSpans {
     );
     var hidden = 0;
     int? lead;
-    var at = start;
-    for (final token in tokens) {
-      if (token.end <= at || token.start >= end) continue;
-      final from = token.start < at ? at : token.start;
-      final to = token.end > end ? end : token.end;
-      if (from > at) lead ??= hidden;
-      if (hiddenAtRest(token)) {
+    for (final (from, to, token, room) in _segments(
+      tokens,
+      rooms,
+      start,
+      end,
+    )) {
+      if (room == null && token != null && hiddenAtRest(token)) {
         hidden += to - from;
       } else {
         lead ??= hidden;
       }
-      at = to;
     }
-    if (at < end) lead ??= hidden;
     LiveTableCounts.measurements++;
     final widths = measureTableCell(
       TextSpan(children: spans, style: style),
@@ -68,14 +71,22 @@ abstract final class LiveTableSpans {
   static List<InlineSpan> spans(
     String text,
     List<Token> tokens,
+    List<LiveTableRoom> rooms,
     int start,
     int end,
     bool Function(Token token) hiddenAtRest,
     TextStyle? Function(Token token) styleOf,
   ) {
     return <InlineSpan>[
-      for (final (from, to, token) in _segments(tokens, start, end))
-        if (token == null)
+      for (final (from, to, token, room) in _segments(
+        tokens,
+        rooms,
+        start,
+        end,
+      ))
+        if (room != null)
+          TextSpan(text: unbrokenSource(to - from), style: room.style)
+        else if (token == null)
           TextSpan(text: text.substring(from, to))
         else if (!hiddenAtRest(token))
           TextSpan(text: text.substring(from, to), style: styleOf(token)),
@@ -86,12 +97,13 @@ abstract final class LiveTableSpans {
   /// [spans] draws of it, its hidden marks left out.
   static List<(int, int)> shownOf(
     List<Token> tokens,
+    List<LiveTableRoom> rooms,
     int start,
     int end,
     bool Function(Token token) hiddenAtRest,
   ) => <(int, int)>[
-    for (final (from, to, token) in _segments(tokens, start, end))
-      if (token == null || !hiddenAtRest(token)) (from, to),
+    for (final (from, to, token, room) in _segments(tokens, rooms, start, end))
+      if (room != null || token == null || !hiddenAtRest(token)) (from, to),
   ];
 
   /// The source offset the drawn text's offset [drawn] stands for, [shown]
@@ -110,24 +122,32 @@ abstract final class LiveTableSpans {
   }
 
   /// `[start, end)` cut at [tokens]' edges: each token's stretch, clipped to
-  /// it, and the stretches between them, which have no token.
-  static List<(int, int, Token?)> _segments(
+  /// it, and the stretches between them, which have no token. The tokens of a
+  /// formula that has a room in [rooms] are one stretch, the room's.
+  static List<(int, int, Token?, LiveTableRoom?)> _segments(
     List<Token> tokens,
+    List<LiveTableRoom> rooms,
     int start,
     int end,
   ) {
-    if (end <= start) return const <(int, int, Token?)>[];
-    final segments = <(int, int, Token?)>[];
+    final segments = <(int, int, Token?, LiveTableRoom?)>[];
+    if (end <= start) return segments;
     var at = start;
     for (final token in tokens) {
       if (token.end <= at || token.start >= end) continue;
-      final from = token.start < at ? at : token.start;
-      final to = token.end > end ? end : token.end;
-      if (from > at) segments.add((at, from, null));
-      segments.add((from, to, token));
+      LiveTableRoom? room;
+      for (final one in rooms) {
+        if (token.start >= one.start && token.end <= one.end) room = one;
+      }
+      final first = room?.start ?? token.start;
+      final last = room?.end ?? token.end;
+      final from = first < at ? at : first;
+      final to = last > end ? end : last;
+      if (from > at) segments.add((at, from, null, null));
+      segments.add((from, to, token, room));
       at = to;
     }
-    if (at < end) segments.add((at, end, null));
+    if (at < end) segments.add((at, end, null, null));
     return segments;
   }
 }

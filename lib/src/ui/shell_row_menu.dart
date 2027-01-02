@@ -7,6 +7,7 @@
 /// the chosen action's name, or null — the shell runs it.
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/convert/convert_source.dart' show convertKindOf;
 import 'package:niman/src/core/files.dart';
@@ -543,9 +544,11 @@ _RowMenuParts _rowMenuParts(
         destructive: false,
       ),
     // Any note, folders excluded: the next placed note widget adopts
-    // the pin (issue 6). Shown everywhere; off Android the pin just
-    // reports itself unavailable.
-    if (!note.isDir && features.isOn(LibraryFeature.widgets))
+    // the pin (issue 6). Android's alone: an Apple widget chooses its note
+    // itself, and Linux and Windows have none.
+    if (!note.isDir &&
+        defaultTargetPlatform == TargetPlatform.android &&
+        features.isOn(LibraryFeature.widgets))
       (
         key: const Key('menu-pin-widget'),
         icon: Icons.widgets_outlined,

@@ -6,10 +6,13 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:niman/src/frontmatter/parser.dart';
+import 'package:niman/src/markdown/drawn_text.dart';
+import 'package:niman/src/markdown/read_parser.dart';
 import 'package:path/path.dart' as p;
 
 /// The opening text of the note at [path] in the library at [root]: its
-/// frontmatter and a leading heading left out, whole lines only.
+/// frontmatter and a leading heading left out, whole lines only, as it reads
+/// and not as its Markdown is written.
 ///
 /// Only the first [bytes] are read, so a novel-length note costs what a
 /// short one does; the read runs on a background isolate, as every open
@@ -49,5 +52,9 @@ String _preview(String path, int bytes) {
   }
   final lines = text.split('\n').skipWhile((l) => l.trim().isEmpty).toList();
   if (lines.isNotEmpty && lines.first.startsWith('# ')) lines.removeAt(0);
-  return lines.join('\n').trim();
+  return [
+    for (final block in ReadParser().ofText(lines.join('\n')))
+      // An item's number and a row's cells are set apart by a tab.
+      copiedTextOf(block).replaceAll('\t', ' ').trim(),
+  ].where((text) => text.isNotEmpty).join('\n');
 }

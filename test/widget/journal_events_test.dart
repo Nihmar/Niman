@@ -79,6 +79,40 @@ void main() {
     expect(find.text('18-19'), findsNothing);
   });
 
+  for (final clock in [false, true]) {
+    testWidgets('a long time stays on one line, and the events under each '
+        'other (clock: $clock)', (tester) async {
+      await pump(
+        tester,
+        clockTimes: clock,
+        calendar: calendarSnapshotOf(
+          const CalendarFileContent(
+            lines: [
+              CalendarRawLine(
+                '2026-10-12 w42 Mon  8-9 standup. 10-1130 retro. '
+                    '13:30-14:45 call.',
+                '\n',
+              ),
+            ],
+          ),
+        ),
+      );
+
+      for (final time
+          in clock
+              ? ['08:00–09:00', '10:00–11:30', '13:30–14:45']
+              : ['8-9', '10-1130', '13:30-14:45']) {
+        // A line of the times' text is 16 tall.
+        expect(tester.getSize(find.text(time)).height, 16, reason: time);
+      }
+
+      double leftOf(String text) =>
+          tester.getTopLeft(find.textContaining(text, findRichText: true)).dx;
+      expect(leftOf('retro'), leftOf('standup'));
+      expect(leftOf('call'), leftOf('standup'));
+    });
+  }
+
   testWidgets("a goal's label wears the palette's goal colour (#730)", (
     tester,
   ) async {

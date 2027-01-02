@@ -2,12 +2,17 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/markdown/table/markdown_table.dart';
 
 /// A stretch of a row's source drawn as nothing `width` wide: the pipes and
 /// the spaces between two cells' text.
 typedef LiveTableGap = ({int start, int end, double width});
+
+/// A stretch of a row's source drawn as the room of something else, in
+/// `style`: an inline formula's, as wide as the formula typeset over it.
+typedef LiveTableRoom = ({int start, int end, TextStyle style});
 
 /// One cell's text on one visual line of a row laid out in fitted columns:
 /// the stretch of the row's source it holds, and where its left edge stands
