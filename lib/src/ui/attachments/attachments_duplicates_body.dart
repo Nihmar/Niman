@@ -71,6 +71,13 @@ final class AttachmentsDuplicatesBody extends StatelessWidget {
         key: const Key('duplicates-progress'),
         textAlign: TextAlign.center,
       ),
+      const SizedBox(height: 4),
+      // Why the total is not every file of the library.
+      Text(
+        AppStrings.attachmentsDuplicatesHint,
+        textAlign: TextAlign.center,
+        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+      ),
       const SizedBox(height: 12),
       OutlinedButton(
         key: const Key('duplicates-stop'),

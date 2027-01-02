@@ -140,6 +140,9 @@ final class _Merge {
   final Map<String, ({String? name, CarriedRecords records})> _gone = {};
   final Map<String, MergeStay> _stayed = {};
 
+  /// How long the texts took to be looked in for the names of the copies.
+  int _lookedForMs = 0;
+
   late final MergedNotes _notes = MergedNotes(
     root: _of.root,
     writer: _of.writer,
@@ -168,9 +171,12 @@ final class _Merge {
     Iterable<String> paths,
     LinkRewriteProgress? onProgress,
   ) async {
+    final clock = Stopwatch()..start();
     await _of.writer.indexed;
     final rows = await _of.dao.byPaths([_kept, ...paths]);
     final copies = await _identical(paths, rows);
+    final comparedMs = clock.elapsedMilliseconds;
+    var rewrittenMs = comparedMs;
     if (copies.isNotEmpty) {
       final keptRow = rows[_kept]!;
       final instead = KeptInstead(
@@ -188,6 +194,7 @@ final class _Merge {
         // What was not rewritten is found below, copy by copy.
         _log.warning('the links were not all gone through: $error');
       }
+      rewrittenMs = clock.elapsedMilliseconds;
       for (final MapEntry(key: copy, value: check) in copies.entries) {
         final stay = await _remove(copy, check, instead);
         if (stay != null) _stayed[copy] = stay;
@@ -197,6 +204,12 @@ final class _Merge {
       _log.info('the copy "$path" stays: ${why.name}');
     }
     final rewritten = [..._notes.rewritten, ..._lines.rewritten];
+    _log.info(
+      'kept one of ${paths.length + 1}: compared in $comparedMs ms, links in '
+      '${rewrittenMs - comparedMs} ms, ${_gone.length} taken away in '
+      '${clock.elapsedMilliseconds - rewrittenMs} ms (looked for in the texts '
+      'in $_lookedForMs ms)',
+    );
     return MergeReport(
       trashed: _gone.keys.toList(),
       stayed: Map.unmodifiable(_stayed),
@@ -313,11 +326,14 @@ final class _Merge {
   }
 
   Future<bool> _isStillNamed(String path) async {
+    final clock = Stopwatch()..start();
     try {
       return await _stillNamed?.call(path) ?? false;
     } on Object catch (error) {
       _log.warning('could not look for "$path" in the text: $error');
       return true;
+    } finally {
+      _lookedForMs += clock.elapsedMilliseconds;
     }
   }
 

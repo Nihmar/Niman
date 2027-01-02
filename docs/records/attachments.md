@@ -259,6 +259,13 @@ Imported and synced files do.
 - **Undo** puts back the notes nobody edited since, and says how many things it
   could not. Several merges are undone last first.
 - With the trash off, one question, and no Undo.
+- **What it costs** (2027-01-02). Looking whether a text still names the copy read
+  every text the word index does not hold for all the names in it: in a library
+  with 923 saved pages, 275 MB, two minutes on a phone for one copy. The bytes
+  are looked through first for a piece of the name no escape changes
+  (`unused/name_needle.dart`), and only a text that has it is read. 157 MB of
+  pages, a debug build on a desktop: 8.2 s before, 0.6 s after. The log says how
+  long each part of a merge took.
 
 ## Platforms
 

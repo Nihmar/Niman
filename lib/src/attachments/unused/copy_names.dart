@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:niman/src/attachments/attachment_queries.dart';
 import 'package:niman/src/attachments/unused/attachment_mentions.dart';
 import 'package:niman/src/attachments/unused/library_texts.dart';
+import 'package:niman/src/attachments/unused/name_needle.dart';
 import 'package:niman/src/attachments/unused/notes_naming.dart';
 import 'package:niman/src/attachments/unused/path_reading.dart';
 import 'package:niman/src/attachments/unused/text_names.dart';
@@ -56,16 +57,17 @@ final class CopyNames {
     final file = (await _queries.byPaths([path]))[path];
     if (file == null) return _untold(path, 'the index does not have it');
     final name = comparable(p.posix.basename(path));
+    final needle = needleOf(path);
     if (name != comparable(p.posix.basename(instead))) {
-      final found = await _mentions.of([file], fresh: true);
+      final found = await _mentions.of([file], fresh: true, needle: needle);
       return found.byPath.isNotEmpty ||
           !found.complete && _untold(path, 'a text could not be read');
     }
     if (path.length > longestPath ~/ 2) return _untold(path, 'it is too long');
 
     final listed = await _listed.list();
-    final texts = await _texts.read(listed.texts, fresh: true);
-    final trash = await _texts.trashed();
+    final texts = await _texts.read(listed.texts, fresh: true, needle: needle);
+    final trash = await _texts.trashed(needle: needle);
     if (!listed.complete || !texts.complete || !trash.complete) {
       return _untold(path, 'a text could not be read');
     }
