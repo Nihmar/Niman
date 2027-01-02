@@ -114,6 +114,7 @@ final class SyncOverview extends StatelessWidget {
             subtitle: AppStrings.syncIntervalSubtitle,
             value: syncIntervalLabel(destination.intervalSeconds),
             disabledNote: autoOff,
+            choice: true,
             onTap: () => _chooseInterval(context),
           ),
         ),

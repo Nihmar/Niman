@@ -96,6 +96,53 @@ void main() {
     expect(picked, ['30']);
   });
 
+  testWidgets('a choice reads as a drop-down where a pointer is; what opens '
+      'a dialog or a screen keeps its chevron', (tester) async {
+    Widget rows() => Column(
+      children: [
+        SettingsValueRow(
+          title: 'Language',
+          value: 'English',
+          choice: true,
+          onTap: () {},
+        ),
+        SettingsValueRow(title: 'Folder', value: 'Notes', onTap: () {}),
+      ],
+    );
+    await tester.pumpWidget(app(rows(), dense: true));
+    expect(find.byIcon(Icons.arrow_drop_down), findsOne);
+    expect(find.byIcon(Icons.chevron_right), findsOne);
+    await tester.pumpWidget(app(rows(), dense: false));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.arrow_drop_down), findsNothing);
+    expect(find.byIcon(Icons.chevron_right), findsNWidgets(2));
+  });
+
+  testWidgets('a long list keeps to a menu and opens on the value picked', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      app(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showSettingsChoice<int>(
+              context,
+              title: 'Pick',
+              current: 30,
+              options: [for (var i = 0; i < 40; i++) SettingsOption(i, 'v$i')],
+            ),
+            child: const Text('open'),
+          ),
+        ),
+        dense: true,
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    expect(find.text('v30').hitTestable(), findsOne);
+    expect(find.text('v0').hitTestable(), findsNothing);
+  });
+
   testWidgets('a phone keeps the dialog', (tester) async {
     await tester.pumpWidget(app(choiceRow([]), dense: false));
     await tester.tap(find.text('7 days'));

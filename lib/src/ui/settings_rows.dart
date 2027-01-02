@@ -378,7 +378,8 @@ final class SettingsSwitchRow extends StatelessWidget {
 /// [value] reads at the end of the title's line, before the chevron, or
 /// under the text when it does not fit there; the tap opens the dialog that
 /// changes it. A null [value] makes it a way to another screen: the chevron
-/// alone.
+/// alone. A [choice] says that the tap opens a list of values: where a
+/// pointer is the value reads as the drop-down it is, with no chevron.
 final class SettingsValueRow extends StatelessWidget {
   /// Creates a row for [title] currently reading [value].
   const new({
@@ -390,11 +391,16 @@ final class SettingsValueRow extends StatelessWidget {
     this.warning,
     this.disabledNote,
     this.waiting = false,
+    this.choice = false,
     super.key,
   });
 
   /// The setting's name.
   final String title;
+
+  /// Whether the tap opens `showSettingsChoice`, rather than a dialog or a
+  /// screen.
+  final bool choice;
 
   /// The current value; null for a way to another screen.
   final String? value;
@@ -425,6 +431,7 @@ final class SettingsValueRow extends StatelessWidget {
     // The value's place on screen, for a pointer's drop-down to open under
     // (#712), whichever part of the row was clicked.
     BuildContext? shown;
+    final dropDown = choice && pointerDense(Theme.of(context));
     void tap() {
       final at = shown == null || !shown!.mounted ? null : menuAnchorOf(shown!);
       anchorSettingsChoice(
@@ -440,15 +447,45 @@ final class SettingsValueRow extends StatelessWidget {
       disabledNote: disabledNote,
       waiting: waiting,
       onTap: value == null ? onTap : tap,
-      trailing: const _RowEnd.chevron(),
+      trailing: dropDown ? null : const _RowEnd.chevron(),
       value: value == null
           ? null
           : Builder(
               builder: (context) {
                 shown = context;
-                return _RowValue(value: value, badge: badge);
+                final read = _RowValue(value: value, badge: badge);
+                return dropDown ? _DropDown(child: read) : read;
               },
             ),
+    );
+  }
+}
+
+/// The frame of a value picked from a list: a drop-down's.
+final class _DropDown extends StatelessWidget {
+  const new({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      constraints: const BoxConstraints(minWidth: 120, minHeight: 30),
+      padding: const EdgeInsetsDirectional.only(start: 10, end: 4),
+      decoration: BoxDecoration(
+        border: Border.all(color: scheme.outlineVariant),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Flexible(child: child),
+          const SizedBox(width: 4),
+          Icon(Icons.arrow_drop_down, color: scheme.onSurfaceVariant),
+        ],
+      ),
     );
   }
 }

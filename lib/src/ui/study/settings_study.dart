@@ -121,6 +121,7 @@ final class _SettingsStudyScreenState extends State<SettingsStudyScreen> {
             title: AppStrings.settingsNewCardsPerDay,
             subtitle: AppStrings.settingsNewCardsPerDayHint,
             value: '$_newPerDay',
+            choice: true,
             onTap: _chooseNewPerDay,
           ),
         ),

@@ -169,6 +169,7 @@ final class _SettingsTrashHistoryScreenState
               disabledNote: _trash ?? true
                   ? null
                   : AppStrings.settingTurnOnFirst(AppStrings.trashUseTitle),
+              choice: true,
               onTap: _chooseTrashAutoEmpty,
             ),
           ),
@@ -179,6 +180,7 @@ final class _SettingsTrashHistoryScreenState
               title: AppStrings.historyVersionsTitle,
               subtitle: AppStrings.historyVersionsSubtitle,
               value: AppStrings.historyVersionsValue(_historyVersions),
+              choice: true,
               onTap: _chooseHistoryVersions,
             ),
           ),
@@ -191,6 +193,7 @@ final class _SettingsTrashHistoryScreenState
               disabledNote: _historyVersions > 0
                   ? null
                   : AppStrings.historyIntervalOff,
+              choice: true,
               onTap: _chooseHistoryInterval,
             ),
           ),

@@ -320,6 +320,7 @@ final class _SettingsFoldersPathsScreenState
                 NewItemLocation.openNoteFolder =>
                   AppStrings.newItemLocationOpenNote,
               },
+              choice: true,
               onTap: () => unawaited(_chooseNewItemLocation()),
             ),
           ),
@@ -402,6 +403,7 @@ final class _SettingsFoldersPathsScreenState
               title: AppStrings.exportOpensInTitle,
               subtitle: AppStrings.exportOpensInSubtitle,
               value: AppStrings.exportFolderName(_exportFolder),
+              choice: true,
               onTap: () => unawaited(_chooseExportFolder()),
             ),
           ),

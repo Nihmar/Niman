@@ -70,6 +70,7 @@ final class SettingsEditorText extends StatelessWidget {
               SourceFont.sansSerif => AppStrings.sourceFontSansSerif,
               SourceFont.serif => AppStrings.sourceFontSerif,
             },
+            choice: true,
             onTap: () => unawaited(_chooseSourceFont(context)),
           ),
         ),
