@@ -17,6 +17,7 @@ import 'package:niman/src/ui/convert/convert_flow.dart';
 import 'package:niman/src/ui/create_kinds.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/new_shell_items.dart';
+import 'package:niman/src/ui/row_menu_pointer.dart';
 import 'package:niman/src/ui/shell_projects.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/shell_row_menu.dart';

@@ -3,8 +3,9 @@
 /// for one row, and nothing about what the choice then does.
 ///
 /// The two presentations read one list of entries, which is the point:
-/// the sheet and the cursor menu cannot drift apart. Each resolves to
-/// the chosen action's name, or null — the shell runs it.
+/// the sheet and the cursor menu (`row_menu_pointer.dart`, which only puts
+/// them in a pointer's order) cannot drift apart. Each resolves to the chosen
+/// action's name, or null — the shell runs it.
 library;
 
 import 'package:flutter/material.dart';
@@ -169,40 +170,6 @@ Widget _entryTile(BuildContext context, RowMenuEntry entry) {
   );
 }
 
-/// The desktop's right-click menu (T-PP-20): the same actions at the
-/// cursor instead of in a sheet. Resolves to the chosen action, or null.
-///
-/// No header here: the menu opens on the row with the cursor still on
-/// it, so there is nothing to say about which row it belongs to. The
-/// sheet covers the tree, and has to say it.
-Future<String?> showRowMenuAt(
-  BuildContext context, {
-  required Note note,
-  required bool isQuickNote,
-  required Offset position,
-  bool offersNewTab = false,
-  bool offersRecognize = false,
-  bool offersSelect = false,
-  bool offersDeselect = false,
-  bool offersProject = false,
-  Features features = const Features(),
-}) {
-  return _showEntriesAt(
-    context,
-    position: position,
-    groups: rowMenuGroups(
-      note,
-      isQuickNote: isQuickNote,
-      offersNewTab: offersNewTab,
-      offersRecognize: offersRecognize,
-      offersSelect: offersSelect,
-      offersDeselect: offersDeselect,
-      offersProject: offersProject,
-      features: features,
-    ),
-  );
-}
-
 /// The right-click menu on the tree's empty space: what can be made at the
 /// library's root. Resolves to `note`, `template`, `audio`, `slides`,
 /// `flashcards` or `folder`, or null.
@@ -216,7 +183,7 @@ Future<String?> showTreeBackgroundMenuAt(
   required Offset position,
   String? here,
   Features features = const Features(),
-}) => _showEntriesAt(
+}) => showRowMenuEntriesAt(
   context,
   position: position,
   groups: <List<RowMenuEntry>>[
@@ -271,7 +238,7 @@ Future<String?> showTreeBackgroundMenuAt(
 ///
 /// The rows are the app's menu rows (`pointer_menu.dart`): a pointer's
 /// compact ones (#296), a phone's touch-sized ones.
-Future<String?> _showEntriesAt(
+Future<String?> showRowMenuEntriesAt(
   BuildContext context, {
   required Offset position,
   required List<List<RowMenuEntry>> groups,
