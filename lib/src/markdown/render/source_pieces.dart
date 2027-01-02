@@ -3,6 +3,7 @@ import 'package:niman/src/core/theme_tokens.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/edit/caret_spot.dart';
+import 'package:niman/src/markdown/render/live_inline_math.dart';
 import 'package:niman/src/markdown/render/live_tables.dart';
 import 'package:niman/src/markdown/render/live_token_style.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
@@ -10,6 +11,7 @@ import 'package:niman/src/markdown/render/source_line.dart';
 import 'package:niman/src/markdown/render/source_paragraphs.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_styler.dart';
+import 'package:niman/src/preview/math_cache.dart';
 
 /// The pieces the source view draws a line in: the line's own paragraph,
 /// or — a table row `live` lays out in fitted columns — one paragraph per
@@ -32,6 +34,7 @@ final class SourcePieces {
     required this._scaler,
     required this._ambient,
     required this._widthOf,
+    required this._mathCache,
   });
 
   /// The note the view draws.
@@ -70,8 +73,63 @@ final class SourcePieces {
   /// The width a line is drawn at.
   final double Function(int line) _widthOf;
 
+  /// The typeset formulas, or null where a formula is drawn as its source.
+  final MathCache? Function() _mathCache;
+
+  /// The rooms of the formulas the tables hold, by their TeX and what they are
+  /// set in. A table is measured whole, and may hold more formulas than the
+  /// cache keeps: asked for again each time one was let go, they would be
+  /// typeset in turns for ever.
+  final Map<(String, bool, double?, double), ({double width, TextStyle style})>
+  _rooms = {};
+
   /// The note's tables, laid out as the read view lays them out.
   final LiveTables _tables = LiveTables();
+
+  /// The rooms of line [line]'s formulas with the caret at [at], as
+  /// `SourceLine` draws them: the ones typeset, but for the one the caret is
+  /// in, which shows its source.
+  List<LiveTableRoom> _roomsOf(int line, CaretSpot at, {required bool header}) {
+    const none = <LiveTableRoom>[];
+    final cache = _mathCache();
+    final text = _buffer().lineAt(line);
+    // Most rows hold no formula, and are not asked for their tokens.
+    if (cache == null || !text.contains(r'$')) return none;
+    final theme = _theme();
+    final style = header ? theme.tableHeader : theme.tableCell;
+    final rooms = <LiveTableRoom>[];
+    for (final source in inlineFormulasOf(text, _tokensOf(line))) {
+      if (line == at.line &&
+          at.runEnd > source.start &&
+          at.runStart < source.end) {
+        continue;
+      }
+      final key = (
+        source.tex,
+        source.display,
+        style.fontSize,
+        theme.lineHeight,
+      );
+      final count = source.end - source.start;
+      var room = _rooms[key];
+      if (room == null) {
+        final formula = typesetInline([source], cache, style).firstOrNull;
+        if (formula == null) continue;
+        final spacer = spacerStyleFor(formula, theme.lineHeight);
+        room = _rooms[key] = (
+          width: spacer.letterSpacing! * count,
+          style: spacer,
+        );
+      }
+      rooms.add((
+        start: source.start,
+        end: source.end,
+        // The same TeX written with other spaces has another count.
+        style: room.style.copyWith(letterSpacing: room.width / count),
+      ));
+    }
+    return rooms;
+  }
 
   /// How line [index] of table [block] is laid out with the caret at [at]:
   /// as every line of it is at rest, but for the run the caret is in, whose
@@ -111,6 +169,8 @@ final class SourcePieces {
       reveal: inside ? at : null,
       revealLine: inside ? at.line : null,
       tokensFrom: _styler(),
+      roomsOf: (line) => _roomsOf(line, at, header: line == block.startLine),
+      roomsFrom: _mathCache()?.generation,
     );
   }
 

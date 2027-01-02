@@ -18,6 +18,7 @@ abstract final class LiveTableWrap {
   static List<LiveTableLine> wrappedRow(
     String text,
     List<Token> tokens,
+    List<LiveTableRoom> rooms,
     List<(int, int)> cells,
     List<double> fitted,
     List<double> edges,
@@ -37,6 +38,7 @@ abstract final class LiveTableWrap {
       final spans = LiveTableSpans.spans(
         text,
         tokens,
+        rooms,
         start,
         end,
         hiddenAtRest,
@@ -59,7 +61,13 @@ abstract final class LiveTableWrap {
         // text, and is read back into the source through the stretches it
         // was made of (`LiveTableSpans.sourceOf`) — adding the cell's start
         // would put every break short of its word by the marks before it.
-        final shown = LiveTableSpans.shownOf(tokens, start, end, hiddenAtRest);
+        final shown = LiveTableSpans.shownOf(
+          tokens,
+          rooms,
+          start,
+          end,
+          hiddenAtRest,
+        );
         var from = start;
         var drawn = 0;
         for (var line = 0; line < metrics.length; line++) {

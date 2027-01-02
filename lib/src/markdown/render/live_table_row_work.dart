@@ -27,8 +27,9 @@ typedef LiveTableMeasured = ({
 /// measured (#494). Only a row at rest is shared — the caret's row shows a
 /// run's marks and is measured on its own.
 final class LiveTableRowWork {
-  /// Creates a line's measurements: its [cells] and their [widths].
-  new(this.cells, this.widths, {required this.delimiter});
+  /// Creates a line's measurements: its [cells] and their [widths], with
+  /// [rooms] in them.
+  new(this.cells, this.widths, this.rooms, {required this.delimiter});
 
   /// The cells' text ranges, trimmed as `cellsOf` trims them.
   final List<(int, int)> cells;
@@ -38,6 +39,10 @@ final class LiveTableRowWork {
 
   /// Per cell, how wide its text draws.
   final List<LiveTableMeasured> widths;
+
+  /// The formulas' rooms the cells were measured with: a formula typeset since
+  /// makes the measurements another row's.
+  final List<LiveTableRoom> rooms;
 
   /// The row last laid out from these measurements: handed out again while a
   /// new one would be the same, so the line that draws it stands.

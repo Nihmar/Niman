@@ -28,8 +28,8 @@
 /// (`LiveTables.cellColumn`).
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
-import 'package:meta/meta.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/render/live_table_counts.dart';
@@ -62,6 +62,7 @@ final class LiveTables {
   TextStyle? _ambient;
   TextScaler? _scaler;
   Object? _tokensFrom;
+  Object? _roomsFrom;
 
   /// The rows measured at rest, by whether they are a header and by their
   /// text — the ones a frame asked for since the buffer last changed — and
@@ -115,6 +116,10 @@ final class LiveTables {
   /// row measured before then was measured as plain text. When it changes the
   /// tokens may have, without the text having moved, so every measurement is
   /// dropped and taken again as the rows are asked for (#494).
+  ///
+  /// [roomsOf] gives the rooms of a line's formulas, the ones drawn typeset,
+  /// and [roomsFrom] is whatever moves when one of them lands: the rows are
+  /// then asked for their rooms again, and the ones with other rooms measured.
   LiveTableRow? rowOf(
     int line,
     Block? block,
@@ -129,6 +134,8 @@ final class LiveTables {
     Object? reveal,
     int? revealLine,
     Object? tokensFrom,
+    List<LiveTableRoom> Function(int line) roomsOf = _noRooms,
+    Object? roomsFrom,
   }) {
     if (block == null || block.kind != BlockKind.table) return null;
     // A theme, a scaler or a tokenizer rebuilt with the values they had is
@@ -139,7 +146,7 @@ final class LiveTables {
         ambient == _ambient &&
         scaler == _scaler &&
         tokensFrom == _tokensFrom;
-    if (!same || buffer.revision != _revision) {
+    if (!same || buffer.revision != _revision || roomsFrom != _roomsFrom) {
       _tables.clear();
       // What the measurements are made with stands: a revision moves the text
       // and nothing else, and a row of the same text measures the same.
@@ -151,6 +158,7 @@ final class LiveTables {
       _ambient = ambient;
       _scaler = scaler;
       _tokensFrom = tokensFrom;
+      _roomsFrom = roomsFrom;
     }
     final at = line - block.startLine;
     if (at < 0 || at >= block.endLine - block.startLine) return null;
@@ -168,6 +176,7 @@ final class LiveTables {
       table,
       buffer,
       tokensOf,
+      roomsOf,
       hidden,
       styleOf,
       faces,
@@ -197,12 +206,15 @@ final class LiveTables {
     return table.rows![at];
   }
 
+  static List<LiveTableRoom> _noRooms(int line) => const <LiveTableRoom>[];
+
   /// The table's measurements: read at once, then only touched where a reveal
   /// moved — its own row, and the row it left.
   LiveTableMetrics _metricsFor(
     LiveTableState table,
     SourceBuffer buffer,
     List<Token> Function(int line) tokensOf,
+    List<LiveTableRoom> Function(int line) roomsOf,
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
     LiveTableFaces faces,
@@ -224,6 +236,7 @@ final class LiveTables {
         block,
         buffer,
         tokensOf,
+        roomsOf,
         hidden,
         styleOf,
         faces,
@@ -241,6 +254,7 @@ final class LiveTables {
           metrics.revealedLine! - block.startLine,
           false,
           tokensOf,
+          roomsOf,
           hidden,
           styleOf,
           faces,
@@ -254,6 +268,7 @@ final class LiveTables {
           shown - block.startLine,
           true,
           tokensOf,
+          roomsOf,
           hidden,
           styleOf,
           faces,
@@ -274,6 +289,7 @@ final class LiveTables {
     Block block,
     SourceBuffer buffer,
     List<Token> Function(int line) tokensOf,
+    List<LiveTableRoom> Function(int line) roomsOf,
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
     LiveTableFaces faces,
@@ -293,6 +309,7 @@ final class LiveTables {
           lines[row],
           block.startLine + row == shown,
           tokensOf,
+          roomsOf,
           hidden,
           styleOf,
           faces,
@@ -313,6 +330,7 @@ final class LiveTables {
     int row,
     bool revealed,
     List<Token> Function(int line) tokensOf,
+    List<LiveTableRoom> Function(int line) roomsOf,
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
     LiveTableFaces faces,
@@ -325,6 +343,7 @@ final class LiveTables {
       metrics.lines[row],
       revealed,
       tokensOf,
+      roomsOf,
       hidden,
       styleOf,
       faces,
@@ -341,15 +360,19 @@ final class LiveTables {
     String text,
     bool revealed,
     List<Token> Function(int line) tokensOf,
+    List<LiveTableRoom> Function(int line) roomsOf,
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
     LiveTableFaces faces,
     TextScaler scaler,
   ) {
     final key = (row == 0, text);
+    final rooms = roomsOf(block.startLine + row);
     if (!revealed) {
       final kept = _kept[key] ?? _prior[key];
-      if (kept != null) return _kept[key] = kept;
+      if (kept != null && listEquals(kept.rooms, rooms)) {
+        return _kept[key] = kept;
+      }
     }
     final delimiter = _isDelimiter(text);
     final cells = delimiter ? const <(int, int)>[] : cellsOf(text);
@@ -361,11 +384,13 @@ final class LiveTables {
         text,
         cells,
         tokensOf,
+        rooms,
         hidden,
         styleOf,
         faces,
         scaler,
       ),
+      rooms,
       delimiter: delimiter,
     );
     if (!revealed) _kept[key] = work;
@@ -379,6 +404,7 @@ final class LiveTables {
     String text,
     List<(int, int)> cells,
     List<Token> Function(int line) tokensOf,
+    List<LiveTableRoom> rooms,
     bool Function(int line, Token token) hidden,
     TextStyle? Function(Token token) styleOf,
     LiveTableFaces faces,
@@ -391,6 +417,7 @@ final class LiveTables {
         LiveTableSpans.measure(
           text,
           tokensOf(line),
+          rooms,
           start,
           end,
           style,
