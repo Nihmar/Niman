@@ -32,14 +32,19 @@ final class AttachmentMentions {
   final NotesNaming _notes;
 
   /// The mentions of [files]. With [fresh] the disk is asked what changed,
-  /// not the index.
-  Future<MentionsFound> of(List<Attachment> files, {bool fresh = false}) async {
+  /// not the index. With a [needle], the one of the only file of [files],
+  /// the texts without it are not read (`name_needle.dart`).
+  Future<MentionsFound> of(
+    List<Attachment> files, {
+    bool fresh = false,
+    String? needle,
+  }) async {
     if (files.isEmpty) {
       return (byPath: const <String, AttachmentMention>{}, complete: true);
     }
     final listed = await _listed.list();
-    final texts = await _texts.read(listed.texts, fresh: fresh);
-    final trash = await _texts.trashed();
+    final texts = await _texts.read(listed.texts, fresh: fresh, needle: needle);
+    final trash = await _texts.trashed(needle: needle);
     final stems = await _notes.ofStems(files);
     var complete = listed.complete && texts.complete && trash.complete;
     final found = <String, AttachmentMention>{};

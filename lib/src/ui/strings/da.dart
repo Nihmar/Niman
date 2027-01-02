@@ -8566,6 +8566,41 @@ final class DanishStrings extends Strings {
   String get shelfTrashOff =>
       'Affaldet er slået fra: en bog slettet her kunne ikke hentes tilbage';
   @override
+  String get shelfSameFile => 'Identiske filer';
+  @override
+  String get shelfSameIdentifier => 'Samme identifikator';
+  @override
+  String get shelfSameTitle => 'Samme titel og forfatter';
+  @override
+  String get shelfNotDuplicates => 'Ikke dubletter';
+  @override
+  String get shelfDuplicatesAgain => 'Vis som dubletter igen';
+  @override
+  String get shelfDuplicatesNone => 'Ingen bog findes to gange';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Bøger, Niman endnu ikke har set på: $count. Der kan dukke '
+      'flere op.';
+  @override
+  String get shelfKeepTitle => 'Behold kun denne bog?';
+  @override
+  String get shelfKeepStays => 'Bliver i biblioteket';
+  @override
+  String get shelfKeepFollows =>
+      'De andres links, noter og fremhævninger går over til den bog, '
+      'du beholder.';
+  @override
+  String get shelfKeepDiffers =>
+      'Filerne er ikke identiske: fremhævninger og bogmærker kan åbne '
+      'et andet sted.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Hvor du var nået til i “$path”, bevares ikke.';
+  @override
+  String get shelfKeepNotes =>
+      'Flere af disse bøger har deres egen note: alle bevares, men '
+      'stjerner og anmeldelse vises kun fra én af dem.';
+  @override
   String get shelfOpenPlace => 'Åbn stedet';
   @override
   String get shelfSearch => 'Søg i bøgerne';

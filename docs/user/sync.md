@@ -127,7 +127,8 @@ was left (`.niman/reading.json`) and personal dictionary
 (`.niman/dictionary.txt`, the words added with *Add to dictionary*) and
 the state of your flashcard reviews (`.niman/review.json`, merged card by
 card) and the daily totals of your [statistics](statistics.md)
-(`.niman/activity.json`, each device's own). What stays on each
+(`.niman/activity.json`, each device's own) and the books you said are
+[not duplicates](shelf.md#duplicates) (`.niman/book-duplicates.json`). What stays on each
 device: `.trash/`, `.history/`, the place of a
 [book opened from outside a library](organization.md#a-book-opened-from-outside-a-library)
 (it is in no library), any other dot folder (a `.git/`, for
@@ -143,7 +144,8 @@ example), and the files the operating system drops into folders
   a sync a message offers **Show**, which opens the trash.
 - The library's own files (`.niman/settings.json`, `.niman/counters.json`,
   `.niman/home.json`, `.niman/reading.json`, `.niman/review.json`,
-  `.niman/activity.json`, `.niman/dictionary.txt`) are never deleted by a sync: if one goes
+  `.niman/activity.json`, `.niman/book-duplicates.json`,
+  `.niman/dictionary.txt`) are never deleted by a sync: if one goes
   missing on one side, it is put back from the other.
 - If a sync would remove more than 10 files and more than half of the
   library, Niman stops and asks first. That is what a wrong address, an

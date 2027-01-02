@@ -24,7 +24,7 @@ It follows the **PDF, EPUB and comic readers** switch of
   column in the left island in place of the tree: a heading with a folder
   icon, the library's name and *your library* at its right, and under it
   **All**, **Reading**, **Unread** and **Read**, each with how many books it
-  holds; then, under **Catalogs**, each catalog of the library with **Add
+  holds, and [**Duplicates**](#duplicates); then, under **Catalogs**, each catalog of the library with **Add
   catalog**. The library's own books are a collection of their own, next to
   the catalogs. With the catalogs off the heading is not there. A row shows
   exactly that — a read state clears the search and the other filters — and
@@ -34,7 +34,8 @@ It follows the **PDF, EPUB and comic readers** switch of
   column and pressing **Books** again does too; a tablet's column lies over
   the page and closes when a row is picked.
 - **With the column hidden, or lying over the page**, the page's header has
-  the read states as chips and a **Catalogs** button, which opens the list of
+  the read states as chips, with [**Duplicates**](#duplicates) after them, and a
+  **Catalogs** button, which opens the list of
   catalogs (with **Add catalog**); a catalog opens on a page of its own.
 - **On a phone**, there is no column: the library's page opens with a back
   arrow (from More, unless Books is in the bar), with the same **Catalogs**
@@ -298,6 +299,52 @@ A book protected by DRM, signed by its publisher, damaged or read-only is left
 alone: the command is greyed, with the reason. So it is for one whose
 [text you are editing](organization.md#editing-a-books-text), or that has a
 draft: save it or discard it first.
+
+## Duplicates
+
+**Duplicates**, under the read states in the column, lists the books the library
+has more than once. Where the column is not beside the page, as on a phone, it is
+the last chip after the read states: swipe them to reach it.
+
+There is a card for each book, with its files. It says why they are together:
+
+- **Identical files**: the same content, whatever they are called. They come
+  first.
+- **Same identifier**: the files differ, and carry one ISBN or one other
+  identifier.
+- **Same title and author**: capitals, accents, punctuation and the way initials
+  are spaced do not matter. An EPUB and a PDF of one book are together this way;
+  a PDF that says nothing of itself counts by its file's name, when it has both
+  the title and the author in it. Two volumes of a series, or two languages, are
+  two books.
+
+Only the first is certain. Each file shows what helps to choose: its folder, its
+format, size and date, how far you got, your stars, whether it has a review or
+highlights, how many notes name it and the catalog it came from. The **ⓘ** opens
+its [page](#a-books-page).
+
+Niman proposes to keep the one with highlights, a review or stars, or else the
+one you have read the most of; pick another if you like.
+
+- **Keep one** keeps the file picked. A question says which files go to the
+  trash, and what does not come along. The links in your notes, tasks and Home,
+  the note about the book with its stars, review and highlights, and the catalog
+  it came from are pointed at the file you keep; only then do the others go to
+  the trash, and one **Undo** brings everything back. Where you were reading goes
+  to the file kept too, unless that one has a place of its own or is of another
+  format. Between files that are not identical, a highlight or a bookmark may
+  open at another point. When more than one of the files has a note of its own,
+  all the notes stay, and the stars and the review shown are those of the first by
+  path: the question says so. A book being edited, with changes not saved, stays.
+- **Not duplicates** takes the group off the list, here and on the devices the
+  library syncs with. Those groups are at the end of the page, each with a button
+  to have it back.
+
+Nothing is removed by itself, and never for good: with the library's trash off,
+**Keep one** is not available.
+
+The books come from what Niman has read of them: after you open Books for the
+first time the page says how many it has yet to look into, and grows as it does.
 
 ## Catalogs
 

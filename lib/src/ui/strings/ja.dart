@@ -7919,6 +7919,34 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfTrashOff => 'ごみ箱がオフです：ここで削除した本は元に戻せません';
   @override
+  String get shelfSameFile => '同一のファイル';
+  @override
+  String get shelfSameIdentifier => '同じ識別子';
+  @override
+  String get shelfSameTitle => '同じタイトルと著者';
+  @override
+  String get shelfNotDuplicates => '重複ではない';
+  @override
+  String get shelfDuplicatesAgain => '再び重複として表示';
+  @override
+  String get shelfDuplicatesNone => '重複している本はありません';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Nimanがまだ確認していない本：$count。ほかにも見つかる可能性があります。';
+  @override
+  String get shelfKeepTitle => 'この本だけを残しますか？';
+  @override
+  String get shelfKeepStays => 'ライブラリに残ります';
+  @override
+  String get shelfKeepFollows => 'ほかの本のリンク、ノート、ハイライトは、残す本に引き継がれます。';
+  @override
+  String get shelfKeepDiffers => 'ファイルは同一ではありません：ハイライトやブックマークが別の位置で開くことがあります。';
+  @override
+  String shelfKeepPlaceLost(String path) => '「$path」の読書位置は引き継がれません。';
+  @override
+  String get shelfKeepNotes =>
+      'これらの本の複数にそれぞれのノートがあります。ノートはすべて残りますが、表示される星とレビューは1つのノートのものだけです。';
+  @override
   String get shelfOpenPlace => 'この箇所を開く';
   @override
   String get shelfSearch => '本を検索';

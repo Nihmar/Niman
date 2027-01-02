@@ -8,7 +8,8 @@ import 'package:niman/src/ui/strings.dart';
 /// All, Reading, Unread and Read, each with how many books it holds (#1523).
 ///
 /// All is the state with none chosen; choosing the state in force again
-/// turns it off. The chips keep their width whichever is chosen.
+/// turns it off. Where no column offers them the **Duplicates** come last: a
+/// page, not a state. The chips keep their width whichever is chosen.
 final class ShelfStateChips extends StatelessWidget {
   /// The chips over [controls], in one scrolling row where [scroll] is set
   /// and wrapped where it is not. Keys: `shelf-state-all` and
@@ -42,6 +43,13 @@ final class ShelfStateChips extends StatelessWidget {
           ),
           selected: filter.state == state,
           onTap: () => pick(filter.state == state ? null : state),
+        ),
+      if (controls.onDuplicates case final open?)
+        ShelfChip(
+          key: const Key('shelf-duplicates-open'),
+          icon: Icons.file_copy_outlined,
+          label: AppStrings.attachmentsDuplicates,
+          onTap: open,
         ),
     ];
     return Semantics(

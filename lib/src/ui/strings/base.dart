@@ -4496,6 +4496,48 @@ abstract base class Strings {
   /// off.
   String get shelfTrashOff;
 
+  /// Why some books look like one, in the **Duplicates** of the Books: the
+  /// files are the same byte by byte.
+  String get shelfSameFile;
+
+  /// The files differ, and have one ISBN or other identifier.
+  String get shelfSameIdentifier;
+
+  /// The files differ, and have one title and one author.
+  String get shelfSameTitle;
+
+  /// The button that says that the books of a group are not the same book, and
+  /// the heading of the groups it was said of.
+  String get shelfNotDuplicates;
+
+  /// Takes back [shelfNotDuplicates].
+  String get shelfDuplicatesAgain;
+  String get shelfDuplicatesNone;
+
+  /// [count] books the library has not looked into yet, which may turn out to
+  /// be duplicates: reading is the app's, not the user's.
+  String shelfDuplicatesWaiting(int count);
+
+  /// Asks whether to keep one book of a group and move the others to the trash.
+  String get shelfKeepTitle;
+
+  /// Under the file that is kept, in that question.
+  String get shelfKeepStays;
+
+  /// What passes from the other books to the one kept.
+  String get shelfKeepFollows;
+
+  /// Said when the files of the group are not the same.
+  String get shelfKeepDiffers;
+
+  /// The reading place of the book at [path], which goes, is lost: the one
+  /// kept has its own, or is of another format.
+  String shelfKeepPlaceLost(String path);
+
+  /// More than one book of the group has a companion note: the notes stay, and
+  /// the verdict shown is that of one of them.
+  String get shelfKeepNotes;
+
   /// Opens the book at a passage marked.
   String get shelfOpenPlace;
 

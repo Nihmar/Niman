@@ -83,7 +83,8 @@ used to say in its history, Niman cannot tell: look before you delete.
 
 **Duplicates** finds the files that are there more than once. **Find
 duplicates** reads the ones of the same size and compares their content,
-whatever their names; it says how far it got, and **Stop** ends it with what was
+whatever their names and folders. A file whose size no other file has is not
+counted: it cannot be a copy. It says how far it got, and **Stop** ends it with what was
 found so far.
 
 Each group says how many copies there are and what keeping one frees. The one
@@ -99,6 +100,8 @@ edited meanwhile is left as it is, and you are told. A copy that something still
 names after that stays where it is, and the report says why.
 
 Two copies of a book become one the same way; where you were reading is kept.
+The same book in two files that differ, or in two formats, is not here: look in
+the [**Duplicates** of Books](shelf.md#duplicates).
 
 ## Acting on files
 

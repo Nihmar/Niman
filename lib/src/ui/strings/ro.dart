@@ -8746,6 +8746,41 @@ final class RomanianStrings extends Strings {
       'Coșul este dezactivat: o carte ștearsă aici nu ar mai putea fi '
       'recuperată';
   @override
+  String get shelfSameFile => 'Fișiere identice';
+  @override
+  String get shelfSameIdentifier => 'Același identificator';
+  @override
+  String get shelfSameTitle => 'Același titlu și autor';
+  @override
+  String get shelfNotDuplicates => 'Nu sunt duplicate';
+  @override
+  String get shelfDuplicatesAgain => 'Arată din nou ca duplicate';
+  @override
+  String get shelfDuplicatesNone => 'Nicio carte nu se repetă';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Cărți pe care Niman mai trebuie să le examineze: $count. Ar '
+      'putea apărea și altele.';
+  @override
+  String get shelfKeepTitle => 'Păstrezi doar această carte?';
+  @override
+  String get shelfKeepStays => 'Rămâne în bibliotecă';
+  @override
+  String get shelfKeepFollows =>
+      'Linkurile, notele și evidențierile celorlalte trec la cartea '
+      'pe care o păstrezi.';
+  @override
+  String get shelfKeepDiffers =>
+      'Fișierele nu sunt identice: evidențierile și semnele de carte '
+      's-ar putea deschide în alt loc.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Locul în care ai ajuns în „$path” nu se păstrează.';
+  @override
+  String get shelfKeepNotes =>
+      'Mai multe dintre aceste cărți au o notă proprie: toate rămân, '
+      'dar stelele și recenzia afișate vor fi doar ale uneia.';
+  @override
   String get shelfOpenPlace => 'Deschide locul';
   @override
   String get shelfSearch => 'Caută în cărți';

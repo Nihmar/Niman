@@ -784,6 +784,7 @@ void main() {
         progress(12, 60);
         await tester.pump();
         expect(find.text('Reading 12 of 60 files'), findsOne);
+        expect(find.text(AppStrings.attachmentsDuplicatesHint), findsOne);
         await tester.tap(key('duplicates-stop'));
         expect(asked.isAsked, isTrue);
         found.complete(await threeAlike(unread: 2));

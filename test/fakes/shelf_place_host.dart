@@ -7,6 +7,7 @@ import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
+import 'package:niman/src/ui/shelf/duplicates/shelf_duplicates.dart';
 import 'package:niman/src/ui/shelf/grid/shelf_grid_controller.dart';
 import 'package:niman/src/ui/shelf/shelf_back.dart';
 import 'package:niman/src/ui/shelf/shelf_column.dart';
@@ -26,6 +27,7 @@ final class ShelfPlaceHost extends StatefulWidget {
     this.downloads,
     this.thumbnail,
     this.grid,
+    this.twice,
     this.back,
     this.host,
     this.column = false,
@@ -44,6 +46,7 @@ final class ShelfPlaceHost extends StatefulWidget {
   final CatalogDownloadsFactory? downloads;
   final CatalogThumbnailBuilder? thumbnail;
   final ShelfGridSourceFn? grid;
+  final BookDuplicatesSourceFn? twice;
   final ShelfBack? back;
   final ShelfBookHost? host;
 
@@ -73,6 +76,7 @@ final class ShelfPlaceHostState extends State<ShelfPlaceHost> {
     downloads: widget.downloads,
     thumbnail: widget.thumbnail,
     grid: widget.grid,
+    twice: widget.twice,
     back: widget.back,
     host: widget.host,
   );

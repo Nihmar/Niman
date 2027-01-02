@@ -8644,6 +8644,41 @@ final class SlovenianStrings extends Strings {
   String get shelfTrashOff =>
       'Koš je izklopljen: tukaj izbrisane knjige ne bi bilo mogoče vrniti';
   @override
+  String get shelfSameFile => 'Enake datoteke';
+  @override
+  String get shelfSameIdentifier => 'Isti identifikator';
+  @override
+  String get shelfSameTitle => 'Isti naslov in avtor';
+  @override
+  String get shelfNotDuplicates => 'Niso dvojniki';
+  @override
+  String get shelfDuplicatesAgain => 'Znova pokaži kot dvojnike';
+  @override
+  String get shelfDuplicatesNone => 'Nobena knjiga se ne ponovi';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Knjige, ki jih mora Niman še pregledati: $count. Morda se '
+      'pojavijo še druge.';
+  @override
+  String get shelfKeepTitle => 'Obdržim samo to knjigo?';
+  @override
+  String get shelfKeepStays => 'Ostane v knjižnici';
+  @override
+  String get shelfKeepFollows =>
+      'Povezave, zapiski in označbe drugih preidejo na knjigo, ki jo '
+      'obdržiš.';
+  @override
+  String get shelfKeepDiffers =>
+      'Datoteke niso enake: označbe in zaznamki se lahko odprejo na '
+      'drugem mestu.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Mesto branja v »$path« se ne ohrani.';
+  @override
+  String get shelfKeepNotes =>
+      'Več teh knjig ima svoj zapisek: vsi ostanejo, vendar bodo '
+      'zvezdice in ocena prikazane samo iz enega.';
+  @override
   String get shelfOpenPlace => 'Odpri mesto';
   @override
   String get shelfSearch => 'Išči po knjigah';

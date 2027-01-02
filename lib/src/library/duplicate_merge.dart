@@ -1,5 +1,6 @@
 /// *Keep one* of the duplicates (#1582): every use of a copy pointed at the
-/// file kept, and only then the copy to the trash.
+/// file kept, and only then the copy to the trash. Of a book's other copies
+/// too, which are the same book in another file.
 library;
 
 import 'dart:async';
@@ -35,7 +36,7 @@ import 'package:path/path.dart' as p;
 /// rewritten, before the file goes.
 typedef StillNamed = Future<bool> Function(String path);
 
-/// The merges of the identical files of one library.
+/// The merges of the duplicates of one library.
 final class DuplicateMerges {
   /// The merges of the library at [root], over its operations' own parts.
   const new({
@@ -94,6 +95,7 @@ final class DuplicateMerges {
     StillNamed? stillNamed,
     LinkRewriteProgress? onProgress,
     bool forGood = false,
+    bool evenIfDifferent = false,
   }) async {
     final paths = {for (final file in group.files) file.path};
     if (!paths.remove(kept)) {
@@ -113,6 +115,7 @@ final class DuplicateMerges {
       toTrash: toTrash,
       flushOpen: flushOpen,
       stillNamed: stillNamed,
+      evenIfDifferent: evenIfDifferent,
     ).run(paths, onProgress);
   }
 }
@@ -125,6 +128,7 @@ final class _Merge {
     required this._toTrash,
     required this._flushOpen,
     required this._stillNamed,
+    required this._evenIfDifferent,
   });
 
   final DuplicateMerges _of;
@@ -133,12 +137,18 @@ final class _Merge {
   final FlushOpenNotes? _flushOpen;
   final StillNamed? _stillNamed;
 
+  /// Whether a copy whose content is another gives way too.
+  final bool _evenIfDifferent;
+
   static const AppLogger _log = AppLogger(name: 'duplicates');
 
   /// The copies gone, by their old path: their name in the trash, null when
   /// they were deleted, and the records they left.
   final Map<String, ({String? name, CarriedRecords records})> _gone = {};
   final Map<String, MergeStay> _stayed = {};
+
+  /// How long the texts took to be looked in for the names of the copies.
+  int _lookedForMs = 0;
 
   late final MergedNotes _notes = MergedNotes(
     root: _of.root,
@@ -168,9 +178,12 @@ final class _Merge {
     Iterable<String> paths,
     LinkRewriteProgress? onProgress,
   ) async {
+    final clock = Stopwatch()..start();
     await _of.writer.indexed;
     final rows = await _of.dao.byPaths([_kept, ...paths]);
-    final copies = await _identical(paths, rows);
+    final copies = await _replaceable(paths, rows);
+    final comparedMs = clock.elapsedMilliseconds;
+    var rewrittenMs = comparedMs;
     if (copies.isNotEmpty) {
       final keptRow = rows[_kept]!;
       final instead = KeptInstead(
@@ -188,6 +201,7 @@ final class _Merge {
         // What was not rewritten is found below, copy by copy.
         _log.warning('the links were not all gone through: $error');
       }
+      rewrittenMs = clock.elapsedMilliseconds;
       for (final MapEntry(key: copy, value: check) in copies.entries) {
         final stay = await _remove(copy, check, instead);
         if (stay != null) _stayed[copy] = stay;
@@ -197,6 +211,12 @@ final class _Merge {
       _log.info('the copy "$path" stays: ${why.name}');
     }
     final rewritten = [..._notes.rewritten, ..._lines.rewritten];
+    _log.info(
+      'kept one of ${paths.length + 1}: compared in $comparedMs ms, links in '
+      '${rewrittenMs - comparedMs} ms, ${_gone.length} taken away in '
+      '${clock.elapsedMilliseconds - rewrittenMs} ms (looked for in the texts '
+      'in $_lookedForMs ms)',
+    );
     return MergeReport(
       trashed: _gone.keys.toList(),
       stayed: Map.unmodifiable(_stayed),
@@ -207,9 +227,10 @@ final class _Merge {
     );
   }
 
-  /// The copies among [paths] that are still the same as the file kept, and
-  /// what the two were when they were compared; the others stay.
-  Future<Map<String, ContentCheck>> _identical(
+  /// The copies among [paths] the file kept can stand for, and what the two
+  /// were when they were compared; the others stay. They are the same as it,
+  /// or, where the user asked for it, the same book in another file.
+  Future<Map<String, ContentCheck>> _replaceable(
     Iterable<String> paths,
     Map<String, Note> rows,
   ) async {
@@ -218,7 +239,7 @@ final class _Merge {
       final check = rows[_kept] == null || rows[path] == null
           ? null
           : await _compared(path);
-      if (check != null && check.same) {
+      if (check != null && check.kept != null) {
         same[path] = check;
       } else {
         _stayed[path] = MergeStay.changed;
@@ -229,12 +250,22 @@ final class _Merge {
 
   Future<ContentCheck?> _compared(String copy) async {
     try {
-      return await readHeld<ContentCheck>(
+      final check = await readHeld<ContentCheck>(
         [_abs(_kept), _abs(copy)],
         holds: _of.holds,
         stop: DuplicateStop(),
         read: (attempt) => compareFiles(_abs(_kept), _abs(copy), stop: attempt),
       );
+      if (!_evenIfDifferent || check == null || check.same) return check;
+      // One file under two names: with the other gone it could be nowhere.
+      if (await FileSystemEntity.identical(_abs(_kept), _abs(copy))) {
+        return null;
+      }
+      final kept = await fileMarkOf(_abs(_kept));
+      final other = await fileMarkOf(_abs(copy));
+      return kept == null || other == null
+          ? null
+          : (same: false, kept: kept, copy: other);
     } on Object catch (error) {
       _log.warning('could not compare "$copy" with "$_kept": $error');
       return null;
@@ -309,15 +340,22 @@ final class _Merge {
         await fileMarkOf(_abs(path)) != check.copy) {
       return MergeStay.changed;
     }
-    return await _takeAway(path) ? null : MergeStay.notTrashed;
+    // Changes to one file are none to another.
+    if (!check.same && await _records.hasDraft(path)) return MergeStay.unsaved;
+    return await _takeAway(path, same: check.same)
+        ? null
+        : MergeStay.notTrashed;
   }
 
   Future<bool> _isStillNamed(String path) async {
+    final clock = Stopwatch()..start();
     try {
       return await _stillNamed?.call(path) ?? false;
     } on Object catch (error) {
       _log.warning('could not look for "$path" in the text: $error');
       return true;
+    } finally {
+      _lookedForMs += clock.elapsedMilliseconds;
     }
   }
 
@@ -335,8 +373,8 @@ final class _Merge {
         (await _lines.named(instead)).contains(path);
   }
 
-  Future<bool> _takeAway(String path) async {
-    final records = await _records.carry(path, _kept);
+  Future<bool> _takeAway(String path, {required bool same}) async {
+    final records = await _records.carry(path, _kept, same: same);
     String? name;
     try {
       if (_toTrash) {

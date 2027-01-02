@@ -4158,6 +4158,20 @@ final class AppStrings {
   static String shelfBatchFailed(int failed, int total) =>
       _s.shelfBatchFailed(failed, total);
   static String get shelfTrashOff => _s.shelfTrashOff;
+  static String get shelfSameFile => _s.shelfSameFile;
+  static String get shelfSameIdentifier => _s.shelfSameIdentifier;
+  static String get shelfSameTitle => _s.shelfSameTitle;
+  static String get shelfNotDuplicates => _s.shelfNotDuplicates;
+  static String get shelfDuplicatesAgain => _s.shelfDuplicatesAgain;
+  static String get shelfDuplicatesNone => _s.shelfDuplicatesNone;
+  static String shelfDuplicatesWaiting(int count) =>
+      _s.shelfDuplicatesWaiting(count);
+  static String get shelfKeepTitle => _s.shelfKeepTitle;
+  static String get shelfKeepStays => _s.shelfKeepStays;
+  static String get shelfKeepFollows => _s.shelfKeepFollows;
+  static String get shelfKeepDiffers => _s.shelfKeepDiffers;
+  static String shelfKeepPlaceLost(String path) => _s.shelfKeepPlaceLost(path);
+  static String get shelfKeepNotes => _s.shelfKeepNotes;
   static String get shelfOpenPlace => _s.shelfOpenPlace;
   static String get shelfSearch => _s.shelfSearch;
   static String get shelfSearchHint => _s.shelfSearchHint;

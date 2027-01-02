@@ -5,6 +5,7 @@ library;
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:niman/src/attachments/unused/name_needle.dart';
 import 'package:niman/src/attachments/unused/names_in_text.dart';
 import 'package:niman/src/attachments/unused/read_text.dart';
 import 'package:niman/src/attachments/unused/text_names.dart';
@@ -30,16 +31,21 @@ typedef TextsReading = ({
 typedef TextStamp = ({int size, int modified});
 
 /// Reads the texts of the library at [root] in [known], each unless it still
-/// is what its stamp says; one that is not there any more is left out.
-Future<TextsReading> readTexts(String root, Map<String, TextStamp?> known) =>
-    Isolate.run(() => _read(root, known));
+/// is what its stamp says; one that is not there any more is left out, and so
+/// is one that has not the [needle] asked for (`name_needle.dart`).
+Future<TextsReading> readTexts(
+  String root,
+  Map<String, TextStamp?> known, {
+  String? needle,
+}) => Isolate.run(() => _read(root, known, needle));
 
 /// Reads the texts in the trash of the library at [root], but those that
-/// still are what [known] says.
+/// still are what [known] says and those without the [needle] asked for.
 Future<TextsReading> readTrashedTexts(
   String root,
-  Map<String, TextStamp> known,
-) => Isolate.run(() async {
+  Map<String, TextStamp> known, {
+  String? needle,
+}) => Isolate.run(() async {
   final paths = <String>[];
   try {
     final trash = Directory(p.join(root, '.trash'));
@@ -62,7 +68,9 @@ Future<TextsReading> readTrashedTexts(
       failed: {'.trash': '$e'},
     );
   }
-  return await _read(root, {for (final path in paths) path: known[path]});
+  return await _read(root, {
+    for (final path in paths) path: known[path],
+  }, needle);
 });
 
 /// Whether a change after [opened] would show in the time of a file last
@@ -70,7 +78,11 @@ Future<TextsReading> readTrashedTexts(
 bool isSettled(DateTime modified, DateTime opened) =>
     opened.difference(modified) > const Duration(seconds: 2);
 
-Future<TextsReading> _read(String root, Map<String, TextStamp?> known) async {
+Future<TextsReading> _read(
+  String root,
+  Map<String, TextStamp?> known,
+  String? needle,
+) async {
   final read = <String, ReadText>{};
   final same = <String>{};
   final failed = <String, String>{};
@@ -86,7 +98,7 @@ Future<TextsReading> _read(String root, Map<String, TextStamp?> known) async {
       final modified = stat.modified.microsecondsSinceEpoch;
       if (stamp?.size == stat.size && stamp?.modified == modified) {
         same.add(path);
-      } else {
+      } else if (needle == null || await hasNeedle(file, needle)) {
         read[path] = await _readOne(file, path, stat.size, modified);
       }
     } on FileSystemException catch (e) {

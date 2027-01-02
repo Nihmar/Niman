@@ -8662,6 +8662,41 @@ final class GalicianStrings extends Strings {
       'O paperilleiro está desactivado: un libro eliminado aquí non se '
       'podería recuperar';
   @override
+  String get shelfSameFile => 'Ficheiros idénticos';
+  @override
+  String get shelfSameIdentifier => 'Mesmo identificador';
+  @override
+  String get shelfSameTitle => 'Mesmo título e autor';
+  @override
+  String get shelfNotDuplicates => 'Non son duplicados';
+  @override
+  String get shelfDuplicatesAgain => 'Amosar de novo como duplicados';
+  @override
+  String get shelfDuplicatesNone => 'Ningún libro está repetido';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Libros que Niman aínda debe examinar: $count. Poderían '
+      'aparecer outros.';
+  @override
+  String get shelfKeepTitle => 'Conservar só este libro?';
+  @override
+  String get shelfKeepStays => 'Queda na biblioteca';
+  @override
+  String get shelfKeepFollows =>
+      'As ligazóns, as notas e os resaltados dos demais pasan ao '
+      'libro que conservas.';
+  @override
+  String get shelfKeepDiffers =>
+      'Os ficheiros non son idénticos: os resaltados e os marcadores '
+      'poderían abrirse noutro punto.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'O punto no que estabas en «$path» non se conserva.';
+  @override
+  String get shelfKeepNotes =>
+      'Máis dun destes libros ten a súa propia nota: todas se '
+      'conservan, pero as estrelas e a recensión amosaranse só dunha.';
+  @override
   String get shelfOpenPlace => 'Abrir o lugar';
   @override
   String get shelfSearch => 'Buscar nos libros';

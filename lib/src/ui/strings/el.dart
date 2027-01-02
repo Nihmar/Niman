@@ -8869,6 +8869,42 @@ final class GreekStrings extends Strings {
       'Η σκουπιδιέρα είναι απενεργοποιημένη: ένα βιβλίο που διαγράφεται εδώ '
       'δεν θα μπορούσε να ανακτηθεί';
   @override
+  String get shelfSameFile => 'Πανομοιότυπα αρχεία';
+  @override
+  String get shelfSameIdentifier => 'Ίδιο αναγνωριστικό';
+  @override
+  String get shelfSameTitle => 'Ίδιος τίτλος και συγγραφέας';
+  @override
+  String get shelfNotDuplicates => 'Δεν είναι διπλότυπα';
+  @override
+  String get shelfDuplicatesAgain => 'Εμφάνιση ξανά ως διπλότυπα';
+  @override
+  String get shelfDuplicatesNone => 'Κανένα βιβλίο δεν υπάρχει δύο φορές';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Βιβλία που το Niman δεν έχει εξετάσει ακόμη: $count. Ίσως '
+      'βρεθούν κι άλλα.';
+  @override
+  String get shelfKeepTitle => 'Να κρατηθεί μόνο αυτό το βιβλίο;';
+  @override
+  String get shelfKeepStays => 'Μένει στη βιβλιοθήκη';
+  @override
+  String get shelfKeepFollows =>
+      'Οι σύνδεσμοι, οι σημειώσεις και οι επισημάνσεις των άλλων '
+      'περνούν στο βιβλίο που κρατάτε.';
+  @override
+  String get shelfKeepDiffers =>
+      'Τα αρχεία δεν είναι πανομοιότυπα: οι επισημάνσεις και οι '
+      'σελιδοδείκτες ίσως ανοίξουν σε άλλο σημείο.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Το σημείο όπου ήσασταν στο «$path» δεν διατηρείται.';
+  @override
+  String get shelfKeepNotes =>
+      'Περισσότερα από ένα από αυτά τα βιβλία έχουν δική τους '
+      'σημείωση: όλες παραμένουν, αλλά τα αστέρια και η κριτική θα '
+      'εμφανίζονται μόνο από μία.';
+  @override
   String get shelfOpenPlace => 'Άνοιγμα του σημείου';
   @override
   String get shelfSearch => 'Αναζήτηση στα βιβλία';

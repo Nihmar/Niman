@@ -206,7 +206,8 @@ String? mergeReadingJson({
 /// [mergeSettingsJson] merges keys: a book only one side changed (added,
 /// moved away, dropped) takes that side, and where both changed the same one
 /// the later `at`, the time the file was taken from its catalog, wins. Two
-/// devices that download two books never conflict.
+/// devices that download two books never conflict. The books that are no
+/// duplicates (`.niman/book-duplicates.json`) merge by the same rule.
 ///
 /// Returns null when a side does not parse as a JSON object.
 String? mergeBooksJson({

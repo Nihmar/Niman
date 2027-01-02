@@ -8658,6 +8658,41 @@ final class AlbanianStrings extends Strings {
       'Koshi është çaktivizuar: një libër i fshirë këtu nuk do të mund të '
       'kthehej';
   @override
+  String get shelfSameFile => 'Skedarë identikë';
+  @override
+  String get shelfSameIdentifier => 'I njëjti identifikues';
+  @override
+  String get shelfSameTitle => 'I njëjti titull dhe autor';
+  @override
+  String get shelfNotDuplicates => 'Nuk janë dublikatë';
+  @override
+  String get shelfDuplicatesAgain => 'Shfaqi sërish si dublikatë';
+  @override
+  String get shelfDuplicatesNone => 'Asnjë libër nuk përsëritet';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Libra që Niman duhet t’i shqyrtojë ende: $count. Mund të dalin '
+      'të tjerë.';
+  @override
+  String get shelfKeepTitle => 'Të mbahet vetëm ky libër?';
+  @override
+  String get shelfKeepStays => 'Mbetet në bibliotekë';
+  @override
+  String get shelfKeepFollows =>
+      'Lidhjet, shënimet dhe theksimet e të tjerëve kalojnë te libri '
+      'që mbani.';
+  @override
+  String get shelfKeepDiffers =>
+      'Skedarët nuk janë identikë: theksimet dhe faqerojtësit mund të '
+      'hapen në një pikë tjetër.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Vendi ku ishit te “$path” nuk ruhet.';
+  @override
+  String get shelfKeepNotes =>
+      'Më shumë se një nga këta libra ka shënimin e vet: të gjitha '
+      'mbeten, por yjet dhe recensioni do të shfaqen vetëm nga njëri.';
+  @override
   String get shelfOpenPlace => 'Hap vendin';
   @override
   String get shelfSearch => 'Kërko te librat';

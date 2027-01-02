@@ -37,45 +37,52 @@ final class LibraryTexts {
   int _reads = 0;
 
   /// Reads [files], but those the index says are what they were; [fresh] asks
-  /// the disk instead, which knows of a change before the index does.
-  Future<TextsRead> read(List<IndexedText> files, {bool fresh = false}) =>
-      _inTurn(() async {
-        final asked = {
-          for (final file in files)
-            if (fresh ||
-                !_read.containsKey(file.path) ||
-                _indexed[file.path] != file)
-              file.path: _stampOf(_read[file.path]),
-        };
-        final reading = asked.isEmpty ? null : await readTexts(_root, asked);
-        if (reading != null) {
-          _note(reading);
-          for (final file in files) {
-            if (reading.read[file.path] case final text?) {
-              _read[file.path] = text;
-            } else if (asked.containsKey(file.path) &&
-                !reading.same.contains(file.path)) {
-              _read.remove(file.path);
-            }
-            if (_read[file.path]?.settled ?? false) {
-              _indexed[file.path] = file;
-            } else {
-              _indexed.remove(file.path);
-            }
-          }
+  /// the disk instead, which knows of a change before the index does. With a
+  /// [needle] a text not read yet that has it not is left out, unread: it
+  /// cannot have the name the needle is of.
+  Future<TextsRead> read(
+    List<IndexedText> files, {
+    bool fresh = false,
+    String? needle,
+  }) => _inTurn(() async {
+    final asked = {
+      for (final file in files)
+        if (fresh ||
+            !_read.containsKey(file.path) ||
+            _indexed[file.path] != file)
+          file.path: _stampOf(_read[file.path]),
+    };
+    final reading = asked.isEmpty
+        ? null
+        : await readTexts(_root, asked, needle: needle);
+    if (reading != null) {
+      _note(reading);
+      for (final file in files) {
+        if (reading.read[file.path] case final text?) {
+          _read[file.path] = text;
+        } else if (asked.containsKey(file.path) &&
+            !reading.same.contains(file.path)) {
+          _read.remove(file.path);
         }
-        return (
-          texts: {for (final file in files) file.path: ?_read[file.path]},
-          complete: reading?.failed.isEmpty ?? true,
-        );
-      });
+        if (_read[file.path]?.settled ?? false) {
+          _indexed[file.path] = file;
+        } else {
+          _indexed.remove(file.path);
+        }
+      }
+    }
+    return (
+      texts: {for (final file in files) file.path: ?_read[file.path]},
+      complete: reading?.failed.isEmpty ?? true,
+    );
+  });
 
-  /// Reads the texts in the trash.
-  Future<TextsRead> trashed() => _inTurn(() async {
+  /// Reads the texts in the trash, [needle] as in [read].
+  Future<TextsRead> trashed({String? needle}) => _inTurn(() async {
     final reading = await readTrashedTexts(_root, {
       for (final MapEntry(:key, :value) in _trashed.entries)
         key: ?_stampOf(value),
-    });
+    }, needle: needle);
     _note(reading);
     _trashed = {
       for (final path in reading.same) path: _trashed[path]!,

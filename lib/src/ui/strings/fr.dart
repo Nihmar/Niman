@@ -8857,6 +8857,42 @@ final class FrenchStrings extends Strings {
       'La corbeille est désactivée : un livre supprimé ici ne pourrait pas '
       'être récupéré';
   @override
+  String get shelfSameFile => 'Fichiers identiques';
+  @override
+  String get shelfSameIdentifier => 'Même identifiant';
+  @override
+  String get shelfSameTitle => 'Même titre et même auteur';
+  @override
+  String get shelfNotDuplicates => 'Pas des doublons';
+  @override
+  String get shelfDuplicatesAgain => 'Afficher de nouveau comme doublons';
+  @override
+  String get shelfDuplicatesNone => 'Aucun livre n’est en double';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Livres que Niman doit encore examiner : $count. D’autres '
+      'doublons pourraient apparaître.';
+  @override
+  String get shelfKeepTitle => 'Garder seulement ce livre ?';
+  @override
+  String get shelfKeepStays => 'Reste dans la bibliothèque';
+  @override
+  String get shelfKeepFollows =>
+      'Les liens, les notes et les surlignages des autres passent au '
+      'livre que vous gardez.';
+  @override
+  String get shelfKeepDiffers =>
+      'Les fichiers ne sont pas identiques : les surlignages et les '
+      'signets pourraient s’ouvrir à un autre endroit.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'L’endroit où vous en étiez dans « $path » n’est pas conservé.';
+  @override
+  String get shelfKeepNotes =>
+      'Plusieurs de ces livres ont leur propre note : toutes sont '
+      'conservées, mais les étoiles et la critique affichées seront '
+      'celles d’une seule.';
+  @override
   String get shelfOpenPlace => 'Ouvrir le passage';
   @override
   String get shelfSearch => 'Rechercher dans les livres';

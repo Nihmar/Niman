@@ -8632,6 +8632,41 @@ final class BulgarianStrings extends Strings {
   String get shelfTrashOff =>
       'Кошът е изключен: книга, изтрита оттук, не би могла да се върне';
   @override
+  String get shelfSameFile => 'Еднакви файлове';
+  @override
+  String get shelfSameIdentifier => 'Същият идентификатор';
+  @override
+  String get shelfSameTitle => 'Същото заглавие и автор';
+  @override
+  String get shelfNotDuplicates => 'Не са дубликати';
+  @override
+  String get shelfDuplicatesAgain => 'Показване отново като дубликати';
+  @override
+  String get shelfDuplicatesNone => 'Няма повтарящи се книги';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Книги, които Niman тепърва ще прегледа: $count. Може да се '
+      'появят и други.';
+  @override
+  String get shelfKeepTitle => 'Да се запази ли само тази книга?';
+  @override
+  String get shelfKeepStays => 'Остава в библиотеката';
+  @override
+  String get shelfKeepFollows =>
+      'Връзките, бележките и маркиранията на другите преминават към '
+      'запазената книга.';
+  @override
+  String get shelfKeepDiffers =>
+      'Файловете не са еднакви: маркиранията и отметките може да се '
+      'отворят на друго място.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Мястото на четене в „$path“ не се запазва.';
+  @override
+  String get shelfKeepNotes =>
+      'Няколко от тези книги имат собствена бележка: всички остават, '
+      'но звездите и отзивът ще се показват само от една.';
+  @override
   String get shelfOpenPlace => 'Отваряне на мястото';
   @override
   String get shelfSearch => 'Търсене в книгите';

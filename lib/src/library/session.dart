@@ -323,6 +323,11 @@ abstract interface class NoteOperations {
   /// goes. [onProgress] hears how many notes have been gone through. With the
   /// trash off the copies are deleted for good, and only when [forGood] says
   /// that the user agreed.
+  ///
+  /// A copy that is not identical to the file kept stays, unless
+  /// [evenIfDifferent] says that the user took the two for one book in two
+  /// files: its reading place then goes only to a book of the same kind, and
+  /// one with unsaved changes stays.
   Future<MergeReport> mergeDuplicates(
     DuplicateGroup group,
     String kept, {
@@ -330,6 +335,7 @@ abstract interface class NoteOperations {
     StillNamed? stillNamed,
     LinkRewriteProgress? onProgress,
     bool forGood = false,
+    bool evenIfDifferent = false,
   });
 
   /// Writes [bytes] in the place of the file at [path] (#1480, #1478): the

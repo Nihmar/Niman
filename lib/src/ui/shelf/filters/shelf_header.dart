@@ -45,6 +45,7 @@ final class ShelfHeader extends StatefulWidget {
     this.libraryName = '',
     this.columnBeside = false,
     this.onCatalogs,
+    this.onDuplicates,
     this.back,
     this.onBack,
     super.key,
@@ -89,6 +90,9 @@ final class ShelfHeader extends StatefulWidget {
 
   /// Opens the catalogs, where there is no column.
   final VoidCallback? onCatalogs;
+
+  /// Opens the books that are there twice, where there is no column.
+  final VoidCallback? onDuplicates;
 
   /// Where the header offers to take the system's Back: while the search is
   /// open it closes and empties it. Without one, the header's own pop
@@ -174,6 +178,7 @@ final class _ShelfHeaderState extends State<ShelfHeader> {
       catalogsOn: widget.catalogsOn,
       authors: widget.authors,
       series: widget.series,
+      onDuplicates: widget.onDuplicates,
     );
     if (ShelfShape.inPane(context)) {
       return ShelfWideHeader(

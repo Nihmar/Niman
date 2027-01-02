@@ -8703,6 +8703,42 @@ final class BelarusianStrings extends Strings {
   String get shelfTrashOff =>
       'Кошык выключаны: выдаленую тут кнігу нельга было б вярнуць';
   @override
+  String get shelfSameFile => 'Аднолькавыя файлы';
+  @override
+  String get shelfSameIdentifier => 'Той самы ідэнтыфікатар';
+  @override
+  String get shelfSameTitle => 'Тыя самыя назва і аўтар';
+  @override
+  String get shelfNotDuplicates => 'Не дублікаты';
+  @override
+  String get shelfDuplicatesAgain => 'Зноў паказваць як дублікаты';
+  @override
+  String get shelfDuplicatesNone => 'Няма кніг, якія паўтараюцца';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Кнігі, якія Niman яшчэ мае прагледзець: $count. Могуць '
+      'знайсціся іншыя.';
+  @override
+  String get shelfKeepTitle => 'Пакінуць толькі гэту кнігу?';
+  @override
+  String get shelfKeepStays => 'Застаецца ў бібліятэцы';
+  @override
+  String get shelfKeepFollows =>
+      'Спасылкі, нататкі і вылучэнні іншых пераходзяць да кнігі, якую '
+      'вы пакідаеце.';
+  @override
+  String get shelfKeepDiffers =>
+      'Файлы не аднолькавыя: вылучэнні і закладкі могуць адкрыцца ў '
+      'іншым месцы.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Месца, дзе вы спыніліся ў «$path», не захоўваецца.';
+  @override
+  String get shelfKeepNotes =>
+      'Некалькі з гэтых кніг маюць уласную нататку: усе яны '
+      'застаюцца, але зоркі і водгук будуць паказвацца толькі з '
+      'адной.';
+  @override
   String get shelfOpenPlace => 'Адкрыць месца';
   @override
   String get shelfSearch => 'Пошук па кнігах';

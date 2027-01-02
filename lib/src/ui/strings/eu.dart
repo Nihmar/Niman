@@ -8709,6 +8709,42 @@ final class BasqueStrings extends Strings {
       'Zakarrontzia desaktibatuta dago: hemen ezabatutako liburua ezingo '
       'litzateke berreskuratu';
   @override
+  String get shelfSameFile => 'Fitxategi berdinak';
+  @override
+  String get shelfSameIdentifier => 'Identifikatzaile bera';
+  @override
+  String get shelfSameTitle => 'Titulu eta egile bera';
+  @override
+  String get shelfNotDuplicates => 'Ez dira bikoiztuak';
+  @override
+  String get shelfDuplicatesAgain => 'Erakutsi berriro bikoiztu gisa';
+  @override
+  String get shelfDuplicatesNone => 'Ez dago libururik errepikaturik';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Nimanek oraindik aztertzeko dituen liburuak: $count. Gehiago '
+      'ager daitezke.';
+  @override
+  String get shelfKeepTitle => 'Liburu hau bakarrik gorde?';
+  @override
+  String get shelfKeepStays => 'Liburutegian geratzen da';
+  @override
+  String get shelfKeepFollows =>
+      'Besteen estekak, oharrak eta nabarmenduak gordetzen duzun '
+      'liburura pasatuko dira.';
+  @override
+  String get shelfKeepDiffers =>
+      'Fitxategiak ez dira berdinak: nabarmenduak eta laster-markak '
+      'beste puntu batean ireki daitezke.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      '“$path” liburuan zinen tokia ez da gordeko.';
+  @override
+  String get shelfKeepNotes =>
+      'Liburu hauetako batek baino gehiagok bere oharra du: guztiak '
+      'gordeko dira, baina izarrak eta kritika bakar batetik '
+      'erakutsiko dira.';
+  @override
   String get shelfOpenPlace => 'Ireki lekua';
   @override
   String get shelfSearch => 'Bilatu liburuetan';

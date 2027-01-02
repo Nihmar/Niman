@@ -1,8 +1,8 @@
 /// The Books place's left column: the library's own books under a heading
-/// that names the library, their read states each with how many it holds,
-/// then the catalogs under theirs and **Add catalog**. A row sets what the
-/// page beside it shows; the selected one is the row the page shows exactly,
-/// and none is when the header's chips make another mix.
+/// that names the library, their read states each with how many it holds and
+/// the **Duplicates**, then the catalogs under theirs and **Add catalog**. A
+/// row sets what the page beside it shows; the selected one is the row the
+/// page shows exactly, and none is when the header's chips make another mix.
 ///
 /// The four states stand before the books are counted, their counts' places
 /// reserved; the counts arrive under them without moving a row.
@@ -88,6 +88,16 @@ final class ShelfColumn extends StatelessWidget {
             selected: place.showsState(state),
             onPressed: () => _show(() => place.showState(state)),
           ),
+        ColumnRow(
+          key: const Key('shelf-column-duplicates'),
+          icon: Icons.file_copy_outlined,
+          label: AppStrings.attachmentsDuplicates,
+          count: null,
+          height: height,
+          inset: inset,
+          selected: place.showsDuplicates,
+          onPressed: () => _show(place.openDuplicates),
+        ),
         if (catalogs.enabled) ...[
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),

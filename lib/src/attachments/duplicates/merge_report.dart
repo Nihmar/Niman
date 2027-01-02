@@ -1,4 +1,4 @@
-/// What *Keep one* did with a group of identical files (#1582).
+/// What *Keep one* did with a group of duplicates (#1582).
 library;
 
 /// Why a copy stayed in its place.
@@ -14,6 +14,10 @@ enum MergeStay {
   /// Something still names it that is no link: the search of the text found
   /// it, or could not be made.
   stillNamed,
+
+  /// It is a book with changes that are not saved, and no copy of the one
+  /// kept: they would be lost.
+  unsaved,
 
   /// Everything was pointed at the one kept, but the file could not be moved
   /// or deleted.

@@ -8646,6 +8646,41 @@ final class FinnishStrings extends Strings {
   String get shelfTrashOff =>
       'Korisi on pois päältä: täältä poistettua kirjaa ei voisi palauttaa';
   @override
+  String get shelfSameFile => 'Samat tiedostot';
+  @override
+  String get shelfSameIdentifier => 'Sama tunniste';
+  @override
+  String get shelfSameTitle => 'Sama nimi ja tekijä';
+  @override
+  String get shelfNotDuplicates => 'Eivät ole kaksoiskappaleita';
+  @override
+  String get shelfDuplicatesAgain => 'Näytä taas kaksoiskappaleina';
+  @override
+  String get shelfDuplicatesNone => 'Yksikään kirja ei toistu';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Kirjoja, joita Niman ei ole vielä tutkinut: $count. Lisää voi '
+      'löytyä.';
+  @override
+  String get shelfKeepTitle => 'Säilytetäänkö vain tämä kirja?';
+  @override
+  String get shelfKeepStays => 'Jää kirjastoon';
+  @override
+  String get shelfKeepFollows =>
+      'Muiden linkit, muistiinpanot ja korostukset siirtyvät '
+      'säilytettävälle kirjalle.';
+  @override
+  String get shelfKeepDiffers =>
+      'Tiedostot eivät ole samanlaisia: korostukset ja kirjanmerkit '
+      'voivat avautua toiseen kohtaan.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Lukukohtaa kirjassa ”$path” ei säilytetä.';
+  @override
+  String get shelfKeepNotes =>
+      'Useammalla näistä kirjoista on oma muistiinpano: kaikki '
+      'säilyvät, mutta tähdet ja arvostelu näytetään vain yhdestä.';
+  @override
   String get shelfOpenPlace => 'Avaa kohta';
   @override
   String get shelfSearch => 'Hae kirjoista';

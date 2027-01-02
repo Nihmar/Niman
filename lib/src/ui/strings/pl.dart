@@ -8748,6 +8748,43 @@ final class PolishStrings extends Strings {
   String get shelfTrashOff =>
       'Kosz jest wyłączony: usuniętej tutaj książki nie dałoby się przywrócić';
   @override
+  String get shelfSameFile => 'Identyczne pliki';
+  @override
+  String get shelfSameIdentifier => 'Ten sam identyfikator';
+  @override
+  String get shelfSameTitle => 'Ten sam tytuł i autor';
+  @override
+  String get shelfNotDuplicates => 'To nie duplikaty';
+  @override
+  String get shelfDuplicatesAgain => 'Pokaż znowu jako duplikaty';
+  @override
+  String get shelfDuplicatesNone => 'Żadna książka się nie powtarza';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Książki, które Niman musi jeszcze sprawdzić: $count. Mogą '
+      'pojawić się kolejne.';
+  @override
+  String get shelfKeepTitle => 'Zachować tylko tę książkę?';
+  @override
+  String get shelfKeepStays => 'Zostaje w bibliotece';
+  @override
+  String get shelfKeepFollows =>
+      'Linki, notatki i zaznaczenia pozostałych przechodzą na '
+      'książkę, którą zachowujesz.';
+  @override
+  String get shelfKeepDiffers =>
+      'Pliki nie są identyczne: zaznaczenia i zakładki mogą otworzyć '
+      'się w innym miejscu.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Miejsce, do którego doszło czytanie w „$path”, nie zostanie '
+      'zachowane.';
+  @override
+  String get shelfKeepNotes =>
+      'Więcej niż jedna z tych książek ma własną notatkę: wszystkie '
+      'zostają, ale gwiazdki i recenzja będą pokazywane tylko z '
+      'jednej.';
+  @override
   String get shelfOpenPlace => 'Otwórz miejsce';
   @override
   String get shelfSearch => 'Szukaj w książkach';

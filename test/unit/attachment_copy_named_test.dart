@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/attachments/unused/name_needle.dart';
 import 'package:niman/src/attachments/unused/unicode_forms.dart';
 import 'package:niman/src/attachments/unused/unused_attachments.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
@@ -245,6 +246,48 @@ void main() {
     expect(await unused.stillNamed('gone.png', instead: 'photo.png'), isTrue);
     unused.dispose();
     expect(await unused.stillNamed(copy, instead: 'assets/photo.png'), isTrue);
+  });
+
+  test('a text without the name is not read for its names', () async {
+    expect(
+      await named('Trip/IMG_2041.png', {
+        'a.html': 'nothing of it: img 204',
+        'b.html': '<video src="Trip/img_2041.png">',
+        '.trash/Old.md': 'Text.',
+      }),
+      isTrue,
+    );
+    expect(unused.textsRead, 1);
+  });
+
+  test('a name is found wherever it is, in whatever bytes', () async {
+    const name = 'Trip/Été holiday.png';
+    final letters = List.filled((1 << 20) - 8, 'x').join();
+    for (final bytes in [
+      // Over the end of the first piece read.
+      utf8.encode('$letters été%20HOLIDAY.png'),
+      [
+        0xFF,
+        0xFE,
+        for (final unit in 'Été holiday.png'.codeUnits) ...[
+          unit & 0xFF,
+          unit >> 8,
+        ],
+      ],
+      latin1.encode('Été holiday.png'),
+      utf8.encode('E\u0301te\u0301 holiday.png'),
+    ]) {
+      await File(p.join(root.path, 'a.html')).writeAsBytes(bytes);
+      expect(await named(name, {}), isTrue);
+    }
+    await File(p.join(root.path, 'a.html')).writeAsString('$letters holida');
+    expect(await named(name, {}), isFalse);
+  });
+
+  test('what is looked for first is the longest run no escape changes', () {
+    expect(needleOf('a/IMG_2041-x.png'), '2041');
+    expect(needleOf('a/caffe\u0300 al bar.png'), 'caff');
+    expect(needleOf('a/\u{1F389}.png'), isNull);
   });
 
   test('sees a text changed since it was asked', () async {

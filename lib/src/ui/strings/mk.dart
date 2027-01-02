@@ -8658,6 +8658,41 @@ final class MacedonianStrings extends Strings {
   String get shelfTrashOff =>
       'Корпата е исклучена: книга избришана тука не би можела да се врати';
   @override
+  String get shelfSameFile => 'Идентични датотеки';
+  @override
+  String get shelfSameIdentifier => 'Ист идентификатор';
+  @override
+  String get shelfSameTitle => 'Ист наслов и автор';
+  @override
+  String get shelfNotDuplicates => 'Не се дупликати';
+  @override
+  String get shelfDuplicatesAgain => 'Прикажи повторно како дупликати';
+  @override
+  String get shelfDuplicatesNone => 'Ниедна книга не се повторува';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Книги што Niman допрва треба да ги прегледа: $count. Може да '
+      'се појават и други.';
+  @override
+  String get shelfKeepTitle => 'Да се задржи само оваа книга?';
+  @override
+  String get shelfKeepStays => 'Останува во библиотеката';
+  @override
+  String get shelfKeepFollows =>
+      'Врските, белешките и истакнувањата на другите преминуваат на '
+      'книгата што ја задржувате.';
+  @override
+  String get shelfKeepDiffers =>
+      'Датотеките не се идентични: истакнувањата и обележувачите може '
+      'да се отворат на друго место.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Местото на читање во „$path“ не се зачувува.';
+  @override
+  String get shelfKeepNotes =>
+      'Повеќе од овие книги имаат своја белешка: сите остануваат, но '
+      'ѕвездите и рецензијата ќе се прикажуваат само од една.';
+  @override
   String get shelfOpenPlace => 'Отвори го местото';
   @override
   String get shelfSearch => 'Барај по книгите';

@@ -8510,6 +8510,41 @@ final class EnglishStrings extends Strings {
   String get shelfTrashOff =>
       'The trash is off: a book deleted here could not come back';
   @override
+  String get shelfSameFile => 'Identical files';
+  @override
+  String get shelfSameIdentifier => 'Same identifier';
+  @override
+  String get shelfSameTitle => 'Same title and author';
+  @override
+  String get shelfNotDuplicates => 'Not duplicates';
+  @override
+  String get shelfDuplicatesAgain => 'Show as duplicates again';
+  @override
+  String get shelfDuplicatesNone => 'No book is there twice';
+  @override
+  String shelfDuplicatesWaiting(int count) =>
+      'Books Niman has yet to look into: $count. Others may turn up.';
+  @override
+  String get shelfKeepTitle => 'Keep only this book?';
+  @override
+  String get shelfKeepStays => 'Stays in the library';
+  @override
+  String get shelfKeepFollows =>
+      'The links, the notes and the highlights of the others pass to '
+      'the book you keep.';
+  @override
+  String get shelfKeepDiffers =>
+      'The files are not identical: highlights and bookmarks may open '
+      'at another point.';
+  @override
+  String shelfKeepPlaceLost(String path) =>
+      'Where you were in “$path” is not kept.';
+  @override
+  String get shelfKeepNotes =>
+      'More than one of these books has a note of its own: all of '
+      'them stay, but the stars and the review shown will be those of '
+      'one only.';
+  @override
   String get shelfOpenPlace => 'Open the place';
   @override
   String get shelfSearch => 'Search the books';

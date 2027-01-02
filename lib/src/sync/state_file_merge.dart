@@ -8,6 +8,7 @@ import 'package:niman/src/home/home_file.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/shelf/duplicates/dismissed_books.dart';
 import 'package:niman/src/sync/state_merge.dart';
 
 const String _personalDictionaryPath = '.niman/dictionary.txt';
@@ -64,7 +65,7 @@ StateFileMerge _merged(
     text = mergeWordList(base: base, local: local, remote: remote);
   } else if (path == ReadingPositions.filePath) {
     text = mergeReadingJson(base: base, local: local, remote: remote);
-  } else if (path == BookOrigins.filePath) {
+  } else if (path == BookOrigins.filePath || path == DismissedBooks.filePath) {
     text = mergeBooksJson(base: base, local: local, remote: remote);
   } else if (path == ReviewStore.filePath) {
     text = mergeReviewJson(base: base, local: local, remote: remote);
