@@ -1,9 +1,8 @@
 # Home-screen widgets
 
 On Android, and — written, never tried on a device — on iPhone, iPad and
-Mac; see [on a Mac and an iPhone](#on-a-mac-and-an-iphone). On Linux and
-Windows the **Pin to home widget** row just says the widgets are
-unavailable.
+Mac; see [on a Mac and an iPhone](#on-a-mac-and-an-iphone). Linux and
+Windows have none.
 
 A widget whose feature is switched off in [Features](features.md) says so, and tapping it opens Settings → Features.
 
@@ -56,7 +55,7 @@ short setup dialog: pick the library from the ones you have open
 - **Placement:** choose the library, then the note (a `.md` file) in
   the setup dialog — or choose **Pin to home widget** on a note's
   row menu and place the widget; the next placed instance adopts the
-  pin.
+  pin. The row is there on Android only.
 - **Rows:** a prose note shows its text excerpt; a `type: list` note
   shows its checklist (up to 100 rows, scrollable) and a
   `type: shopping-list` note the same, each row's quantity folded into
