@@ -1,6 +1,7 @@
 import 'package:niman/src/attachments/attachment.dart';
 import 'package:niman/src/attachments/unused/attachment_mention.dart';
 import 'package:niman/src/attachments/unused/library_texts.dart';
+import 'package:niman/src/attachments/unused/name_needle.dart';
 import 'package:niman/src/attachments/unused/notes_naming.dart';
 import 'package:niman/src/attachments/unused/text_names.dart';
 import 'package:niman/src/attachments/unused/texts_listed.dart';
@@ -37,7 +38,7 @@ final class AttachmentMentions {
   Future<MentionsFound> of(
     List<Attachment> files, {
     bool fresh = false,
-    String? needle,
+    NameNeedle? needle,
   }) async {
     if (files.isEmpty) {
       return (byPath: const <String, AttachmentMention>{}, complete: true);

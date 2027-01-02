@@ -32,11 +32,12 @@ typedef TextStamp = ({int size, int modified});
 
 /// Reads the texts of the library at [root] in [known], each unless it still
 /// is what its stamp says; one that is not there any more is left out, and so
-/// is one that has not the [needle] asked for (`name_needle.dart`).
+/// is one that has not the [needle] asked for (`name_needle.dart`). Of one that
+/// has it only the names around it are read.
 Future<TextsReading> readTexts(
   String root,
   Map<String, TextStamp?> known, {
-  String? needle,
+  NameNeedle? needle,
 }) => Isolate.run(() => _read(root, known, needle));
 
 /// Reads the texts in the trash of the library at [root], but those that
@@ -44,7 +45,7 @@ Future<TextsReading> readTexts(
 Future<TextsReading> readTrashedTexts(
   String root,
   Map<String, TextStamp> known, {
-  String? needle,
+  NameNeedle? needle,
 }) => Isolate.run(() async {
   final paths = <String>[];
   try {
@@ -81,7 +82,7 @@ bool isSettled(DateTime modified, DateTime opened) =>
 Future<TextsReading> _read(
   String root,
   Map<String, TextStamp?> known,
-  String? needle,
+  NameNeedle? needle,
 ) async {
   final read = <String, ReadText>{};
   final same = <String>{};
@@ -99,7 +100,7 @@ Future<TextsReading> _read(
       if (stamp?.size == stat.size && stamp?.modified == modified) {
         same.add(path);
       } else if (needle == null || await hasNeedle(file, needle)) {
-        read[path] = await _readOne(file, path, stat.size, modified);
+        read[path] = await _readOne(file, path, stat.size, modified, needle);
       }
     } on FileSystemException catch (e) {
       failed[path] = '$e';
@@ -130,9 +131,10 @@ Future<ReadText> _readOne(
   String path,
   int size,
   int modified,
+  NameNeedle? needle,
 ) async {
   final opened = DateTime.now();
-  final reader = TextNamesReader();
+  final reader = TextNamesReader(needle);
   final linked = <String>{};
   final written = <String>{};
   final isTasks = keptAtTheRoot.contains(path.toLowerCase());
