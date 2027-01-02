@@ -34,7 +34,9 @@ import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/recurring_line.dart';
 import 'package:niman/src/todo/reminder_health.dart';
 import 'package:niman/src/ui/device_shape.dart';
+import 'package:niman/src/ui/form_pair.dart';
 import 'package:niman/src/ui/os_pickers.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/repeat_custom.dart';
 import 'package:niman/src/ui/repeat_row.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -626,88 +628,117 @@ final class _TodoTaskEditorState extends State<TodoTaskEditor> {
             onAdd: _insertSigil,
           ),
           const SizedBox(height: 8),
-          Row(
-            key: const Key('todo-dialog-priority'),
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Padding(
-                padding: EdgeInsets.only(top: 10),
-                child: Icon(Icons.flag_outlined, size: 20),
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: TodoPriorityChips(
-                  current: _priority,
-                  onChanged: _setPriority,
-                ),
-              ),
-            ],
+          FormPair(
+            first: _priorityRow(context),
+            second: _dueRow(),
+            belowSecond: _open != _DatePanel.due
+                ? null
+                : TodoDatePanel(
+                    key: _panelKey,
+                    initial: _due ?? _day(widget.today),
+                    onPicked: _setDue,
+                  ),
           ),
-          TodoDateRow(
-            icon: Icons.event_outlined,
-            label: AppStrings.todoSortDue,
-            pickKey: const Key('todo-dialog-due'),
-            clearKey: const Key('todo-dialog-due-clear'),
-            value: _due == null ? null : formatTodoDate(_due!),
-            empty: AppStrings.todoNoDueDate,
-            onPick: _pickDue,
-            onClear: () {
-              _log.debug('todo dialog due cleared');
-              setState(() {
-                _due = null;
-                _dueDirty = true;
-                if (_open == _DatePanel.due) _open = null;
-              });
-            },
-          ),
-          if (_open == _DatePanel.due)
-            TodoDatePanel(
-              key: _panelKey,
-              initial: _due ?? _day(widget.today),
-              onPicked: _setDue,
-            ),
-          TodoDateRow(
-            icon: Icons.alarm_outlined,
-            label: AppStrings.todoReminderBody,
-            pickKey: const Key('todo-dialog-reminder'),
-            clearKey: const Key('todo-dialog-reminder-clear'),
-            value: _reminder == null ? null : formatTodoStamp(_reminder!),
-            empty: AppStrings.todoNoReminder,
-            onPick: _pickReminder,
-            onClear: () {
-              _log.debug('todo dialog reminder cleared');
-              setState(() {
-                _reminder = null;
-                _reminderDirty = true;
-                if (_open == _DatePanel.reminder) _open = null;
-              });
-            },
-          ),
-          if (_open == _DatePanel.reminder)
-            TodoReminderPanel(
-              key: _panelKey,
-              initial: _reminder ?? widget.today,
-              onPicked: _setReminder,
-            ),
-          if (_reminder != null && widget.health != ReminderHealth.ok)
-            TodoReminderWarning(
-              health: widget.health,
-              onOpenSettings: widget.onOpenReminderSettings,
-            ),
-          ..._repeat(),
+          _reminderAndRepeat(),
         ],
       ),
     );
   }
 
-  /// The Repeat row, and the custom editor under it when it is open.
-  List<Widget> _repeat() {
+  /// The priority: chips after a flag, or a pointer's field.
+  Widget _priorityRow(BuildContext context) {
+    final choices = TodoPriorityChips(
+      current: _priority,
+      onChanged: _setPriority,
+    );
+    const key = Key('todo-dialog-priority');
+    if (pointerDense(Theme.of(context))) {
+      return KeyedSubtree(key: key, child: choices);
+    }
+    return Row(
+      key: key,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(top: 10),
+          child: Icon(Icons.flag_outlined, size: 20),
+        ),
+        const SizedBox(width: 8),
+        Expanded(child: choices),
+      ],
+    );
+  }
+
+  Widget _dueRow() => TodoDateRow(
+    icon: Icons.event_outlined,
+    label: AppStrings.todoSortDue,
+    pickKey: const Key('todo-dialog-due'),
+    clearKey: const Key('todo-dialog-due-clear'),
+    value: _due == null ? null : formatTodoDate(_due!),
+    empty: AppStrings.todoNoDueDate,
+    onPick: _pickDue,
+    onClear: () {
+      _log.debug('todo dialog due cleared');
+      setState(() {
+        _due = null;
+        _dueDirty = true;
+        if (_open == _DatePanel.due) _open = null;
+      });
+    },
+  );
+
+  Widget _reminderRow() => TodoDateRow(
+    icon: Icons.alarm_outlined,
+    label: AppStrings.todoReminderBody,
+    pickKey: const Key('todo-dialog-reminder'),
+    clearKey: const Key('todo-dialog-reminder-clear'),
+    value: _reminder == null ? null : formatTodoStamp(_reminder!),
+    empty: AppStrings.todoNoReminder,
+    onPick: _pickReminder,
+    onClear: () {
+      _log.debug('todo dialog reminder cleared');
+      setState(() {
+        _reminder = null;
+        _reminderDirty = true;
+        if (_open == _DatePanel.reminder) _open = null;
+      });
+    },
+  );
+
+  /// What the reminder has open, and what is wrong with it.
+  Widget? _belowReminder() {
+    final open = _open == _DatePanel.reminder;
+    final warned = _reminder != null && widget.health != ReminderHealth.ok;
+    if (!open && !warned) return null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (open)
+          TodoReminderPanel(
+            key: _panelKey,
+            initial: _reminder ?? widget.today,
+            onPicked: _setReminder,
+          ),
+        if (warned)
+          TodoReminderWarning(
+            health: widget.health,
+            onOpenSettings: widget.onOpenReminderSettings,
+          ),
+      ],
+    );
+  }
+
+  /// The reminder and the Repeat row, and the custom editor under it when it
+  /// is open.
+  Widget _reminderAndRepeat() {
     final task = parseTodoLine(_field.text);
     final rule = recurrenceRuleOf(task);
     final value = recurrenceValueOf(task);
     final anchor = _due ?? _day(widget.today);
-    return [
-      RepeatRow(
+    return FormPair(
+      first: _reminderRow(),
+      belowFirst: _belowReminder(),
+      second: RepeatRow(
         rule: rule,
         unreadable: rule == null ? value : null,
         anchor: anchor,
@@ -715,16 +746,17 @@ final class _TodoTaskEditorState extends State<TodoTaskEditor> {
         onChanged: _setRule,
         onCustomInPlace: () => _toggleRepeat(rule),
       ),
-      if (_open == _DatePanel.repeat)
-        TodoPanelFrame(
-          key: _panelKey,
-          child: RepeatCustom(
-            initial: rule,
-            anchor: anchor,
-            onChanged: _setRule,
-          ),
-        ),
-    ];
+      belowSecond: _open != _DatePanel.repeat
+          ? null
+          : TodoPanelFrame(
+              key: _panelKey,
+              child: RepeatCustom(
+                initial: rule,
+                anchor: anchor,
+                onChanged: _setRule,
+              ),
+            ),
+    );
   }
 
   /// The known tokens completing the word under the caret, capped so a huge

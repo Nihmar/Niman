@@ -10,9 +10,13 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/ui/device_shape.dart';
+import 'package:niman/src/ui/form_pair.dart';
+import 'package:niman/src/ui/menu_choice_button.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The priority chips, over [current] (null = none).
+/// The priority chips, over [current] (null = none); where a pointer is, a
+/// field with the same choices in its menu.
 final class TodoPriorityChips extends StatelessWidget {
   /// Creates the row; [onChanged] reports a choice (null clears it).
   const new({required this.current, required this.onChanged, super.key});
@@ -27,6 +31,9 @@ final class TodoPriorityChips extends StatelessWidget {
   /// which hold on one line.
   static const List<String> _common = ['A', 'B', 'C', 'D', 'E', 'F'];
 
+  /// The menu's entry that opens the whole alphabet; no priority is a word.
+  static const String _more = 'more';
+
   @override
   Widget build(BuildContext context) {
     final common = isWideShell(context) ? _common : _common.take(3);
@@ -34,6 +41,20 @@ final class TodoPriorityChips extends StatelessWidget {
       ...common,
       if (current != null && !common.contains(current)) current!,
     ];
+    if (pointerDense(Theme.of(context))) {
+      return MenuChoiceButton<String?>(
+        value: current,
+        decoration: formFieldFrame(label: AppStrings.todoPriorityTitle),
+        itemKey: (letter) => Key('todo-priority-${letter ?? 'none'}'),
+        options: [
+          (null, AppStrings.todoNoPriorityShort),
+          for (final letter in letters) (letter, letter),
+          (_more, AppStrings.todoMorePriorities),
+        ],
+        onChanged: (letter) =>
+            letter == _more ? _pickOther(context) : onChanged(letter),
+      );
+    }
     return Wrap(
       spacing: 6,
       children: [
