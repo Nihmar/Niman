@@ -80,13 +80,15 @@ column, `Alt+↑` / `Alt+↓` within its column, `Enter` edits, `Space` ticks,
 
 ## On a phone
 
-A narrow screen shows **one column at a time**: tabs along the top carry
-each column's name and its number of cards, and swiping changes column.
+A phone, or a tablet's narrow pane, shows **one column at a time**: tabs along
+the top carry each column's name and its number of cards, and swiping changes
+column. On a desktop a narrow pane keeps the columns side by side and scrolls
+them.
 
 - **Press and hold** a card for its sheet: **Move to…** lists the other
   columns and puts the card at the end of the one you pick; **Move up**
   and **Move down**, **Edit** and **Delete** follow. There is no
-  dragging across columns on a narrow screen.
+  dragging across columns here.
 - The ⋮ beside the tabs renames or deletes the column on screen, and **+**
   adds a column.
 

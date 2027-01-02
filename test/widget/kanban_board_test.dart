@@ -124,6 +124,15 @@ void main() {
       expect(find.byKey(const Key('kanban-board')), findsNothing);
     });
 
+    desktopTest('a narrow pane keeps the columns where a pointer is', (
+      tester,
+    ) async {
+      await showKanbanBoard(tester, issueBoard, size: const Size(400, 800));
+      expect(find.byKey(const Key('kanban-tabs')), findsNothing);
+      expect(find.byKey(const Key('kanban-board')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('a card has a semantic label with its place', (tester) async {
       final handle = tester.ensureSemantics();
       await showKanbanBoard(tester, issueBoard);
