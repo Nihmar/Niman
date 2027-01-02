@@ -518,6 +518,16 @@ final class FakeLibrarySession
   Future<void> setCloseToTray({required bool enabled}) async =>
       closeToTrayValue = enabled;
 
+  /// Whether Niman is kept open in the background.
+  bool keepOpenValue = false;
+
+  @override
+  Future<bool> get keepOpen async => keepOpenValue;
+
+  @override
+  Future<void> setKeepOpen({required bool enabled}) async =>
+      keepOpenValue = enabled;
+
   @override
   Future<void> setAutoUpdateEnabled({required bool enabled}) async {}
 

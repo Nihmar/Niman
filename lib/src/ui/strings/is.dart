@@ -1533,6 +1533,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get trayQuit => 'Loka';
   @override
+  String get keepOpenTitle => 'Halda Niman opnu';
+  @override
+  String get keepOpenSubtitle =>
+      'Föst tilkynning biður Android um að loka Niman ekki í bakgrunni. '
+      'Það notar aðeins meiri rafhlöðu.';
+  @override
+  String get keepOpenNotice => 'Niman er opið';
+  @override
   String get closeToTrayTitle => 'Loka í bakkann';
   @override
   String get closeToTraySubtitle =>

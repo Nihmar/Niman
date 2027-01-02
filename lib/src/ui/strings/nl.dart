@@ -1553,6 +1553,14 @@ final class DutchStrings extends Strings {
   @override
   String get trayQuit => 'Afsluiten';
   @override
+  String get keepOpenTitle => 'Niman openhouden';
+  @override
+  String get keepOpenSubtitle =>
+      'Een vaste melding vraagt Android om Niman op de achtergrond niet '
+      'te sluiten. Dit kost iets meer batterij.';
+  @override
+  String get keepOpenNotice => 'Niman is open';
+  @override
   String get closeToTrayTitle => 'Sluiten naar het systeemvak';
   @override
   String get closeToTraySubtitle =>

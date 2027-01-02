@@ -1,5 +1,6 @@
 import 'package:niman/src/core/app_channel.dart';
 import 'package:niman/src/ui/close_to_tray.dart';
+import 'package:niman/src/ui/keep_open.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_search_row.dart';
@@ -24,6 +25,14 @@ List<SettingsSearchRow> generalSearchRows(SettingsSearchScope scope) {
         keywords: 'tray, ${AppStrings.settingsWordsTray}',
         rowKey: SettingsKeys.closeToTray,
         value: () async => scope.onOff(on: await settings.closeToTray),
+        areaId: SettingsAreaId.general,
+      ),
+    if (KeepOpen.offered)
+      SettingsSearchRow(
+        title: AppStrings.keepOpenTitle,
+        keywords: 'background, notification',
+        rowKey: SettingsKeys.keepOpen,
+        value: () async => scope.onOff(on: await settings.keepOpen),
         areaId: SettingsAreaId.general,
       ),
     if (appUpdatesItself) ...[

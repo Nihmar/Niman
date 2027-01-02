@@ -1568,6 +1568,14 @@ final class BelarusianStrings extends Strings {
   @override
   String get trayQuit => 'Выйсці';
   @override
+  String get keepOpenTitle => 'Трымаць Niman адкрытым';
+  @override
+  String get keepOpenSubtitle =>
+      'Пастаяннае апавяшчэнне просіць Android не закрываць Niman у фоне. '
+      'Гэта расходуе крыху больш зараду.';
+  @override
+  String get keepOpenNotice => 'Niman адкрыты';
+  @override
   String get closeToTrayTitle => 'Закрываць у вобласць апавяшчэнняў';
   @override
   String get closeToTraySubtitle =>

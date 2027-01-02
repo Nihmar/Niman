@@ -1472,6 +1472,14 @@ final class TurkishStrings extends Strings {
   @override
   String get trayQuit => 'Çık';
   @override
+  String get keepOpenTitle => 'Niman’ı açık tut';
+  @override
+  String get keepOpenSubtitle =>
+      'Sabit bir bildirim, Android’den Niman’ı arka planda kapatmamasını '
+      'ister. Biraz daha fazla pil kullanır.';
+  @override
+  String get keepOpenNotice => 'Niman açık';
+  @override
   String get closeToTrayTitle => 'Bildirim alanına kapat';
   @override
   String get closeToTraySubtitle =>

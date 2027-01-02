@@ -667,6 +667,12 @@ abstract base class Strings {
   String get closeToTrayTitle;
   String get closeToTraySubtitle;
 
+  // Keep Niman open in the background (Android); the last is what its
+  // notification says.
+  String get keepOpenTitle;
+  String get keepOpenSubtitle;
+  String get keepOpenNotice;
+
   String get shortcutNewTodo;
   String get shortcutNewNote;
   String get shortcutNewList;

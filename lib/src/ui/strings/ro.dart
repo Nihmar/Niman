@@ -1569,6 +1569,14 @@ final class RomanianStrings extends Strings {
   @override
   String get trayQuit => 'Ieși';
   @override
+  String get keepOpenTitle => 'Păstrează Niman deschis';
+  @override
+  String get keepOpenSubtitle =>
+      'O notificare fixă îi cere lui Android să nu închidă Niman în '
+      'fundal. Consumă puțin mai multă baterie.';
+  @override
+  String get keepOpenNotice => 'Niman este deschis';
+  @override
   String get closeToTrayTitle => 'Închide în zona de notificare';
   @override
   String get closeToTraySubtitle =>

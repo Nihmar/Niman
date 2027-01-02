@@ -1527,6 +1527,14 @@ final class SwedishStrings extends Strings {
   @override
   String get trayQuit => 'Avsluta';
   @override
+  String get keepOpenTitle => 'Håll Niman öppen';
+  @override
+  String get keepOpenSubtitle =>
+      'En fast avisering ber Android att inte stänga Niman i bakgrunden. '
+      'Det drar lite mer batteri.';
+  @override
+  String get keepOpenNotice => 'Niman är öppen';
+  @override
   String get closeToTrayTitle => 'Stäng till aktivitetsfältet';
   @override
   String get closeToTraySubtitle =>

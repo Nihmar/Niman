@@ -1584,6 +1584,14 @@ final class CroatianStrings extends Strings {
   @override
   String get trayQuit => 'Izađi';
   @override
+  String get keepOpenTitle => 'Drži Niman otvorenim';
+  @override
+  String get keepOpenSubtitle =>
+      'Stalna obavijest traži od Androida da ne zatvara Niman u pozadini. '
+      'Troši malo više baterije.';
+  @override
+  String get keepOpenNotice => 'Niman je otvoren';
+  @override
   String get closeToTrayTitle => 'Zatvori u traku obavijesti';
   @override
   String get closeToTraySubtitle =>

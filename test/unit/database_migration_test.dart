@@ -100,6 +100,7 @@ Future<void> _rewindTo(AppDatabase db, int version) async {
   Future<void> drop(String table, String column) =>
       db.customStatement('ALTER TABLE $table DROP COLUMN $column');
 
+  if (version < 37) await drop('app_settings', 'keep_open');
   if (version < 36) await drop('app_settings', 'holidays');
   if (version < 35) await db.customStatement('DROP TABLE sync_folders');
   if (version < 34) await drop('app_settings', 'pdf_paper');
@@ -1147,6 +1148,25 @@ void main() {
     });
   });
 
+  group('v36 → v37: Keep Niman open appears', () {
+    test('an existing install upgrades with it off', () async {
+      {
+        final db = AppDatabase(NativeDatabase(dbFile));
+        await _rewindTo(db, 36);
+        await db.customStatement(
+          "INSERT INTO app_settings (id, library_path) VALUES (1, '/lib/W')",
+        );
+        await db.close();
+      }
+      final db = AppDatabase(NativeDatabase(dbFile));
+      final repo = AppSettingsRepo(db);
+      expect(await repo.keepOpen(), isFalse);
+      await repo.setKeepOpen(enabled: true);
+      expect(await repo.keepOpen(), isTrue);
+      await db.close();
+    });
+  });
+
   group('a database two builds shared (2026-09-22)', () {
     test('stamped back to v26 by an older build, it opens again', () async {
       {
@@ -1602,8 +1622,8 @@ void main() {
       ]);
       expect(rows[0], hasLength(1));
       expect(rows[1], hasLength(1));
-      expect(await versionOf(first), 36);
-      expect(await versionOf(second), 36);
+      expect(await versionOf(first), 37);
+      expect(await versionOf(second), 37);
       // The upgrade ran once, and the row that was there is the row it
       // welcomed.
       expect((await AppSettingsRepo(first).firstRun()).deckSeen, isTrue);
@@ -1637,7 +1657,7 @@ void main() {
 
       final db = open();
       expect((await AppSettingsRepo(db).firstRun()).deckSeen, isFalse);
-      expect(await versionOf(db), 36);
+      expect(await versionOf(db), 37);
       await db.close();
     });
 

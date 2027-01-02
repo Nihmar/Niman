@@ -1549,6 +1549,14 @@ final class ItalianStrings extends Strings {
   @override
   String get trayQuit => 'Esci';
   @override
+  String get keepOpenTitle => 'Tieni Niman aperto';
+  @override
+  String get keepOpenSubtitle =>
+      'Una notifica fissa chiede ad Android di non chiudere Niman in '
+      'background. Consuma un po’ più batteria.';
+  @override
+  String get keepOpenNotice => 'Niman è aperto';
+  @override
   String get closeToTrayTitle => 'Chiudi nell’area di notifica';
   @override
   String get closeToTraySubtitle =>

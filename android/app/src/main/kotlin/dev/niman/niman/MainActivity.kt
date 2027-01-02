@@ -151,6 +151,17 @@ class MainActivity : FlutterActivity() {
                         ),
                     )
                     "lastExits" -> result.success(lastExits())
+                    "keepOpen" -> {
+                        if (call.argument<Boolean>("ask") == true) work.askToNotify()
+                        val notice = call.argument<String>("notice")
+                        if (notice == null) {
+                            KeepOpenService.stop(this)
+                            result.success(true)
+                        } else {
+                            val channel = call.argument<String>("channel") ?: notice
+                            result.success(KeepOpenService.start(this, notice, channel))
+                        }
+                    }
                     // The `shortService` foreground type is Android 14's.
                     "supportsShortService" ->
                         result.success(Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -212,6 +223,8 @@ class MainActivity : FlutterActivity() {
         drops.detach()
         readAloud.detach()
         work.detach()
+        // With the engine gone there is no Niman to keep open.
+        KeepOpenService.stop(this)
         wordBreaks.detach()
         audio.detach()
         processText.detach()

@@ -296,6 +296,20 @@ final class AppSettingsRepo {
     );
   }
 
+  /// Whether Niman is kept open in the background, on Android (default off).
+  Future<bool> keepOpen() async {
+    final rows = await _db.select(_db.appSettings).get();
+    return rows.isNotEmpty && rows.first.keepOpen;
+  }
+
+  /// Persists the keep-open choice.
+  Future<void> setKeepOpen({required bool enabled}) async {
+    await _ensureRow();
+    await (_db.update(_db.appSettings)..where((t) => t.id.equals(1))).write(
+      AppSettingsCompanion(keepOpen: Value(enabled)),
+    );
+  }
+
   /// The name of the paper a PDF export is printed on (#1285): `a4` until
   /// another is picked.
   Future<String> pdfPaper() async {

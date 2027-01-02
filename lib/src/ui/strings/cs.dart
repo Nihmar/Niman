@@ -1536,6 +1536,14 @@ final class CzechStrings extends Strings {
   @override
   String get trayQuit => 'Ukončit';
   @override
+  String get keepOpenTitle => 'Nechat Niman otevřený';
+  @override
+  String get keepOpenSubtitle =>
+      'Stálé oznámení žádá Android, aby Niman na pozadí nezavíral. '
+      'Spotřebuje to o něco víc baterie.';
+  @override
+  String get keepOpenNotice => 'Niman je otevřený';
+  @override
   String get closeToTrayTitle => 'Zavřít do oznamovací oblasti';
   @override
   String get closeToTraySubtitle =>

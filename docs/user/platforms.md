@@ -163,6 +163,16 @@ for the keyboard.
   twice a day) tops the alarms up with the app closed, so a library with more
   reminders than the system's cap goes on without opening Niman (see
   [tasks](tasks.md#reminders)).
+- **Keep Niman open** (**Settings → General**, off as shipped): a phone closes
+  the apps left in the background, some makers' sooner than others, and Niman
+  then starts again from the beginning. With this on, a fixed notification
+  tells Android that Niman is in use, so it is no longer among the first to be
+  closed. It uses a little more battery; the sync still waits for Niman to be on
+  screen. Swiped away from the recent apps, Niman closes, and after a restart of
+  the phone the notification is back once Niman is opened. A maker's own battery
+  manager may close it all the same: the [debug log](settings.md#help-and-info)
+  says who did. The desktops have the tray for this, and a Mac its Dock; on iOS
+  the system alone decides, and the setting is not there.
 - **Launcher shortcuts:** long-press the icon (see
   [shortcuts](shortcuts.md)).
 - **Home-screen widgets:** the Niman Todos, Niman Note and Niman Study widgets

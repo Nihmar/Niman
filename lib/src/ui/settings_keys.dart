@@ -26,6 +26,7 @@ abstract final class SettingsKeys {
   static const weekStart = Key('week-start-setting');
   static const uiTextScale = Key('ui-text-scale-setting');
   static const closeToTray = Key('close-to-tray-setting');
+  static const keepOpen = Key('keep-open-setting');
   static const treeBoxes = Key('tree-boxes-setting');
   static const holidays = Key('holidays-setting');
   static const holidayMotion = Key('holiday-motion-setting');

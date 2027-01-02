@@ -1574,6 +1574,14 @@ final class GreekStrings extends Strings {
   @override
   String get trayQuit => 'Έξοδος';
   @override
+  String get keepOpenTitle => 'Διατήρηση του Niman ανοιχτού';
+  @override
+  String get keepOpenSubtitle =>
+      'Μια μόνιμη ειδοποίηση ζητά από το Android να μην κλείνει το Niman '
+      'στο παρασκήνιο. Καταναλώνει λίγη περισσότερη μπαταρία.';
+  @override
+  String get keepOpenNotice => 'Το Niman είναι ανοιχτό';
+  @override
   String get closeToTrayTitle => 'Κλείσιμο στην περιοχή ειδοποιήσεων';
   @override
   String get closeToTraySubtitle =>

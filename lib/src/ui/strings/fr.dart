@@ -1578,6 +1578,14 @@ final class FrenchStrings extends Strings {
   @override
   String get trayQuit => 'Quitter';
   @override
+  String get keepOpenTitle => 'Garder Niman ouvert';
+  @override
+  String get keepOpenSubtitle =>
+      'Une notification fixe demande à Android de ne pas fermer Niman en '
+      'arrière-plan. La batterie s’use un peu plus vite.';
+  @override
+  String get keepOpenNotice => 'Niman est ouvert';
+  @override
   String get closeToTrayTitle => 'Fermer dans la zone de notification';
   @override
   String get closeToTraySubtitle =>

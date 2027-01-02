@@ -1526,6 +1526,14 @@ final class BasqueStrings extends Strings {
   @override
   String get trayQuit => 'Irten';
   @override
+  String get keepOpenTitle => 'Mantendu Niman irekita';
+  @override
+  String get keepOpenSubtitle =>
+      'Jakinarazpen finko batek Android-i eskatzen dio Niman atzeko '
+      'planoan ez ixteko. Bateria pixka bat gehiago erabiltzen du.';
+  @override
+  String get keepOpenNotice => 'Niman irekita dago';
+  @override
   String get closeToTrayTitle => 'Itxi jakinarazpen-eremura';
   @override
   String get closeToTraySubtitle =>

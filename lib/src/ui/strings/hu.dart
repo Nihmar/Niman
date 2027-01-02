@@ -1504,6 +1504,14 @@ final class HungarianStrings extends Strings {
   @override
   String get trayQuit => 'Kilépés';
   @override
+  String get keepOpenTitle => 'Niman nyitva tartása';
+  @override
+  String get keepOpenSubtitle =>
+      'Egy állandó értesítés kéri az Androidot, hogy ne zárja be a Nimant '
+      'a háttérben. Kicsit több akkumulátort használ.';
+  @override
+  String get keepOpenNotice => 'A Niman nyitva van';
+  @override
   String get closeToTrayTitle => 'Bezárás a tálcára';
   @override
   String get closeToTraySubtitle =>

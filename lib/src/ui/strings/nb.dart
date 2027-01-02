@@ -1516,6 +1516,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get trayQuit => 'Avslutt';
   @override
+  String get keepOpenTitle => 'Hold Niman åpen';
+  @override
+  String get keepOpenSubtitle =>
+      'Et fast varsel ber Android om ikke å lukke Niman i bakgrunnen. Det '
+      'bruker litt mer batteri.';
+  @override
+  String get keepOpenNotice => 'Niman er åpen';
+  @override
   String get closeToTrayTitle => 'Lukk til systemkurven';
   @override
   String get closeToTraySubtitle =>

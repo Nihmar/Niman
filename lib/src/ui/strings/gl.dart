@@ -1525,6 +1525,14 @@ final class GalicianStrings extends Strings {
   @override
   String get trayQuit => 'Saír';
   @override
+  String get keepOpenTitle => 'Manter Niman aberto';
+  @override
+  String get keepOpenSubtitle =>
+      'Unha notificación fixa pídelle a Android que non peche Niman en '
+      'segundo plano. Gasta un pouco máis de batería.';
+  @override
+  String get keepOpenNotice => 'Niman está aberto';
+  @override
   String get closeToTrayTitle => 'Pechar na área de notificación';
   @override
   String get closeToTraySubtitle =>

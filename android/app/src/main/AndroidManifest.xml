@@ -58,6 +58,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <!-- "Keep Niman open" (Settings, General; off as shipped): a service that
+         only stands there, which is none of the other types (KeepOpenService). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
     <!-- Auto-update (issue #81): installing the downloaded APK through
          the system installer. The user still confirms on the system
          screen (including the per-app "unknown apps" allowlist). -->
@@ -271,6 +275,16 @@
             android:exported="false"
             android:foregroundServiceType="dataSync"
             android:stopWithTask="false" />
+        <!-- "Keep Niman open": not exported, the setting starts it. -->
+        <service
+            android:name=".KeepOpenService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:stopWithTask="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="The user asked in the settings that the open notes stay open in the background" />
+        </service>
         <service
             android:name=".TodoWidgetService"
             android:exported="true"

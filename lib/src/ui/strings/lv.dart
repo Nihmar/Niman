@@ -1499,6 +1499,14 @@ final class LatvianStrings extends Strings {
   @override
   String get trayQuit => 'Iziet';
   @override
+  String get keepOpenTitle => 'Turēt Niman atvērtu';
+  @override
+  String get keepOpenSubtitle =>
+      'Pastāvīgs paziņojums lūdz Android neaizvērt Niman fonā. Tas patērē '
+      'nedaudz vairāk akumulatora.';
+  @override
+  String get keepOpenNotice => 'Niman ir atvērts';
+  @override
   String get closeToTrayTitle => 'Aizvērt uz paziņojumu joslu';
   @override
   String get closeToTraySubtitle =>

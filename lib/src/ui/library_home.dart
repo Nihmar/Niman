@@ -25,6 +25,7 @@ import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/capture/capture_services.dart';
 import 'package:niman/src/ui/close_to_tray.dart';
 import 'package:niman/src/ui/holidays/holiday_decorations.dart';
+import 'package:niman/src/ui/keep_open.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/kinds/audio_transcript_writer.dart';
 import 'package:niman/src/ui/open_library.dart';
@@ -88,6 +89,7 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
   Future<void> _startLanguageAndActions() async {
     await _applyLanguage();
     if (!mounted) return;
+    unawaited(_keepOpen());
     await _publishQuickActions();
     // And again whenever the language changes under them: the settings
     // switch, or the OS locale moving while the app runs.
@@ -120,6 +122,14 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
         Platform.isMacOS ||
         ((Platform.isLinux || Platform.isWindows) &&
             await session.appSettings.closeToTray);
+  }
+
+  /// Puts up the notification that keeps Niman open in the background, where
+  /// it was asked for; after the language, which it is written in.
+  Future<void> _keepOpen() async {
+    if (!KeepOpen.offered) return;
+    final settings = ref.read(librarySessionProvider).appSettings;
+    if (await settings.keepOpen) await KeepOpen.apply(enabled: true);
   }
 
   /// Applies the stored UI language (T-L10N-03).
