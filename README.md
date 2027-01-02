@@ -30,11 +30,11 @@ From the app itself, in English, on a library of sample notes: a phone
 **Desktop (Linux)** — window captures:
 
 <p>
-  <img src="docs/images/desktop-panes.jpg" alt="Three panes open: a journal entry in source and in live, and a note beside them" width="300">
+  <img src="docs/images/desktop-panes.jpg" alt="Two panes: a note edited in live, and a deck of flashcards beside it" width="300">
   <img src="docs/images/desktop-editor-live.jpg" alt="Editing a note in live, with line numbers and the outline pane" width="300">
   <img src="docs/images/desktop-read-view.jpg" alt="The read view of the same note, with the outline pane" width="300">
-  <img src="docs/images/desktop-journal.jpg" alt="A journal entry, with the calendar and the recent days beside it" width="300">
-  <img src="docs/images/desktop-settings.jpg" alt="Settings: the app's own sections and the library's" width="300">
+  <img src="docs/images/desktop-journal.jpg" alt="The journal: a day's entry, events and tasks, with the calendar and the recent days beside it" width="300">
+  <img src="docs/images/desktop-settings.jpg" alt="Settings: the themes, with the app's own sections and the library's in the list" width="300">
 </p>
 
 ## Documentation
