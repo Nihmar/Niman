@@ -765,6 +765,7 @@ final class ShellNotePanes {
               : null,
           onGoToNote: () =>
               inPane(() => unawaited(palette.open(context(), notesOnly: true))),
+          onCommands: () => inPane(() => unawaited(palette.open(context()))),
           recent: workspace.history.recent(5),
           onOpen: (path) => inPane(() => openSearchNote(path)),
         ),
