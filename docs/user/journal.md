@@ -102,7 +102,9 @@ rail's **Journal** shows its own column beside a page for the day picked.
 - **The day page**: the day as a title ("Friday 18 December", *Today* beside it
   when it is), then **Day's entry** — its first words, with **Open**, or *No
   entry for this day* with **Create** — **Events**, with **Add event**, and
-  **Tasks of the day**, with **Add task**; under them the streak, the
+  **Tasks of the day**, with **Add task**; with a mouse the two are words
+  beside their heading, and a click anywhere on the entry's row opens it, or
+  makes it. Under them the streak, the
   **Weekly review** and *On this day*, which show once the entries are read,
   so nothing moves as they are. The page reads about 660 px wide and scrolls.
   A day is worked out when the day, the calendar file or the task list
@@ -198,7 +200,8 @@ entry's. Tapping an event in the dock or on a desktop window opens `calendar.txt
 at that line; on a phone it opens the event's sheet.
 
 **Add event**, beside Today in the dock (a second row of the day card on
-a phone), opens a form for the day: the title first, then the start time and
+a phone), opens a form for the day — a sheet on a phone, a panel under the
+button with a mouse, where `Enter` in the title saves it: the title first, then the start time and
 an optional end side by side, the `+project`, `@context` and `#tag` tokens
 both files already use a tap away, **Remind me** with its lead time, and the exact
 line that will be written, so what is about to be added is read before it

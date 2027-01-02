@@ -747,7 +747,12 @@ for a mouse: shorter rows, narrower slots for the folder chevron and
 the row's icon, and a tighter menu. Every other menu is drawn the same
 way — the ☰ menu, the note's ⋮ menu, the tabs' right-click menu, the
 editor's and the reader's context menus, the pop-ups that stand in for a
-sheet: 32 px rows, small icons and the label in body text. A phone or a
+sheet: 32 px rows, small icons and the label in body text. The rest follows:
+dialogs are panels like the Settings window, with small corners and a light
+scrim; buttons are rounded rectangles, and a page's own (**Add event** in the
+Journal) are words beside what they act on; a new event's form is a panel
+under its button; a setting picked from a list is a drop-down; the folder
+picker is a tree; and the note's status row is a 28 px bar. A phone or a
 tablet keeps the
 thumb-sized rows and the long-press sheet. The choice follows the
 platform's own density (compact on a desktop), not the window's width,
@@ -1102,7 +1107,7 @@ name is on the rail's first item, on every wide window, and a line over
 the notes column names the place — **Notes** — with the sort control and the
 list/grid pair at its right; it stands as tall as the tab row beside it.
 The row at the top of each note — its ⋮, and on a tablet its **Edit |
-Read** pair in the place of the status row's eye — is a thumb's height
+Read** pair in the place of the status bar's switch — is a thumb's height
 there too (#1266).
 
 On an Android phone the same open notes are reached from a **switcher** instead
@@ -1311,7 +1316,7 @@ its outline and spelling buttons there — both open as sheets — and the
 ⋮ menu opens the outline, the tags, *Links to this note* and *Tasks for
 this note* as sheets, the history as its screen. On a wide window the
 status row also counts the notes and the open tasks that link the note —
-a link icon and a task icon with a number each, before the word count —
+a link icon and a task icon with a number each, beside the word count —
 and a click on one opens its pane in the panel; a phone has no counts,
 and the ⋮ menu's sheets are its way to the same lists. Where the panel shows,
 its left edge drags to make it wider or narrower, like the tree's edge.

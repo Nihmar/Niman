@@ -585,7 +585,8 @@ What does not ask the rule, because it already says where:
   The view shows the whole library, so its New starts at the top of it;
   to make something inside a folder, use that folder's menu (below).
 - **New note here**, **New from template here** and **New folder here**
-  in a folder's context menu, and the tree's and the grid's right-click
+  in a folder's context menu (first in it; on a file with a mouse, under
+  **New ▸**), and the tree's and the grid's right-click
   menus on empty space: the note or folder goes in that folder (the
   library root, for the empty space of the tree). The same menus offer
   **New voice note here**, **New slides here**, **New flashcards here**
@@ -679,13 +680,19 @@ the name is that file's alone.
 
 Long-press a row in the tree (right-click on desktop, or the menu key or
 `Shift`+`F10` on the row the keyboard's cursor is on) and pick **Move**.
-The dialog lists the library root and every folder, one radio each, the
+The dialog lists the library root and every folder, the
 same way the folder settings ask for a folder — and, like them, it has a
 **New folder** button, so a note can be moved somewhere that does not
 exist yet without leaving the dialog. A field at the top filters the list
 as you type (any part of the path, case ignored): `↑`/`↓` move the choice
 through what is left and `Enter` takes it. A folder is never offered
 itself or anything inside it as a target.
+
+With a mouse the folders are the tree they are: the arrow before a folder
+opens it, and so do `→` and `←` while nothing is typed; a double click on a
+folder takes it. While the filter has text the matches are listed by their
+path. On a phone or a tablet every folder is listed by its path, one radio
+each.
 
 Or drag the row: with the mouse on the desktop, or on a phone by holding
 the row and then moving the finger (held and let go without moving, the
@@ -735,6 +742,11 @@ shortest tail of its path that names it alone (`[[Projects/Plan]]`) when
 another note shares the name, as the `[[` suggester would write it. The
 same two are in the menu of a search result (long press, or right-click)
 and, for the wikilink, in a tab's menu. They are on every platform.
+
+In the menu a right click opens, the two are under **Copy ▸**. That menu puts
+what is done most first, with its key beside it — opening, then **Rename**
+(`F2`), **Duplicate**, **Move** and **Delete** (`Delete`) — and **Select**
+last.
 
 ## Opening a note outside Niman
 
