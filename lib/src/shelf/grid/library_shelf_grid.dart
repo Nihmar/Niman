@@ -155,6 +155,28 @@ final class LibraryShelfGrid implements ShelfGridSource {
     );
   }
 
+  /// The books [ids] that there are, by id, with what their notes say.
+  Future<
+    Map<int, ({ShelfItem item, bool noted, bool reviewed, bool annotated})>
+  >
+  detailed(List<int> ids) async {
+    if (ids.isEmpty) return const {};
+    final (:facts, :companions) = await _facts.read();
+    final reading = facts.reading(readingFinished);
+    final texts = await _texts.of(companions);
+    final found = await _queries.ranked(ids, limit: ids.length);
+    final noted = {for (final note in companions) note.book};
+    return {
+      for (final (place: _, :book) in found)
+        book.id: (
+          item: facts.itemOf(book, reading),
+          noted: noted.contains(book.id),
+          reviewed: texts.reviewed.contains(book.id),
+          annotated: texts.annotated.contains(book.id),
+        ),
+    };
+  }
+
   @override
   Future<List<String>> paths({ShelfFilter filter = ShelfFilter.none}) async {
     final (:facts, :companions) = await _facts.read();

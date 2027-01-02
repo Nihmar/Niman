@@ -15,6 +15,8 @@ import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/shelf/book_descriptions.dart';
 import 'package:niman/src/shelf/book_file_reader.dart';
 import 'package:niman/src/shelf/covers/book_covers.dart';
+import 'package:niman/src/shelf/duplicates/dismissed_books.dart';
+import 'package:niman/src/shelf/duplicates/library_book_duplicates.dart';
 import 'package:niman/src/shelf/grid/library_shelf_grid.dart';
 import 'package:niman/src/shelf/grid/shelf_grid_source.dart';
 import 'package:niman/src/shelf/shelf_book.dart';
@@ -62,6 +64,13 @@ final class LibraryShelf {
        descriptions = BookDescriptions(root: root, holds: holds) {
     queries = ShelfBookQueries(_db);
     _grid = LibraryShelfGrid(root: root, db: _db);
+    duplicates = LibraryBookDuplicates(
+      root: root,
+      db: _db,
+      grid: _grid,
+      beside: _beside,
+      holds: holds,
+    );
     _queue = ShelfBookQueue(
       store: ShelfBookStore(_db),
       beside: _beside,
@@ -98,6 +107,10 @@ final class LibraryShelf {
   /// What the Shelf's grid asks for (#1523): as [queries], once [want] has
   /// completed.
   ShelfGridSource get grid => _grid;
+
+  /// Finds the books that are there twice: as [queries], once [want] has
+  /// completed.
+  late final LibraryBookDuplicates duplicates;
 
   /// The books' covers, made when one is asked for and kept on the device.
   final BookCovers covers;
@@ -160,6 +173,8 @@ final class LibraryShelf {
       if (paths.contains(ReadingPositions.filePath) ||
           paths.contains(BookOrigins.filePath)) {
         _factsChanged();
+      } else if (paths.contains(DismissedBooks.filePath)) {
+        _announce();
       }
     });
   }

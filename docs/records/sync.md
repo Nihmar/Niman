@@ -289,8 +289,8 @@ deletes** on either side; it shows a summary before it starts.
 
 The library state files (`libraryStateFiles`: `.niman/settings.json`,
 `.niman/counters.json`, `.niman/dictionary.txt`, `.niman/reading.json`,
-`.niman/review.json`, `.niman/books.json`, `.niman/activity.json`) are never
-deleted either: *deleted | same*
+`.niman/review.json`, `.niman/books.json`, `.niman/book-duplicates.json`,
+`.niman/activity.json`, `.niman/home.json`) are never deleted either: *deleted | same*
 downloads and *same | deleted* uploads. A missing settings file is never
 what the user meant, and treating it as a deletion let one device that
 lost its copy delete it on the server, after which every other device
@@ -701,6 +701,8 @@ one runs joins it and gets the same report, saying that it joined.
      it outdates an older one; one with no time is the epoch;
      `books.json` (#1521, where a downloaded book came from) merges book
      by book the same way, the later `at` winning a book both sides changed;
+     so does `book-duplicates.json`, the books said to be no duplicates, one
+     entry for each group;
      `review.json` (#533) merges the same way card by card (a deck's cards
      are the entries inside its note's), the later review of a card
      winning by its own `at`;

@@ -15,6 +15,22 @@ import 'package:niman/src/shelf/shelf_book_page.dart';
 import 'package:niman/src/shelf/shelf_book_page_query.dart';
 import 'package:niman/src/shelf/shelf_book_where.dart';
 
+/// A book as it is compared with the others: what the index holds of it, and
+/// whether it still waits to be read. `authors` is the JSON list as stored.
+typedef BookRow = ({
+  int id,
+  BookKind kind,
+  bool waiting,
+  String path,
+  int size,
+  String? title,
+  String? authors,
+  String? seriesIndex,
+  String? language,
+  String? identifier,
+  String? fingerprint,
+});
+
 /// The queries over the books of one library's index.
 final class ShelfBookQueries {
   /// Queries [_db], which must have the tables (`ensureShelfBooks`).
@@ -121,6 +137,34 @@ final class ShelfBookQueries {
 
   static String _where(List<String> conditions) =>
       conditions.isEmpty ? '' : 'WHERE ${conditions.join(' AND ')} ';
+
+  /// Every book, in no order, as it is compared with the others. The whole
+  /// table is read: for a page that was asked for, and not while it scrolls.
+  Future<List<BookRow>> traits() async {
+    final rows = await _db
+        .customSelect(
+          'SELECT b.id, b.kind, b.state, b.size, b.title, b.authors, '
+          'b.series_index, b.language, b.identifier, b.fingerprint, n.path '
+          'FROM $shelfBooksTable AS b CROSS JOIN notes AS n ON n.id = b.id',
+        )
+        .get();
+    return [
+      for (final row in rows)
+        (
+          id: row.read<int>('id'),
+          kind: BookKind.fromStored(row.read<int>('kind')),
+          waiting: row.read<int>('state') == shelfBookWaiting,
+          path: row.read<String>('path'),
+          size: row.read<int>('size'),
+          title: row.readNullable<String>('title'),
+          authors: row.readNullable<String>('authors'),
+          seriesIndex: row.readNullable<String>('series_index'),
+          language: row.readNullable<String>('language'),
+          identifier: row.readNullable<String>('identifier'),
+          fingerprint: row.readNullable<String>('fingerprint'),
+        ),
+    ];
+  }
 
   /// How many books of each kind there are; a kind with none is left out.
   Future<Map<BookKind, int>> counts() async {
