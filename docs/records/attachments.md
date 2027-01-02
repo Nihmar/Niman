@@ -262,9 +262,12 @@ Imported and synced files do.
 - **What it costs** (2027-01-02). Looking whether a text still names the copy read
   every text the word index does not hold for all the names in it: in a library
   with 923 saved pages, 275 MB, two minutes on a phone for one copy. The bytes
-  are looked through first for a piece of the name no escape changes
-  (`unused/name_needle.dart`), and only a text that has it is read. 157 MB of
-  pages, a debug build on a desktop: 8.2 s before, 0.6 s after. The log says how
+  are looked through first for the words of the name that no escape changes, in
+  their order and near each other (`unused/name_needle.dart`), and of a text that
+  has them only what is around them is read. 0.6.8 looked for the longest word
+  alone, and a title is made of common ones: *The Power of Seven* had 560 pages of
+  960 read, and took 32 s on a phone. On those pages, 266 MB, a debug build on a
+  desktop takes 1.1 s, and 1.6 s for a name that is a phrase of 67 of them. The log says how
   long each part of a merge took.
 
 ## Platforms

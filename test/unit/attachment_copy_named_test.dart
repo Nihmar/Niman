@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/attachments/attachment_queries.dart';
 import 'package:niman/src/attachments/unused/name_needle.dart';
 import 'package:niman/src/attachments/unused/unicode_forms.dart';
 import 'package:niman/src/attachments/unused/unused_attachments.dart';
@@ -284,10 +285,98 @@ void main() {
     expect(await named(name, {}), isFalse);
   });
 
-  test('what is looked for first is the longest run no escape changes', () {
-    expect(needleOf('a/IMG_2041-x.png'), '2041');
-    expect(needleOf('a/caffe\u0300 al bar.png'), 'caff');
-    expect(needleOf('a/\u{1F389}.png'), isNull);
+  group('a title of common words', () {
+    const title = "Books/The Power of Seven (Été) & l'an.epub";
+    const kept = 'Books/Seven.epub';
+    final filler = List.filled(3000, 'the power of a seven').join(' ');
+    final edge = List.filled((1 << 20) - 20, 'x').join();
+
+    test('is not in a text that has the words apart', () async {
+      expect(
+        await named(title, {
+          'a.html': filler,
+          'b.html': 'The Power. $filler Of. $filler Seven, \u00E9t\u00E9 an',
+        }, kept: kept),
+        isFalse,
+      );
+      expect(unused.textsRead, 0);
+    });
+
+    for (final (how, text) in [
+      ('as it is', "see The Power of Seven (Été) & l'an.epub"),
+      ('in the other case', "see the power OF seven (été) & L'AN.EPUB"),
+      (
+        'with the marks apart',
+        "The Power of Seven (E\u0301te\u0301) & l'an.epub",
+      ),
+      (
+        'in an address',
+        'src="The%20Power%20of%20Seven%20%28%C3%89t%C3%A9%29'
+            '%20%26%20l%27an.epub"',
+      ),
+      (
+        'in an address of an old program',
+        'The%20Power%20of%20Seven%20(%C9t%E9)%20%26%20l%27an.epub',
+      ),
+      (
+        'in the address of a form',
+        'The+Power+of+Seven+(%C3%89t%C3%A9)+%26+l%27an.epub',
+      ),
+      (
+        'in a page',
+        'The&#32;Power of Seven (&Eacute;t&eacute;) &amp; l&#x27;an.epub',
+      ),
+      (
+        'in an address in a page',
+        'The&#37;20Power&#37;20of&#37;20Seven&#37;20(&#37;C3&#37;89t'
+            '&#37;C3&#37;A9)&#37;20&#37;26&#37;20l&#37;27an.epub',
+      ),
+      (
+        'in code',
+        r'"The Power of Seven (\u00C9t\u00E9) \u0026 l\u0027an.epub"',
+      ),
+      ('by a link with no extension', "[[The Power of Seven (Été) & l'an]]"),
+    ]) {
+      test('is found $how, wherever it is', () async {
+        for (final page in [text, '$filler $text $filler', '$edge $text']) {
+          expect(await named(title, {'a.html': page}, kept: kept), isTrue);
+        }
+      });
+    }
+
+    test('is found in a property of a note in the trash', () async {
+      expect(
+        await named('Books/The Power of Seven.epub', {
+          '.trash/Old.md': '---\nbook: The Power\n  of Seven\n---\n$filler',
+        }, kept: kept),
+        isTrue,
+      );
+    });
+
+    test('and what was read for it is not all the names of a text', () async {
+      await write('Books/Emma.epub');
+      expect(
+        await named(title, {
+          'a.html': "The Power of Seven (Été) & l'an.epub $filler Emma.epub",
+        }, kept: kept),
+        isTrue,
+      );
+      final emma = await AttachmentQueries(db).byPaths(['Books/Emma.epub']);
+      final found = await unused.mentions([...emma.values]);
+      expect(found.byPath.keys, ['Books/Emma.epub']);
+    });
+  });
+
+  test('what is looked for first are the runs no escape changes', () {
+    String? runs(String path) => switch (needleOf(path)) {
+      (:final runs, :final between) => '$runs $between',
+      null => null,
+    };
+    expect(runs('a/IMG_2041 - x.png'), '[img, 2041, x] [1, 3]');
+    expect(runs('a/caffe\u0300 al bar.png'), '[caff, al, bar] [2, 1]');
+    expect(runs('a/\u{1F389}.png'), isNull);
+    // With no extension its words are looked for, wherever they are.
+    expect(runs('a/the licence'), '[licence] []');
   });
 
   test('sees a text changed since it was asked', () async {

@@ -1,3 +1,4 @@
+import 'package:niman/src/attachments/unused/name_needle.dart';
 import 'package:niman/src/attachments/unused/read_text.dart';
 import 'package:niman/src/attachments/unused/text_reading.dart';
 import 'package:niman/src/core/logging.dart';
@@ -37,13 +38,15 @@ final class LibraryTexts {
   int _reads = 0;
 
   /// Reads [files], but those the index says are what they were; [fresh] asks
-  /// the disk instead, which knows of a change before the index does. With a
-  /// [needle] a text not read yet that has it not is left out, unread: it
-  /// cannot have the name the needle is of.
+  /// the disk instead, which knows of a change before the index does.
+  ///
+  /// With a [needle] only the name it is of is looked for: a text not read yet
+  /// that has it not is left out, and what is read of the others is not kept,
+  /// for it is not all of their names.
   Future<TextsRead> read(
     List<IndexedText> files, {
     bool fresh = false,
-    String? needle,
+    NameNeedle? needle,
   }) => _inTurn(() async {
     final asked = {
       for (final file in files)
@@ -58,7 +61,7 @@ final class LibraryTexts {
     if (reading != null) {
       _note(reading);
       for (final file in files) {
-        if (reading.read[file.path] case final text?) {
+        if (reading.read[file.path] case final text? when needle == null) {
           _read[file.path] = text;
         } else if (asked.containsKey(file.path) &&
             !reading.same.contains(file.path)) {
@@ -72,23 +75,25 @@ final class LibraryTexts {
       }
     }
     return (
-      texts: {for (final file in files) file.path: ?_read[file.path]},
+      texts: {
+        for (final file in files)
+          file.path: ?reading?.read[file.path] ?? _read[file.path],
+      },
       complete: reading?.failed.isEmpty ?? true,
     );
   });
 
   /// Reads the texts in the trash, [needle] as in [read].
-  Future<TextsRead> trashed({String? needle}) => _inTurn(() async {
+  Future<TextsRead> trashed({NameNeedle? needle}) => _inTurn(() async {
     final reading = await readTrashedTexts(_root, {
       for (final MapEntry(:key, :value) in _trashed.entries)
         key: ?_stampOf(value),
     }, needle: needle);
     _note(reading);
-    _trashed = {
-      for (final path in reading.same) path: _trashed[path]!,
-      ...reading.read,
-    };
-    return (texts: _trashed, complete: reading.failed.isEmpty);
+    final same = {for (final path in reading.same) path: _trashed[path]!};
+    final texts = {...same, ...reading.read};
+    _trashed = needle == null ? texts : same;
+    return (texts: texts, complete: reading.failed.isEmpty);
   });
 
   /// Forgets what was read, and reads no more.

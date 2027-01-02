@@ -5,6 +5,7 @@ library;
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:niman/src/attachments/unused/name_needle.dart';
 import 'package:niman/src/attachments/unused/names_in_text.dart';
 import 'package:niman/src/attachments/unused/unicode_forms.dart';
 import 'package:niman/src/core/percent.dart';
@@ -82,10 +83,19 @@ final class SoughtName {
   /// Whether every one of [_digests] is needed, each a word of the name; else
   /// one is enough.
   final bool _words;
+
+  /// Whether the name is looked for as it is written, from its first character
+  /// to its last, and not by its words.
+  bool get isWhole => !_words;
 }
 
 /// Reads the names of a text, a piece at a time.
 final class TextNamesReader {
+  /// Reads all the names; with [_near], only those around the one it is of.
+  new([this._near]);
+
+  final NameNeedle? _near;
+
   final Set<int> _digests = {};
   String _before = '';
 
@@ -100,8 +110,14 @@ final class TextNamesReader {
     if (_before.isEmpty) {
       propertyValuesIn(whole).forEach(_addLinked);
     }
-    for (final read in readingsOf(whole)) {
-      _addFrom(comparable(read));
+    final parts = switch (_near) {
+      final near? => stretchesWith(near, whole, around: _overlap),
+      null => [whole],
+    };
+    for (final part in parts) {
+      for (final read in readingsOf(part)) {
+        _addFrom(comparable(read));
+      }
     }
     _before = whole.length <= _overlap
         ? whole
