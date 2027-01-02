@@ -1,10 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/folder_picker_tree.dart';
 import 'package:niman/src/ui/name_dialog.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Picks one of the library's folders; resolves to its library-relative
@@ -13,12 +16,15 @@ import 'package:niman/src/ui/strings.dart';
 /// The one place in the app where the question "which folder?" is asked:
 /// the folder settings ask it, and so does moving a note ([allowRoot]
 /// adds the library root as a target, which is what a move needs and a
-/// folder setting does not). Before, a move asked it with a bare
+/// folder setting does not, and [from] says where the thing moved is now, for
+/// the tree to open there). Before, a move asked it with a bare
 /// dropdown that could not create a folder, so the same question wore
 /// two faces and only one of them could answer "a folder I have not
 /// made yet".
 ///
-/// The list is the indexed folders, flat and sorted by path, narrowed by
+/// Where a pointer is the folders are the tree they are, and a double click
+/// takes one. Under a thumb, and wherever the list is filtered, the list is
+/// the indexed folders, flat and sorted by path, narrowed by
 /// the field above it as it is typed (#1072) — the arrows move the choice
 /// through what is left and `Enter` takes it; a folder
 /// that does not exist yet is created from the dialog itself, so the
@@ -35,6 +41,7 @@ Future<String?> showFolderPicker(
   String? subtitle,
   String? confirmLabel,
   bool allowRoot = false,
+  String? from,
 }) {
   return showDialog<String>(
     context: context,
@@ -46,6 +53,7 @@ Future<String?> showFolderPicker(
       subtitle: subtitle,
       confirmLabel: confirmLabel,
       allowRoot: allowRoot,
+      from: from,
     ),
   );
 }
@@ -61,6 +69,7 @@ final class FolderPicker extends StatefulWidget {
     this.subtitle,
     this.confirmLabel,
     this.allowRoot = false,
+    this.from,
     super.key,
   });
 
@@ -88,13 +97,25 @@ final class FolderPicker extends StatefulWidget {
   /// Whether the library root is offered as a target (`''`).
   final bool allowRoot;
 
+  /// The folder that what is being moved is in, or null: the tree opens on it
+  /// and marks it.
+  final String? from;
+
   @override
   State<FolderPicker> createState() => _FolderPickerState();
 }
 
 final class _FolderPickerState extends State<FolderPicker> {
+  /// Whether the folders are drawn as a pointer's tree.
+  late bool _dense;
+
   /// What a row is high: the list scrolls the choice into view by it.
-  static const double _rowHeight = 56;
+  double get _rowHeight => _dense ? FolderPickerTreeRow.height : 56;
+
+  late final FolderPickerTree _tree;
+
+  /// The row clicked last and when, for a second click to take it.
+  (String, DateTime)? _clicked;
 
   late List<String> _paths;
 
@@ -115,6 +136,12 @@ final class _FolderPickerState extends State<FolderPicker> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _dense = pointerDense(Theme.of(context));
+  }
+
+  @override
   void initState() {
     super.initState();
     _paths = [for (final folder in widget.folders) folder.path]..sort();
@@ -127,11 +154,16 @@ final class _FolderPickerState extends State<FolderPicker> {
     // `attachments`, with `assets/` brought into being on the way
     // (issue #94).
     _selected = _known.contains(widget.current) ? widget.current : null;
+    _tree = FolderPickerTree(_paths, root: widget.allowRoot);
+    if (_selected ?? widget.from case final shown?) _tree.reveal(shown);
   }
 
   /// The rows, the library root first where it is offered: the folders
   /// whose path holds the filter's text, or all of them while it is empty.
-  List<String> get _targets => _query.isEmpty
+  /// A tree with no filter is what is open of it.
+  List<String> get _targets => _query.isEmpty && _dense
+      ? _tree.rows
+      : _query.isEmpty
       ? [if (widget.allowRoot) '', ..._paths]
       : [
           for (final path in _paths)
@@ -160,6 +192,11 @@ final class _FolderPickerState extends State<FolderPicker> {
     final from = _selected == null ? -1 : targets.indexOf(_selected!);
     final to = (from + by).clamp(0, targets.length - 1);
     setState(() => _selected = targets[to]);
+    _reveal(to);
+  }
+
+  /// Scrolls the row at [to] into view.
+  void _reveal(int to) {
     if (!_scroll.hasClients) return;
     final top = to * _rowHeight;
     final position = _scroll.position;
@@ -185,7 +222,58 @@ final class _FolderPickerState extends State<FolderPicker> {
       _step(-1);
       return KeyEventResult.handled;
     }
+    // With nothing typed the caret has nowhere to go: the arrows open and
+    // close the folder, as in the tree.
+    final selected = _selected;
+    if (_dense && _filter.text.isEmpty && selected != null) {
+      if (event.logicalKey == LogicalKeyboardKey.arrowRight) {
+        setState(() => _tree.setOpen(selected, open: true));
+        return KeyEventResult.handled;
+      }
+      if (event.logicalKey == LogicalKeyboardKey.arrowLeft) {
+        _closeOrLeave(selected);
+        return KeyEventResult.handled;
+      }
+    }
     return KeyEventResult.ignored;
+  }
+
+  /// Left: closes [path], or goes to the folder it is in.
+  void _closeOrLeave(String path) {
+    if (_tree.isOpen(path)) {
+      setState(() => _tree.setOpen(path, open: false));
+      return;
+    }
+    final parent = FolderPickerTree.parentOf(path);
+    final to = _targets.indexOf(parent);
+    if (path.isEmpty || to < 0) return;
+    setState(() => _selected = parent);
+    _reveal(to);
+  }
+
+  /// Opens or closes [path] from its arrow. A choice that goes out of sight
+  /// moves to the folder that closed over it.
+  void _toggle(String path) {
+    setState(() {
+      final open = !_tree.isOpen(path);
+      _tree.setOpen(path, open: open);
+      if (!open && (_selected?.startsWith('$path/') ?? false)) {
+        _selected = path;
+      }
+    });
+  }
+
+  /// A click chooses [path]; a second one right after takes it.
+  void _click(String path) {
+    final now = DateTime.now();
+    final again = switch (_clicked) {
+      (final last, final at) =>
+        last == path && now.difference(at) < kDoubleTapTimeout,
+      null => false,
+    };
+    if (again) return Navigator.pop(context, path);
+    _clicked = (path, now);
+    setState(() => _selected = path);
   }
 
   /// The name *New folder* opens with: the folder the setting points at
@@ -217,7 +305,9 @@ final class _FolderPickerState extends State<FolderPicker> {
     setState(() {
       if (_known.add(created.path)) {
         _paths = [..._paths, created.path]..sort();
+        _tree.reset(_paths);
       }
+      _tree.reveal(created.path);
       // The new folder may not match what was typed: it is shown, not
       // hidden behind a filter.
       _filter.clear();
@@ -232,8 +322,24 @@ final class _FolderPickerState extends State<FolderPicker> {
     final theme = Theme.of(context);
     final selected = path == _selected;
     final root = path.isEmpty;
+    final key = Key('folder-picker-row-${root ? '.' : path}');
+    if (_dense) {
+      final filtered = _query.isNotEmpty;
+      return FolderPickerTreeRow(
+        key: key,
+        // Out of its tree a folder is told by its path.
+        label: filtered ? path : path.split('/').last,
+        depth: filtered ? 0 : _tree.depthOf(path),
+        selected: selected,
+        open: filtered || !_tree.hasFolders(path) ? null : _tree.isOpen(path),
+        root: root,
+        marked: path == widget.from,
+        onTap: () => _click(path),
+        onToggle: () => _toggle(path),
+      );
+    }
     return ListTile(
-      key: Key('folder-picker-row-${root ? '.' : path}'),
+      key: key,
       leading: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -261,8 +367,8 @@ final class _FolderPickerState extends State<FolderPicker> {
     return AlertDialog(
       title: Text(widget.title),
       content: SizedBox(
-        width: 320,
-        height: 400,
+        width: _dense ? 420 : 320,
+        height: _dense ? 360 : 400,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -287,6 +393,7 @@ final class _FolderPickerState extends State<FolderPicker> {
                   hintText: AppStrings.folderPickerFilter,
                   prefixIcon: const Icon(Icons.search),
                   isDense: true,
+                  border: _dense ? const OutlineInputBorder() : null,
                 ),
                 onChanged: _onFilter,
                 onSubmitted: (_) {

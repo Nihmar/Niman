@@ -6,6 +6,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/shown_at_open.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Where the next [showSettingsChoice] opens on a desktop: under the value
@@ -66,17 +67,23 @@ Future<T?> showSettingsChoice<T>(
       context,
       sheetKey: dialogKey,
       anchor: anchor,
+      // Under its row and not down the whole window: thirty-six languages
+      // scroll.
+      menuMaxHeight: 320,
       items: (context) => [
         for (final option in options)
-          ListTile(
-            key: option.entryKey,
-            dense: true,
-            leading: option.value == current
-                ? const Icon(Icons.check, size: 20)
-                : const SizedBox(width: 20),
-            title: Text(option.label),
-            selected: option.value == current,
-            onTap: () => Navigator.of(context).pop(option.value),
+          ShownAtOpen(
+            shown: option.value == current,
+            child: ListTile(
+              key: option.entryKey,
+              dense: true,
+              leading: option.value == current
+                  ? const Icon(Icons.check, size: 20)
+                  : const SizedBox(width: 20),
+              title: Text(option.label),
+              selected: option.value == current,
+              onTap: () => Navigator.of(context).pop(option.value),
+            ),
           ),
       ],
     );

@@ -174,6 +174,7 @@ final class GoalRows extends StatelessWidget {
               title: AppStrings.statisticsGoalBooks,
               value: books == null ? AppStrings.settingsToggleOff : '$books',
               disabledNote: readers,
+              choice: true,
               onTap: () => unawaited(
                 _choose(
                   context,
@@ -199,6 +200,7 @@ final class GoalRows extends StatelessWidget {
                   (rules.records(ActivityKind.reading)
                       ? null
                       : AppStrings.statisticsGoalNeedsReading),
+              choice: true,
               onTap: () => unawaited(
                 _choose(
                   context,

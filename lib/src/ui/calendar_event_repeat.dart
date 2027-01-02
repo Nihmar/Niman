@@ -13,6 +13,7 @@ import 'package:niman/src/core/recurrence/recurrence_dates.dart';
 import 'package:niman/src/core/recurrence/recurrence_rule.dart';
 import 'package:niman/src/todo/parser.dart' show formatTodoDate;
 import 'package:niman/src/ui/event_repeat_presets.dart';
+import 'package:niman/src/ui/form_pair.dart';
 import 'package:niman/src/ui/form_value_row.dart';
 import 'package:niman/src/ui/os_pickers.dart';
 import 'package:niman/src/ui/repeat_custom.dart';
@@ -64,47 +65,45 @@ final class CalendarEventRepeat extends StatelessWidget {
   Widget build(BuildContext context) {
     final current = rule;
     final end = until;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        RepeatRow(
-          rule: current,
-          unreadable: null,
-          anchor: day,
-          presets: eventRepeatPresets(day),
-          keyPrefix: 'calendar-event',
-          countsFrom: false,
-          enabled: enabled,
-          onChanged: onRule,
-          onCustomInPlace: onToggleCustom,
-        ),
-        if (customOpen && enabled)
-          TodoPanelFrame(
-            child: RepeatCustom(
-              initial: current,
-              anchor: day,
-              keyPrefix: 'calendar-event',
-              countsFrom: false,
-              onChanged: onRule,
+    return FormPair(
+      first: RepeatRow(
+        rule: current,
+        unreadable: null,
+        anchor: day,
+        presets: eventRepeatPresets(day),
+        keyPrefix: 'calendar-event',
+        countsFrom: false,
+        enabled: enabled,
+        onChanged: onRule,
+        onCustomInPlace: onToggleCustom,
+      ),
+      belowFirst: !customOpen || !enabled
+          ? null
+          : TodoPanelFrame(
+              child: RepeatCustom(
+                initial: current,
+                anchor: day,
+                keyPrefix: 'calendar-event',
+                countsFrom: false,
+                onChanged: onRule,
+              ),
             ),
-          ),
-        FormValueRow(
-          icon: Icons.event_busy_outlined,
-          value: end == null
-              ? AppStrings.calendarEndsNever
-              : AppStrings.calendarEndsOn(formatTodoDate(end)),
-          buttonKey: const Key('calendar-event-ends'),
-          onPressed: enabled && current != null ? () => _pick(context) : null,
-          trailing: end == null || !enabled
-              ? null
-              : IconButton(
-                  key: const Key('calendar-event-ends-clear'),
-                  tooltip: AppStrings.calendarEndsNever,
-                  icon: const Icon(Icons.clear),
-                  onPressed: () => onUntil(null),
-                ),
-        ),
-      ],
+      second: FormValueRow(
+        icon: Icons.event_busy_outlined,
+        value: end == null
+            ? AppStrings.calendarEndsNever
+            : AppStrings.calendarEndsOn(formatTodoDate(end)),
+        buttonKey: const Key('calendar-event-ends'),
+        onPressed: enabled && current != null ? () => _pick(context) : null,
+        trailing: end == null || !enabled
+            ? null
+            : IconButton(
+                key: const Key('calendar-event-ends-clear'),
+                tooltip: AppStrings.calendarEndsNever,
+                icon: const Icon(Icons.clear),
+                onPressed: () => onUntil(null),
+              ),
+      ),
     );
   }
 

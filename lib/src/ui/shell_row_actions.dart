@@ -280,6 +280,7 @@ final class ShellRowActions {
       subtitle: AppStrings.chooseDestination,
       confirmLabel: AppStrings.actionMove,
       allowRoot: true,
+      from: parentOf(sel),
       folders: candidates,
       ops: controller.ops!,
     );

@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/app_theme.dart';
 import 'package:niman/src/core/theme.dart';
+import 'package:niman/src/ui/pointer_menu_scope.dart';
 import 'package:niman/src/ui/theme/palettes.dart';
+import 'package:niman/src/ui/theme/pointer_shapes.dart';
 
 void main() {
   /// The app theme as [platform] builds it. The platform is the theme's
@@ -84,5 +86,49 @@ void main() {
     final plain = await measure(tester, ThemeData());
     expect(await measure(tester, app), plain);
     expect(plain['icon'], const Size(48, 48));
+  });
+
+  group('dialogs and buttons', () {
+    Future<ThemeData> scoped(WidgetTester tester, TargetPlatform on) async {
+      late ThemeData seen;
+      await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: themeFor(on),
+          builder: (context, child) => PointerMenuScope(child: child!),
+          home: Builder(
+            builder: (context) {
+              seen = Theme.of(context);
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      return seen;
+    }
+
+    testWidgets("a pointer's are the window's own panels: small corners, the "
+        'same ground and scrim', (tester) async {
+      final theme = await scoped(tester, TargetPlatform.linux);
+      final shape = theme.dialogTheme.shape! as RoundedRectangleBorder;
+      expect(shape.borderRadius, BorderRadius.circular(pointerPanelRadius));
+      expect(theme.dialogTheme.backgroundColor, theme.colorScheme.surface);
+      expect(theme.dialogTheme.barrierColor, pointerPanelBarrier);
+      expect(theme.dialogTheme.titleTextStyle?.fontSize, 16);
+      for (final style in [
+        theme.filledButtonTheme.style,
+        theme.outlinedButtonTheme.style,
+        theme.textButtonTheme.style,
+      ]) {
+        final button = style!.shape!.resolve({})! as RoundedRectangleBorder;
+        expect(button.borderRadius, BorderRadius.circular(pointerButtonRadius));
+      }
+    });
+
+    testWidgets("a thumb's are Material's", (tester) async {
+      final theme = await scoped(tester, TargetPlatform.android);
+      expect(theme.dialogTheme.shape, isNull);
+      expect(theme.filledButtonTheme.style, isNull);
+    });
   });
 }

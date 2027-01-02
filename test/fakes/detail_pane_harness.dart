@@ -70,7 +70,7 @@ Widget detailPane(
   onEditorKindChanged: null,
   kindMode: true,
   onNoteKindChanged: (_) {},
-  statusActions: const [],
+  previewToggle: null,
 );
 
 /// The editor of the note at [path], mounted or behind.

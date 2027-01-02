@@ -72,6 +72,7 @@ final class SettingsEditorWriting extends StatelessWidget {
             title: AppStrings.indentWidthTitle,
             subtitle: AppStrings.indentWidthSubtitle,
             value: AppStrings.indentWidthValue(indentWidth),
+            choice: true,
             onTap: () => unawaited(_chooseIndentWidth(context)),
           ),
         ),

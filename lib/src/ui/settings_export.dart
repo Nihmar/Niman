@@ -65,6 +65,7 @@ final class _SettingsExportSectionState extends State<SettingsExportSection> {
             title: AppStrings.pdfPaperTitle,
             subtitle: AppStrings.pdfPaperSubtitle,
             value: AppStrings.paperSizeName(_paper),
+            choice: true,
             onTap: () => unawaited(_choosePaper()),
           ),
         ),

@@ -78,6 +78,7 @@ final class SettingsCalendarSection extends StatelessWidget {
             value: settings.clockTimes
                 ? AppStrings.journalEventTimesClock
                 : AppStrings.journalEventTimesWritten,
+            choice: true,
             onTap: () => unawaited(_pickEventTimes(context)),
           ),
         ),

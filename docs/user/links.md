@@ -234,8 +234,8 @@ two places, one list, and a count on a wide window:
   [features](features.md) are on), following the note in the focused pane;
 - **as a sheet on a phone**, from the note's ⋮ menu — *Links to this note* —
   as the Outline and Tags are (see [platforms](platforms.md));
-- **the count**, on a wide window: a link icon and a number at the right of
-  the note's status row, just before the word count — the number of notes
+- **the count**, on a wide window: a link icon and a number at the left of
+  the note's status bar, just after the word count — the number of notes
   that link here, with a `+` when there are more than the first page. It is
   always in its place while a library is open (the number arrives once the
   index has answered, and a zero is dimmer), so nothing in the row moves when

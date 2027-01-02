@@ -30,6 +30,7 @@ import 'package:niman/src/ui/pointer_menu.dart';
 ///
 /// [menuMaxWidth] caps the pop-up's width: a panel of its own — the sync
 /// status, the todo filter — takes more room than a list of verbs.
+/// [menuMaxHeight] caps its height, and the rows scroll in it.
 Future<T?> showActionSheet<T>(
   BuildContext context, {
   required List<Widget> Function(BuildContext context) items,
@@ -39,6 +40,7 @@ Future<T?> showActionSheet<T>(
   bool scrim = true,
   Rect? anchor,
   double menuMaxWidth = 400,
+  double? menuMaxHeight,
   bool anchored = false,
   List<Widget> Function(BuildContext context)? footer,
 }) {
@@ -52,6 +54,7 @@ Future<T?> showActionSheet<T>(
       menuKey: sheetKey,
       anchor: anchor,
       maxWidth: menuMaxWidth,
+      maxHeight: menuMaxHeight,
     );
   }
   return showModalBottomSheet<T>(
@@ -116,6 +119,7 @@ Future<T?> _showActionSheetMenu<T>(
   required Key? menuKey,
   required Rect? anchor,
   required double maxWidth,
+  required double? maxHeight,
 }) {
   // The overlay the menu's route is drawn in: the navigator's, which
   // `showMenu` pushes on.
@@ -134,7 +138,11 @@ Future<T?> _showActionSheetMenu<T>(
   return showMenu<T>(
     context: context,
     position: RelativeRect.fromRect(at, Offset.zero & overlay.size),
-    constraints: BoxConstraints(minWidth: 240, maxWidth: maxWidth),
+    constraints: BoxConstraints(
+      minWidth: 240,
+      maxWidth: maxWidth,
+      maxHeight: maxHeight ?? double.infinity,
+    ),
     items: [_ActionSheetMenuEntry<T>(key: menuKey, items: items, title: title)],
   );
 }

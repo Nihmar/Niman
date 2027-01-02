@@ -127,7 +127,9 @@ motion keeps the ellipsis instead.
   from the launcher, the tree, the search or a link — fills that tab. A
   pane holds one new tab: **+** again shows the one it has, and a new
   tab dragged to a pane that has one stays where it is. A pane with
-  nothing open shows the same launcher. On a tablet the system Back
+  nothing open shows the same launcher. On Linux, Windows and macOS it is a
+  compact list that names each row's keys, with the **Command palette** in
+  it too; on a tablet, large buttons. On a tablet the system Back
   closes a new tab as it closes a note's.
 - **Switching** is by the tab, by `Ctrl+Tab` / `Ctrl+Shift+Tab`, or by
   the **▾** list, which shows every tab with its folder when the row is
@@ -229,7 +231,7 @@ panes it shows, is remembered with the tabs. The note's **⋮** menu has
 Outline, Tags, Links to this note and Tasks for this note too: they open the
 panel where it docks, and a sheet on a phone. On a wide window the status
 row also counts the notes and the open tasks that link the note — two small
-icons with a number each, before the word count — and a click on one opens
+icons with a number each, beside the word count — and a click on one opens
 its pane. Wherever the wide layout can show the
 panel — beside the note, or over it on a narrower window — the note's
 outline and its spelling review live there, and the row under the note
@@ -302,7 +304,8 @@ size.
 The same column holds in both editors and in the preview, so switching
 editors does not move the text sideways. The source editor's row
 numbers sit in the margin, just left of the text. The toolbar, the find
-bar and the status row keep to the column too; their backgrounds still
+bar and the status row keep to the column too (with a mouse the status row
+is a bar across the whole pane); their backgrounds still
 span the pane, and so does the scrollbar, and the mouse wheel scrolls
 from the margins as well.
 
@@ -2139,9 +2142,12 @@ in the first quadrant, ready to write a task.
 ## Preview
 
 The note is one pane, and it holds one of the two: the editor you write
-in, or the rendered note you read. The eye flips between them — in the
-note's status row on a wide window, in the app bar on a phone, or *Show
-preview* / *Show editor* in the palette anywhere. On a tablet the eye is
+in, or the rendered note you read. On a desktop the bar under the note names
+every way to show it, the one on marked — **Source**, **WYSIWYG** and
+**Read**, or **Edit** and **Read** where the library writes in one editor —
+and a click goes straight to any of them. On a phone the eye in the app bar
+flips between the two; *Show preview* / *Show editor* in the palette do
+anywhere. On a tablet the eye is
 **Edit | Read**, a pair at the top of the note beside its ⋮, the one on
 screen selected (#1266); in a narrow pane it keeps the two icons and
 names them in their tooltips. What you leave behind

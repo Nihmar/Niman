@@ -2,7 +2,9 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/journal/journal_day_section.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The dock's offer for the empty day it picked (#712): the phone's card
@@ -41,12 +43,20 @@ final class JournalDockCreateRow extends StatelessWidget {
                 ],
               ),
             ),
-            FilledButton.icon(
-              key: const Key('journal-dock-create-button'),
-              onPressed: onCreate,
-              icon: const Icon(Icons.add, size: 18),
-              label: Text(AppStrings.actionCreate),
-            ),
+            if (pointerDense(theme))
+              JournalSectionButton(
+                key: const Key('journal-dock-create-button'),
+                onPressed: onCreate,
+                icon: Icons.add,
+                label: AppStrings.actionCreate,
+              )
+            else
+              FilledButton.icon(
+                key: const Key('journal-dock-create-button'),
+                onPressed: onCreate,
+                icon: const Icon(Icons.add, size: 18),
+                label: Text(AppStrings.actionCreate),
+              ),
           ],
         ),
       ),

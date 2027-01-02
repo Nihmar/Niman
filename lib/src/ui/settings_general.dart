@@ -106,6 +106,7 @@ final class _SettingsGeneralScreenState extends State<SettingsGeneralScreen> {
               title: AppStrings.languageTitle,
               subtitle: AppStrings.languageSubtitle,
               value: AppStrings.languageName(_language),
+              choice: true,
               onTap: () => unawaited(_chooseLanguage()),
             ),
           ),

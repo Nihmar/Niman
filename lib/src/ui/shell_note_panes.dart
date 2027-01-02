@@ -682,7 +682,7 @@ final class ShellNotePanes {
     onRewriteBook: _rewriteBook,
     ocr: ocrActions(),
     marks: annotating() ? annotations : null,
-    statusActions: noteActions.statusActionsFor(pane),
+    previewToggle: noteActions.previewToggleFor(pane),
     header: _above,
     onEditEpubLook: (anchor, book) =>
         editEpubLook(context(), controller, anchor, book),
@@ -765,6 +765,7 @@ final class ShellNotePanes {
               : null,
           onGoToNote: () =>
               inPane(() => unawaited(palette.open(context(), notesOnly: true))),
+          onCommands: () => inPane(() => unawaited(palette.open(context()))),
           recent: workspace.history.recent(5),
           onOpen: (path) => inPane(() => openSearchNote(path)),
         ),

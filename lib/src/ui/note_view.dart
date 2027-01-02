@@ -35,6 +35,7 @@ import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/note_view_parts.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/projects/note_sheet.dart';
+import 'package:niman/src/ui/shell_preview_actions.dart';
 import 'package:niman/src/ui/whiteboard/whiteboard_embed.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -100,7 +101,7 @@ final class NoteView extends StatefulWidget {
     this.toolbarTop = false,
     this.zen = false,
     this.onToggleTypewriter,
-    this.statusActions = const <Widget>[],
+    this.previewToggle,
     this.reloadToken = 0,
     this.anchorRequests = 0,
     this.caretRequest = 0,
@@ -261,10 +262,9 @@ final class NoteView extends StatefulWidget {
   /// The status row's typewriter switch; null leaves it out.
   final VoidCallback? onToggleTypewriter;
 
-  /// Extra controls at the right of the status row (T-PP-22): the desktop
-  /// puts the layout/preview actions here, next to the note's own status;
-  /// the phone keeps them in its note app bar (empty by default).
-  final List<Widget> statusActions;
+  /// The eye in the status row (T-PP-22), next to the note's own status: the
+  /// desktop's; the phone keeps it in its note app bar, and passes none.
+  final PreviewToggleAction? previewToggle;
 
   /// External-change reload requests (home-screen widget toggles): the
   /// shell bumps this when the already-open note may have changed on
@@ -860,7 +860,7 @@ final class _NoteViewState extends State<NoteView>
                 onStatusTap: _parts.saves.failure.value == null
                     ? null
                     : _parts.saves.retry,
-                statusActions: widget.statusActions,
+                previewToggle: widget.previewToggle,
                 related: widget.onShowRelated == null
                     ? null
                     : NoteRelatedCounters(

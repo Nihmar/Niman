@@ -56,6 +56,7 @@ final class OcrSettingsSection extends StatelessWidget {
           child: SettingsValueRow(
             title: AppStrings.ocrLanguageTitle,
             value: installation.defaultLanguage().native,
+            choice: true,
             onTap: () => unawaited(_chooseLanguage(context)),
           ),
         ),
@@ -65,6 +66,7 @@ final class OcrSettingsSection extends StatelessWidget {
             title: AppStrings.ocrAlsoTitle,
             subtitle: AppStrings.ocrAlsoSubtitle,
             value: also?.native ?? AppStrings.ocrAlsoNone,
+            choice: true,
             onTap: () => unawaited(_chooseAlso(context)),
           ),
         ),

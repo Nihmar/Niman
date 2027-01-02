@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/calendar/parser.dart';
 import 'package:niman/src/journal/journal_summary.dart';
+import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/date_text.dart';
 import 'package:niman/src/ui/journal/journal_controller.dart';
 import 'package:niman/src/ui/journal/journal_day_actions.dart';
@@ -23,6 +24,7 @@ import 'package:niman/src/ui/journal/journal_day_section.dart';
 import 'package:niman/src/ui/journal/journal_due_tasks.dart';
 import 'package:niman/src/ui/journal/journal_insights.dart';
 import 'package:niman/src/ui/journal/journal_sources.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The day page.
@@ -230,12 +232,17 @@ final class _JournalDayPageState extends State<JournalDayPage> {
                     title: AppStrings.journalEvents,
                     action: sources.onAddEvent == null
                         ? null
-                        : JournalSectionButton(
-                            key: const Key('journal-page-add-event'),
-                            icon: Icons.add,
-                            label: AppStrings.calendarAddEvent,
-                            onPressed: () =>
-                                actions.openForm(context, day: day),
+                        : Builder(
+                            builder: (button) => JournalSectionButton(
+                              key: const Key('journal-page-add-event'),
+                              icon: Icons.add,
+                              label: AppStrings.calendarAddEvent,
+                              onPressed: () => actions.openForm(
+                                context,
+                                day: day,
+                                anchor: menuAnchorOf(button),
+                              ),
+                            ),
                           ),
                     child: JournalDayEvents(
                       headed: false,
@@ -243,7 +250,11 @@ final class _JournalDayPageState extends State<JournalDayPage> {
                       events: _events,
                       heading: heading,
                       eventTimesClock: sources.eventTimesClock,
-                      onTapEvent: (entry) => actions.tapEvent(context, entry),
+                      onTapEvent: (entry, row) =>
+                          actions.tapEvent(context, entry, row),
+                      onEventMenu: pointerDense(theme)
+                          ? (entry, at) => actions.openMenu(context, entry, at)
+                          : null,
                     ),
                   ),
                 if (sources.dueOn != null)

@@ -70,9 +70,16 @@ void main() {
     expect(reading(tester), isFalse);
   }, variant: tabletPlatform);
 
-  testWidgets('a desktop keeps the eye in the status row', (tester) async {
+  testWidgets('a desktop names every way to show the note in its status bar', (
+    tester,
+  ) async {
     await openAlpha(tester, tabletLandscape);
-    expect(eye, findsOne);
+    expect(eye, findsNothing);
     expect(pair, findsNothing);
+    expect(find.byKey(const Key('note-mode-switch')), findsOne);
+    expect(reading(tester), isFalse);
+    await tester.tap(find.byKey(const Key('note-mode-read')));
+    await settle(tester);
+    expect(reading(tester), isTrue);
   }, variant: desktopDensity);
 }

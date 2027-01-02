@@ -4,6 +4,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/os_pickers.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The start and the end of an event, as minutes from midnight.
@@ -91,7 +92,9 @@ final class _TimeButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final pointer = pointerDense(theme);
     return OutlinedButton(
       key: Key('calendar-event-$name'),
       onPressed: onPressed,
@@ -99,13 +102,17 @@ final class _TimeButton extends StatelessWidget {
         foregroundColor: scheme.onSurface,
         iconColor: scheme.onSurfaceVariant,
         padding: const EdgeInsetsDirectional.only(start: 12),
-        minimumSize: const Size(0, 48),
+        // As tall as the form's other fields: the density takes 8 off it.
+        minimumSize: Size(0, pointer ? 44 : 48),
+        textStyle: pointer ? theme.textTheme.bodyMedium : null,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       ),
       child: Row(
         children: [
-          const Icon(Icons.schedule, size: 18),
-          const SizedBox(width: 8),
+          if (!pointer) ...[
+            const Icon(Icons.schedule, size: 18),
+            const SizedBox(width: 8),
+          ],
           Expanded(
             child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
           ),

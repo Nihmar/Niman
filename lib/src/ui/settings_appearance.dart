@@ -186,6 +186,7 @@ final class _SettingsAppearanceScreenState
                   title: AppStrings.weekStartTitle,
                   subtitle: AppStrings.weekStartSubtitle,
                   value: AppStrings.weekStartName(_weekStart),
+                  choice: true,
                   onTap: () => unawaited(_chooseWeekStart()),
                 ),
               ),

@@ -23,8 +23,12 @@ import 'package:niman/src/ui/format_panel_tab_row.dart';
 import 'package:niman/src/ui/format_popover_state.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/note_format_panel_state.dart';
+import 'package:niman/src/ui/note_status_bar.dart';
 import 'package:niman/src/ui/note_word_count.dart';
+import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/shell_preview_actions.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/template_problem_count.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
 
@@ -69,7 +73,8 @@ final class FrontmatterWarningBanner extends StatelessWidget {
 }
 
 /// The status row (T-UI-07): the controls on the left, what the note
-/// reads as — its word count and whether it is saved — on the right.
+/// reads as — its word count and whether it is saved — on the right. Where a
+/// pointer is it is drawn as a [NoteStatusBar].
 ///
 /// The phone's row used to keep a tight hand (34×26 touch targets,
 /// below the 48 dp guideline, left alone on purpose: a tight phone
@@ -87,7 +92,6 @@ final class NoteStatusRow extends StatelessWidget {
     required this.canSwitchEditorKind,
     required this.wordCount,
     required this.statusText,
-    required this.statusActions,
     required this.onOutline,
     required this.onFind,
     required this.onSpellCheck,
@@ -100,6 +104,7 @@ final class NoteStatusRow extends StatelessWidget {
     this.related,
     this.onToggleTypewriter,
     this.onStatusTap,
+    this.previewToggle,
     super.key,
   });
 
@@ -143,8 +148,9 @@ final class NoteStatusRow extends StatelessWidget {
   /// The saved/unsaved text right of the count.
   final String statusText;
 
-  /// Extra actions after the status text.
-  final List<Widget> statusActions;
+  /// The eye after the status text, or null where the note has none here. The
+  /// pointer's bar has it as one of the ways its switch names.
+  final PreviewToggleAction? previewToggle;
 
   /// What a tap on the status text does, or null for none: when a save has
   /// failed (#1054) it tries again.
@@ -176,6 +182,7 @@ final class NoteStatusRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (pointerDense(Theme.of(context))) return NoteStatusBar(row: this);
     return Padding(
       key: const Key('status-row'),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
@@ -343,25 +350,7 @@ final class NoteStatusRow extends StatelessWidget {
           // so without the writer hunting for the squiggle. A count, not a
           // button: the mark on the span is where the fix is.
           if (templateProblems > 0) ...[
-            Tooltip(
-              message: AppStrings.templateProblems(templateProblems),
-              child: Row(
-                key: const Key('template-problems'),
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.error_outline,
-                    size: 14,
-                    color: theme.colorScheme.error,
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    '$templateProblems',
-                    style: labelStyle?.copyWith(color: theme.colorScheme.error),
-                  ),
-                ],
-              ),
-            ),
+            TemplateProblemCount(templateProblems),
             const SizedBox(width: 10),
           ],
           ?related,
@@ -382,10 +371,7 @@ final class NoteStatusRow extends StatelessWidget {
           )
         else
           Text(statusText, style: labelStyle),
-        for (final action in statusActions) ...[
-          const SizedBox(width: 6),
-          action,
-        ],
+        if (previewToggle case final eye?) ...[const SizedBox(width: 6), eye],
       ],
     );
   }

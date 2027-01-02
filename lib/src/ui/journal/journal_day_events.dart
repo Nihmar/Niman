@@ -8,6 +8,7 @@ import 'package:niman/src/calendar/calendar_store.dart';
 import 'package:niman/src/calendar/parser.dart';
 import 'package:niman/src/calendar/time_display.dart';
 import 'package:niman/src/core/theme_tokens.dart';
+import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/journal/journal_goal_label.dart';
 import 'package:niman/src/ui/line_runs.dart';
 import 'package:niman/src/ui/repeat_label.dart';
@@ -47,8 +48,9 @@ final class JournalDayEvents extends StatelessWidget {
   /// heads the section itself says no.
   final bool headed;
 
-  /// An event's tap; null leaves the rows without one.
-  final void Function(CalendarEntryEvent entry)? onTapEvent;
+  /// An event's tap, with the row's rectangle on screen; null leaves the
+  /// rows without one.
+  final void Function(CalendarEntryEvent entry, Rect? row)? onTapEvent;
 
   /// Opens an event's menu at a global position; null offers none.
   final void Function(CalendarEntryEvent entry, Offset position)? onEventMenu;
@@ -153,43 +155,45 @@ final class JournalDayEvents extends StatelessWidget {
     final theme = Theme.of(context);
     final event = entry.event;
     final onTap = onTapEvent;
-    final tile = ListTile(
-      key: Key('journal-event-${entry.lineIndex}-${event.start}'),
-      dense: true,
-      contentPadding: EdgeInsets.zero,
-      leading: SizedBox(
-        width: timeWidth,
-        child: Text(
-          _timeOf(entry),
-          textAlign: TextAlign.end,
-          style: _timeStyle(theme),
+    final tile = Builder(
+      builder: (row) => ListTile(
+        key: Key('journal-event-${entry.lineIndex}-${event.start}'),
+        dense: true,
+        contentPadding: EdgeInsets.zero,
+        leading: SizedBox(
+          width: timeWidth,
+          child: Text(
+            _timeOf(entry),
+            textAlign: TextAlign.end,
+            style: _timeStyle(theme),
+          ),
         ),
-      ),
-      title: calendarEventText(context, event),
-      // An event that repeats says by what, on every day it shows (#1190).
-      subtitle: entry.recurrence == null
-          ? null
-          : RepeatLabel(
-              key: Key(
-                'journal-event-repeat-${entry.lineIndex}-${event.start}',
-              ),
-              rule: entry.recurrence!.rule,
-            ),
-      trailing: event.reminder == null
-          ? null
-          : Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.notifications_outlined,
-                  size: 14,
-                  color: theme.colorScheme.onSurfaceVariant,
+        title: calendarEventText(context, event),
+        // An event that repeats says by what, on every day it shows (#1190).
+        subtitle: entry.recurrence == null
+            ? null
+            : RepeatLabel(
+                key: Key(
+                  'journal-event-repeat-${entry.lineIndex}-${event.start}',
                 ),
-                const SizedBox(width: 2),
-                Text(event.reminder!, style: theme.textTheme.bodySmall),
-              ],
-            ),
-      onTap: onTap == null ? null : () => onTap(entry),
+                rule: entry.recurrence!.rule,
+              ),
+        trailing: event.reminder == null
+            ? null
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.notifications_outlined,
+                    size: 14,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: 2),
+                  Text(event.reminder!, style: theme.textTheme.bodySmall),
+                ],
+              ),
+        onTap: onTap == null ? null : () => onTap(entry, menuAnchorOf(row)),
+      ),
     );
     // The dock has no sheet: a right click, or a long press on a touch
     // screen that has the dock, opens the event's menu (#1191).

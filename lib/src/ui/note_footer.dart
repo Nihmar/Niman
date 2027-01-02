@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/ui/note_view_chrome.dart';
+import 'package:niman/src/ui/pointer_density.dart';
 
 /// The note's bottom chrome. Purely presentational: everything it reads
 /// arrives as constructor params, and every tap leaves through a callback.
@@ -71,7 +72,11 @@ final class NoteFooter extends StatelessWidget {
         // it.
         if (!loading && frontmatterError != null)
           FrontmatterWarningBanner(message: frontmatterError!),
-        NoteColumnPadding(column: column, child: statusRow),
+        // The pointer's is the pane's bar, from edge to edge.
+        if (pointerDense(Theme.of(context)))
+          statusRow
+        else
+          NoteColumnPadding(column: column, child: statusRow),
         // The toolbar fades + sizes in and out (hidden in preview
         // mode). It is only mounted once loaded, so it appears
         // immediately on load and animates only when preview mode

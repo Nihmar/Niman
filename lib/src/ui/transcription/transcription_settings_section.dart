@@ -52,6 +52,7 @@ final class TranscriptionSettingsSection extends StatelessWidget {
                 title: AppStrings.transcriptionLanguageTitle,
                 subtitle: AppStrings.transcriptionLanguageSubtitle,
                 value: languageLabel(models.settings.language),
+                choice: true,
                 onTap: () =>
                     unawaited(chooseTranscriptionLanguage(context, models)),
               ),

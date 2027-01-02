@@ -242,13 +242,11 @@ final class _OutsideFileScreenState extends ConsumerState<OutsideFileScreen> {
       showWysiwyg: view.wysiwyg,
       onEditorKindChanged: (kind) =>
           setState(() => view.wysiwyg = kind == EditorKind.wysiwyg),
-      statusActions: [
-        PreviewToggleAction(
-          previewVisible: view.preview,
-          onToggle: () => setState(() => view.preview = !view.preview),
-          compact: true,
-        ),
-      ],
+      previewToggle: PreviewToggleAction(
+        previewVisible: view.preview,
+        onToggle: () => setState(() => view.preview = !view.preview),
+        compact: true,
+      ),
       reloadToken: view.reloadToken,
     );
   }

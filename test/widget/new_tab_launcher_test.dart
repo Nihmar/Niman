@@ -11,6 +11,8 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -138,6 +140,29 @@ void main() {
     expect(controller.workspace.activePath, 'delta.md');
     expect(controller.workspace.tabs, hasLength(3));
   });
+
+  testWidgets("a pointer's launcher is a list that names its keys, with the "
+      'command palette in it', (tester) async {
+    await pumpShell(tester);
+    await tester.tap(find.byKey(const Key('tab-new')));
+    await settle(tester);
+    expect(find.byType(OutlinedButton), findsNothing);
+    expect(
+      find.descendant(
+        of: launcher,
+        matching: find.text(
+          describeActivator(
+            AppKeyMap.current.value.bindingOf(AppCommand.newNote)!,
+          ),
+        ),
+      ),
+      findsOne,
+    );
+    expect(tester.getSize(launcher).height, lessThan(40));
+    await tester.tap(find.byKey(const Key('launcher-commands')));
+    await settle(tester);
+    expect(find.byKey(const Key('command-palette')), findsOne);
+  }, variant: desktopDensity);
 
   testWidgets("today's entry stands between the template and the picker, and "
       'fills the new tab', (tester) async {
