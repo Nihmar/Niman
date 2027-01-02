@@ -126,7 +126,7 @@ final class ShellNoteOpener {
       find: terms,
       followsLink: anchor != null && isWhiteboardPath(path),
     );
-    logNextFrame('shell', 'search result open first frame');
+    logFrames('shell', () => 'search result open');
   }
 
   /// Opens a note a flow just filed (#51): preview per its template's

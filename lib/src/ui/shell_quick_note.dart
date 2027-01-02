@@ -114,7 +114,7 @@ final class ShellQuickNote {
       // Already open: its buffer predates the appended text, so it
       // re-reads the file instead of keeping what it had.
       selection.openQuickNote(note.path, from: from, reload: reload);
-      logNextFrame('shell', 'quick note open first frame');
+      logFrames('shell', () => 'quick note open');
     });
   }
 

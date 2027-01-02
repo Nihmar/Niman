@@ -893,7 +893,7 @@ final class NoteViewParts {
     );
     // The read time above is what the disk/isolate cost; this is what the
     // user waited for — load plus the frame that paints the loaded note.
-    logNextFrame('editor', 'note open first frame ($length chars)');
+    logFrames('editor', () => 'note open ($length chars)');
   }
 
   /// Lands on the anchor the note was opened at, once it is open: the

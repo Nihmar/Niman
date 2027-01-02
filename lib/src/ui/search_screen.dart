@@ -343,7 +343,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     setState(() => _source = source);
     unawaited(_keys.refresh());
     _mountLog.sourceApplied();
-    logNextFrame('search.ui', 'source applied first frame');
+    logFrames('search.ui', () => 'source applied');
     if (_query.text.trim().isNotEmpty) unawaited(_runSearch());
   }
 
@@ -563,7 +563,7 @@ final class _SearchScreenState extends State<SearchScreen> {
       _books.landed(query: query, mode: booksMode, order: _order, fresh: fresh);
       _taskEventToken = mode == 'words' ? taskEventQuery(text) : null;
     });
-    logNextFrame('search.ui', 'results first frame (id $id)');
+    logFrames('search.ui', () => 'results (id $id)');
     if (open) _cursor.openMarkedOrFirst();
   }
 

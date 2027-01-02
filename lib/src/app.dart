@@ -10,6 +10,7 @@ import 'package:niman/src/core/changelog.dart';
 import 'package:niman/src/core/drop_in.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/launch_requests.dart';
+import 'package:niman/src/core/route_times.dart';
 import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/core/week_start.dart';
 import 'package:niman/src/ui/changelog.dart';
@@ -41,6 +42,8 @@ class NimanApp extends StatefulWidget {
 }
 
 class _NimanAppState extends State<NimanApp> with WidgetsBindingObserver {
+  final List<NavigatorObserver> _observers = [RouteTimes()];
+
   @override
   void initState() {
     super.initState();
@@ -81,6 +84,7 @@ class _NimanAppState extends State<NimanApp> with WidgetsBindingObserver {
         AppWeekStart.revision,
       ]),
       builder: (context, _) => MaterialApp(
+        navigatorObservers: _observers,
         title: isTestingBuild ? 'Niman (testing)' : 'Niman',
         theme: buildAppTheme(AppThemes.effective, Brightness.light),
         darkTheme: buildAppTheme(AppThemes.effective, Brightness.dark),

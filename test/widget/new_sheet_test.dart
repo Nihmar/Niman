@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
+import 'package:niman/src/core/route_times.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/library_state.dart';
@@ -183,6 +184,15 @@ void main() {
     await tester.tap(key('hidden-tab-back'));
     await settle(tester);
     expect(key('quick-note-choose').hitTestable(), findsNothing);
+  });
+
+  testWidgets('the log times it, by its name', (tester) async {
+    await boot(tester);
+    final app = tester.widget<Navigator>(find.byType(Navigator).first);
+    expect(app.observers, contains(isA<RouteTimes>()));
+    await openSheet(tester);
+    final route = ModalRoute.of(tester.element(key('new-sheet')))!;
+    expect(describeRoute(route), 'sheet NewSheet');
   });
 
   group("a long press makes the place's own thing", () {

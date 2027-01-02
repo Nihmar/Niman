@@ -12,6 +12,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:niman/src/core/route_times.dart';
 
 /// Shows [builder]'s page in a floating window titled [title], and
 /// resolves when the window closes.
@@ -96,6 +97,7 @@ final class FloatingWindow extends StatefulWidget {
 
 final class _FloatingWindowState extends State<FloatingWindow> {
   final GlobalKey<NavigatorState> _navigator = GlobalKey();
+  final RouteTimes _times = RouteTimes();
 
   /// Esc: back one screen inside the window, or close it from the first.
   void _dismiss() {
@@ -177,6 +179,7 @@ final class _FloatingWindowState extends State<FloatingWindow> {
         child: HeroControllerScope.none(
           child: Navigator(
             key: _navigator,
+            observers: [_times],
             onGenerateInitialRoutes: (_, _) => [
               MaterialPageRoute<void>(
                 builder: (context) => Scaffold(
