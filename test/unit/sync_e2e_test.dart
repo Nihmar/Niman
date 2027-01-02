@@ -298,7 +298,12 @@ void main() {
       () => a.sync.status.aborted == SyncAbort.offline,
       reason: 'the quick sync to fail',
     );
-    expect(a.sync.status.pendingHints, 2);
+    // That sync may have failed before the second edit was queued, and the
+    // status counts the queue a moment after it.
+    await eventually(
+      () => a.sync.status.pendingHints == 2,
+      reason: 'the status to count both edits',
+    );
     expect(remote('offline.md'), 'first');
 
     // The app closes and opens again: the queue is still there.
