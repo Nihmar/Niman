@@ -13,6 +13,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/core/route_times.dart';
+import 'package:niman/src/ui/theme/pointer_shapes.dart';
 
 /// Shows [builder]'s page in a floating window titled [title], and
 /// resolves when the window closes.
@@ -49,7 +50,7 @@ Route<void> floatingWindowRoute(
 }) {
   return RawDialogRoute<void>(
     barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-    barrierColor: Colors.black26,
+    barrierColor: pointerPanelBarrier,
     transitionDuration: const Duration(milliseconds: 120),
     transitionBuilder: (context, animation, _, child) =>
         FadeTransition(opacity: animation, child: child),
@@ -143,7 +144,7 @@ final class _FloatingWindowState extends State<FloatingWindow> {
           },
           child: Material(
             elevation: 8,
-            borderRadius: BorderRadius.circular(12),
+            shape: pointerPanelShape(theme.colorScheme),
             clipBehavior: Clip.antiAlias,
             color: theme.colorScheme.surface,
             child: Column(
