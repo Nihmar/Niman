@@ -60,6 +60,7 @@ final class JournalDayEvents extends StatelessWidget {
     if (goals.isEmpty && events.isEmpty) {
       return const SizedBox.shrink();
     }
+    final timeWidth = _timeWidth(context);
     return Column(
       key: const Key('journal-events'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -71,7 +72,7 @@ final class JournalDayEvents extends StatelessWidget {
             const SizedBox(height: 8),
             Text(AppStrings.journalEvents.toUpperCase(), style: heading),
           ],
-          for (final event in events) _eventRow(context, event),
+          for (final event in events) _eventRow(context, event, timeWidth),
         ],
       ],
     );
@@ -111,11 +112,47 @@ final class JournalDayEvents extends StatelessWidget {
     );
   }
 
+  String _timeOf(CalendarEntryEvent entry) => calendarTimeText(
+    entry.event.time,
+    asClock: eventTimesClock,
+    day: entry.day,
+  );
+
+  TextStyle? _timeStyle(ThemeData theme) => theme.textTheme.bodySmall?.copyWith(
+    color:
+        theme.extension<SyntaxColors>()?.calendarTime ??
+        theme.colorScheme.tertiary,
+    fontFeatures: const [FontFeature.tabularFigures()],
+  );
+
+  /// The width of the times' column: the day's longest time on one line, so
+  /// the events' texts start under each other. Never so wide that a time
+  /// written by hand, or a text scaled up, leaves the events no room.
+  double _timeWidth(BuildContext context) {
+    final bold = MediaQuery.boldTextOf(context)
+        ? const TextStyle(fontWeight: FontWeight.bold)
+        : null;
+    final style = _timeStyle(Theme.of(context))?.merge(bold);
+    var widest = 56.0;
+    for (final event in events) {
+      final width = TextPainter.computeWidth(
+        text: TextSpan(text: _timeOf(event), style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+      );
+      if (width > widest) widest = width;
+    }
+    return widest.ceilToDouble().clamp(56, 160);
+  }
+
   /// An event's row (#730): its time as written, then its text with the
   /// tokens coloured and an aside dimmed, and a bell for its reminder.
-  Widget _eventRow(BuildContext context, CalendarEntryEvent entry) {
+  Widget _eventRow(
+    BuildContext context,
+    CalendarEntryEvent entry,
+    double timeWidth,
+  ) {
     final theme = Theme.of(context);
-    final syntax = theme.extension<SyntaxColors>();
     final event = entry.event;
     final onTap = onTapEvent;
     final tile = Builder(
@@ -124,18 +161,11 @@ final class JournalDayEvents extends StatelessWidget {
         dense: true,
         contentPadding: EdgeInsets.zero,
         leading: SizedBox(
-          width: 56,
+          width: timeWidth,
           child: Text(
-            calendarTimeText(
-              event.time,
-              asClock: eventTimesClock,
-              day: entry.day,
-            ),
+            _timeOf(entry),
             textAlign: TextAlign.end,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: syntax?.calendarTime ?? theme.colorScheme.tertiary,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
+            style: _timeStyle(theme),
           ),
         ),
         title: calendarEventText(context, event),

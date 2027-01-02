@@ -10,6 +10,7 @@ import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/touch_selection.dart';
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/block_view.dart';
+import 'package:niman/src/markdown/render/live_inline_math.dart';
 import 'package:niman/src/markdown/render/live_table_grid.dart';
 import 'package:niman/src/markdown/render/live_tables.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
@@ -192,6 +193,91 @@ void main() {
     // dropped them wherever the wrap left the pen, in the wrong columns.
     expect(row.size.height, closeTo(header.size.height, 0.5));
   });
+
+  // A formula is drawn as wide as it is typeset, and its source is wider: a
+  // column measured from the source put every cell after it short of its own.
+  for (final (pane, width) in const [
+    ('that fits', 1200.0),
+    ('fitted', 320.0),
+  ]) {
+    testWidgets('a formula keeps the cells after it in their columns, in a '
+        'table $pane', (tester) async {
+      tester.view.physicalSize = Size(width, 600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      final cache = MathCache();
+      addTearDown(cache.dispose);
+      // Spaces in the formula: no place its room may break at.
+      const note =
+          'caret\n\n'
+          '| sym | what | unit |\n|---|---|---|\n'
+          '| plain | mass | kilo |\n'
+          r'| $R_\theta + \frac{a}{b}$ | angle | grad |'
+          '\n\nafter';
+      final buffer = SourceBuffer.fromText(note);
+      Future<void> pump([int? caret]) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => MarkdownSurface(
+                  buffer: buffer,
+                  mode: MarkdownSurfaceMode.live,
+                  theme: markdownThemeOf(context),
+                  mathCache: cache,
+                  selection: caret == null ? null : SelectionModel.at(caret),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await pump();
+      expect(
+        cache.boxFor(r'R_\theta + \frac{a}{b}', displayMode: false),
+        isNotNull,
+      );
+
+      double leftOf(String text) {
+        final paragraph = _row(tester, text);
+        final at = paragraph.text.toPlainText().indexOf(text);
+        final box = paragraph.getBoxesForSelection(
+          TextSelection(baseOffset: at, extentOffset: at + 1),
+        );
+        return paragraph.localToGlobal(Offset(box.first.left, 0)).dx;
+      }
+
+      expect(leftOf('angle'), closeTo(leftOf('mass'), 0.5));
+      expect(leftOf('grad'), closeTo(leftOf('kilo'), 0.5));
+      expect(leftOf('grad'), closeTo(leftOf('unit'), 0.5));
+      // The formula is drawn, whole: a row broken in its source drew none.
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is CustomPaint &&
+              widget.foregroundPainter is InlineMathPainter,
+        ),
+        findsOne,
+      );
+      // Every row stands on the same columns, the ones without a formula too.
+      final grids = _grids(tester);
+      for (final row in grids) {
+        expect(row.edges, grids.first.edges);
+      }
+      // And the column is as wide as what is drawn in it: the word, not the
+      // formula's source.
+      if (pane == 'that fits') {
+        expect(leftOf('mass') - leftOf('plain'), lessThan(150));
+        // The caret in the formula shows its source, and the column holds it.
+        await pump(note.indexOf('theta'));
+        expect(_row(tester, 'theta'), isNotNull);
+        expect(leftOf('angle'), closeTo(leftOf('mass'), 0.5));
+        expect(leftOf('mass') - leftOf('plain'), greaterThan(150));
+      }
+    });
+  }
 
   testWidgets('a table too wide for the pane wraps its cells inside them', (
     tester,

@@ -101,13 +101,24 @@ final class _FloatingWindowState extends State<FloatingWindow> {
   final RouteTimes _times = RouteTimes();
 
   /// Esc: back one screen inside the window, or close it from the first.
+  ///
+  /// The screen is the one the focus is in: a page may keep a navigator of its
+  /// own, as a Settings area does, and a drop-down opened there is on that one
+  /// and not on the window's. With the focus in no page, on the header's
+  /// button, it is the window's own.
   void _dismiss() {
-    final inner = _navigator.currentState;
-    if (inner != null && inner.canPop()) {
-      inner.pop();
-    } else {
-      Navigator.of(context).pop();
+    final window = Navigator.of(context);
+    final focused = FocusManager.instance.primaryFocus?.context;
+    var inner = focused?.findAncestorStateOfType<NavigatorState>();
+    while (inner != null && inner != window) {
+      if (inner.canPop()) {
+        inner.pop();
+        return;
+      }
+      inner = inner.context.findAncestorStateOfType<NavigatorState>();
     }
+    final own = _navigator.currentState;
+    (own != null && own.canPop() ? own : window).pop();
   }
 
   @override

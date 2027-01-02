@@ -1,6 +1,7 @@
 // #1109: the menus and the dock leave out what a feature that is off owns,
 // from the same answer the palette gives — the tree row's entries, the
 // ☰ menu's groups, the dock's journal pane.
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -187,6 +188,19 @@ void main() {
       expect(none, isNot(contains('kanban')));
       // Notes and folders are core.
       expect(none, containsAll(['note', 'folder']));
+    });
+
+    test('pinning to a home widget is offered on Android alone', () {
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      final note = noteRow(isDir: false);
+      for (final platform in TargetPlatform.values) {
+        debugDefaultTargetPlatformOverride = platform;
+        expect(
+          values(note, const Features()).contains('pinwidget'),
+          platform == TargetPlatform.android,
+          reason: '$platform',
+        );
+      }
     });
 
     test("a note's roles follow theirs", () {
