@@ -94,6 +94,7 @@ final class FolderPickerTreeRow extends StatelessWidget {
     required this.root,
     required this.onTap,
     required this.onToggle,
+    this.marked = false,
     super.key,
   });
 
@@ -117,6 +118,9 @@ final class FolderPickerTreeRow extends StatelessWidget {
 
   /// Whether it is the library itself.
   final bool root;
+
+  /// Whether it is where the thing being moved is now.
+  final bool marked;
 
   /// A click on the row.
   final VoidCallback onTap;
@@ -179,6 +183,8 @@ final class FolderPickerTreeRow extends StatelessWidget {
                     style: theme.textTheme.bodyMedium,
                   ),
                 ),
+                if (marked)
+                  Icon(Icons.check, size: 16, color: scheme.onSurfaceVariant),
               ],
             ),
           ),

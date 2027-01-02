@@ -15,6 +15,7 @@ import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/menu_row.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
+import 'package:niman/src/ui/popup_submenu.dart';
 import 'package:niman/src/ui/shell_row_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -174,6 +175,8 @@ Future<String?> showRowMenuAt(
   }
   final overlay = Overlay.of(context).context.findRenderObject()! as RenderBox;
   final error = Theme.of(context).colorScheme.error;
+  // The submenu that is open: one at a time, and none over another row.
+  final open = ValueNotifier<Key?>(null);
   return showMenu<String>(
     context: context,
     position: RelativeRect.fromRect(
@@ -189,13 +192,31 @@ Future<String?> showRowMenuAt(
               context,
               key: entry.key,
               value: entry.value,
-              child: _ActionRow(
-                entry: entry,
-                keys: rowMenuKeys(entry.value),
-                color: entry.destructive ? error : null,
+              child: MouseRegion(
+                onEnter: (_) => open.value = null,
+                child: _ActionRow(
+                  entry: entry,
+                  keys: rowMenuKeys(entry.value),
+                  color: entry.destructive ? error : null,
+                ),
               ),
             ),
-            RowMenuSubmenu() => _SubmenuEntry(submenu: row),
+            RowMenuSubmenu(:final key, :final icon, :final label) =>
+              PopupSubmenu(
+                key: key,
+                icon: icon,
+                label: label,
+                open: open,
+                entries: [
+                  for (final entry in row.entries)
+                    (
+                      key: entry.key,
+                      icon: entry.icon,
+                      label: entry.label,
+                      value: entry.value,
+                    ),
+                ],
+              ),
           },
       ],
     ],
@@ -227,44 +248,6 @@ final class _ActionRow extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-/// A submenu's row in the popup menu: Flutter's own submenu, whose entries
-/// close the popup with their action.
-final class _SubmenuEntry extends PopupMenuEntry<String> {
-  const new({required this.submenu});
-
-  final RowMenuSubmenu submenu;
-
-  @override
-  double get height => pointerDenseItemHeight;
-
-  @override
-  bool represents(String? value) => false;
-
-  @override
-  State<_SubmenuEntry> createState() => _SubmenuEntryState();
-}
-
-final class _SubmenuEntryState extends State<_SubmenuEntry> {
-  @override
-  Widget build(BuildContext context) {
-    final submenu = widget.submenu;
-    return SubmenuButton(
-      key: submenu.key,
-      leadingIcon: Icon(submenu.icon),
-      menuChildren: [
-        for (final entry in submenu.entries)
-          MenuItemButton(
-            key: entry.key,
-            leadingIcon: Icon(entry.icon),
-            onPressed: () => Navigator.of(context).pop(entry.value),
-            child: Text(entry.label),
-          ),
-      ],
-      child: Text(submenu.label),
     );
   }
 }

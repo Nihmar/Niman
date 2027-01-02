@@ -16,7 +16,8 @@ import 'package:niman/src/ui/strings.dart';
 /// The one place in the app where the question "which folder?" is asked:
 /// the folder settings ask it, and so does moving a note ([allowRoot]
 /// adds the library root as a target, which is what a move needs and a
-/// folder setting does not). Before, a move asked it with a bare
+/// folder setting does not, and [from] says where the thing moved is now, for
+/// the tree to open there). Before, a move asked it with a bare
 /// dropdown that could not create a folder, so the same question wore
 /// two faces and only one of them could answer "a folder I have not
 /// made yet".
@@ -40,6 +41,7 @@ Future<String?> showFolderPicker(
   String? subtitle,
   String? confirmLabel,
   bool allowRoot = false,
+  String? from,
 }) {
   return showDialog<String>(
     context: context,
@@ -51,6 +53,7 @@ Future<String?> showFolderPicker(
       subtitle: subtitle,
       confirmLabel: confirmLabel,
       allowRoot: allowRoot,
+      from: from,
     ),
   );
 }
@@ -66,6 +69,7 @@ final class FolderPicker extends StatefulWidget {
     this.subtitle,
     this.confirmLabel,
     this.allowRoot = false,
+    this.from,
     super.key,
   });
 
@@ -92,6 +96,10 @@ final class FolderPicker extends StatefulWidget {
 
   /// Whether the library root is offered as a target (`''`).
   final bool allowRoot;
+
+  /// The folder that what is being moved is in, or null: the tree opens on it
+  /// and marks it.
+  final String? from;
 
   @override
   State<FolderPicker> createState() => _FolderPickerState();
@@ -147,7 +155,7 @@ final class _FolderPickerState extends State<FolderPicker> {
     // (issue #94).
     _selected = _known.contains(widget.current) ? widget.current : null;
     _tree = FolderPickerTree(_paths, root: widget.allowRoot);
-    if (_selected case final selected?) _tree.reveal(selected);
+    if (_selected ?? widget.from case final shown?) _tree.reveal(shown);
   }
 
   /// The rows, the library root first where it is offered: the folders
@@ -325,6 +333,7 @@ final class _FolderPickerState extends State<FolderPicker> {
         selected: selected,
         open: filtered || !_tree.hasFolders(path) ? null : _tree.isOpen(path),
         root: root,
+        marked: path == widget.from,
         onTap: () => _click(path),
         onToggle: () => _toggle(path),
       );
@@ -384,6 +393,7 @@ final class _FolderPickerState extends State<FolderPicker> {
                   hintText: AppStrings.folderPickerFilter,
                   prefixIcon: const Icon(Icons.search),
                   isDense: true,
+                  border: _dense ? const OutlineInputBorder() : null,
                 ),
                 onChanged: _onFilter,
                 onSubmitted: (_) {

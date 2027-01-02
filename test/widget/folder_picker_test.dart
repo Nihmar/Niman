@@ -18,6 +18,7 @@ Future<String?> _pick(
   String? current,
   bool allowRoot = false,
   TargetPlatform platform = TargetPlatform.android,
+  String? from,
   Future<void> Function(WidgetTester tester)? act,
 }) async {
   await session.open('/fake/library', create: true);
@@ -45,6 +46,7 @@ Future<String?> _pick(
                 ops: ops,
                 current: current,
                 allowRoot: allowRoot,
+                from: from,
               );
             },
             child: const Text('open'),
@@ -327,6 +329,31 @@ void main() {
         },
       );
       expect(chosen, 'Projects');
+    });
+
+    testWidgets('a move opens on the folder the note is in, marked, and '
+        'chooses nothing for you', (tester) async {
+      await _pick(
+        tester,
+        FakeLibrarySession(),
+        names: names,
+        allowRoot: true,
+        from: 'Projects/Algebra',
+        platform: TargetPlatform.linux,
+        act: (tester) async {
+          expect(
+            find.descendant(
+              of: row('Projects/Algebra'),
+              matching: find.byIcon(Icons.check),
+            ),
+            findsOneWidget,
+          );
+          final choose = tester.widget<FilledButton>(
+            find.byKey(const Key('folder-picker-choose')),
+          );
+          expect(choose.onPressed, isNull);
+        },
+      );
     });
 
     testWidgets('the setting’s folder is in sight, a filter lists paths, and a '

@@ -32,19 +32,20 @@ final class NoteStatusBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return Container(
+    // A Material, for the ink of its buttons to show on.
+    return Material(
       key: const Key('status-row'),
-      constraints: const BoxConstraints(minHeight: height),
-      decoration: BoxDecoration(
-        color: scheme.surfaceContainer,
-        border: Border(top: BorderSide(color: scheme.outlineVariant)),
-      ),
+      color: scheme.surfaceContainer,
+      shape: Border(top: BorderSide(color: scheme.outlineVariant)),
       // In a pane too narrow for it the bar scrolls within its own width.
       child: LayoutBuilder(
         builder: (context, box) => SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: ConstrainedBox(
-            constraints: BoxConstraints(minWidth: box.maxWidth),
+            constraints: BoxConstraints(
+              minWidth: box.maxWidth,
+              minHeight: height,
+            ),
             child: IntrinsicWidth(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),

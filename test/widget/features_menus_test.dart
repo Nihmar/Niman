@@ -1,6 +1,7 @@
 // #1109: the menus and the dock leave out what a feature that is off owns,
 // from the same answer the palette gives — the tree row's entries, the
 // ☰ menu's groups, the dock's journal pane.
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/name_sort_key.dart';
@@ -131,7 +132,27 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
       expect(find.text('F2'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('menu-copy')));
+      final copy = find.byKey(const Key('menu-copy'));
+      final path = find.byKey(const Key('menu-copy-path'));
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      await mouse.addPointer(location: tester.getCenter(copy));
+      await mouse.moveBy(const Offset(4, 0));
+      await tester.pumpAndSettle();
+      expect(path, findsOneWidget, reason: 'the pointer on it is enough');
+      expect(
+        tester.getTopLeft(path).dx,
+        greaterThan(tester.getCenter(copy).dx),
+        reason: 'beside it, not over the rows under it',
+      );
+      // The click that follows keeps it; another row closes it.
+      await tester.tap(copy);
+      await tester.pumpAndSettle();
+      expect(path, findsOneWidget);
+      await mouse.moveTo(tester.getCenter(find.text('F2')));
+      await tester.pumpAndSettle();
+      expect(path, findsNothing);
+      await mouse.removePointer();
+      await tester.tap(copy);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('menu-copy-path')));
       await tester.pumpAndSettle();
