@@ -6,6 +6,17 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Help and
 info). Update it in the release commit, before the tag.
 
+## [0.6.7] - 2027-01-02
+
+A debug log that says how quick Niman feels.
+
+**Projects are still under heavy development:** how they work may change in
+future updates.
+
+### Changed
+- **Debug log** (#1692): every sheet, dialog, menu and page says how long it took to open and to close, by its name in the code and never by a text on it.
+- **Debug log** (#1692): the times of the places, the notes and the search now end when the screen is drawn, and no longer when the drawing starts. They read higher than in earlier versions, and are not comparable with them.
+
 ## [0.6.6] - 2027-01-02
 
 For the phones that close Niman while you are elsewhere.
